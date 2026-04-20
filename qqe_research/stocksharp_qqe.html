@@ -1,0 +1,517 @@
+
+
+
+
+<!DOCTYPE html>
+
+<html lang='en-US'>
+<head id="ctl00_Head1"><title>
+	
+	QQE Signals Strategy (Python). StockSharp
+
+</title><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta http-equiv="content-language" content="en-US" />
+	
+		<link rel="alternate" hreflang='ru' href='https://stocksharp.ru/store/stocksharp.strategies.0440_qqe_signals.py/' />
+	
+		<link rel="alternate" hreflang='en' href='https://stocksharp.com/store/stocksharp.strategies.0440_qqe_signals.py/' />
+	
+		<link rel="alternate" hreflang='x-default' href='https://stocksharp.com/store/stocksharp.strategies.0440_qqe_signals.py/' />
+
+
+
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<meta name="author" content="StockSharp" /><meta name="language" content="en-US" />
+	<meta name="description" content="QQE Signals Strategy (Python)" />
+	<meta property="og:locale" content="en_US" />
+<meta property="og:type" content="product" />
+<meta property="og:title" content="QQE Signals Strategy (Python)" />
+<meta property="og:description" content="QQE Signals Strategy (Python)" />
+<meta property="og:url" content="https://stocksharp.com/store/strategies.0440_qqe_signals.py/" />
+<meta property="og:site_name" content="StockSharp algorithmic trading platform" />
+<meta property="og:updated_time" content="2025-08-07T05:22:46+00:00" />
+<meta property="og:image" content="https://stocksharp.com/file/158301/Python.svg" />
+<meta property="og:image:alt" content="Python.svg" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:site" content="@StockSharp" />
+<meta property="twitter:title" content="QQE Signals Strategy (Python)" />
+<meta property="twitter:description" content="QQE Signals Strategy (Python)" />
+<meta property="twitter:image" content="https://stocksharp.com/file/158301/Python.svg" />
+<meta property="twitter:image:alt" content="Python.svg" />
+<meta property="product:price.amount" content="0" />
+<meta property="product:price.currency" content="USD" />
+
+	<meta name="keywords" content="" />
+
+	
+    <link rel="stylesheet" type="text/css" href="/css/style.css?v=1.82" media="all" />
+	<link rel="stylesheet" type="text/css" href="/css/bbeditor.css?v=1.11" />
+
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	<link rel="alternate icon" href="/favicon.ico" type="image/x-icon" sizes="any" />
+
+	<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+	<script type="text/javascript" src="/js/spinners.min.js"></script>
+
+	<!--noindex-->
+	<script type="text/javascript" src="/js/countUp.js"></script>
+	
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/themes/smoothness/jquery-ui.min.css" />
+	<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/jquery-ui.min.js"></script>
+
+	
+
+<!-- Global tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4E2LSSGVS9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-4E2LSSGVS9');
+</script>
+
+	
+	<script type="text/javascript" src="https://vk.com/js/api/openapi.js?169"></script>
+	
+	<script type="text/javascript">
+		VK.init({ apiId: 3171686, onlyWidgets: true });
+	</script>
+	
+	<script src="https://apis.google.com/js/platform.js" async defer></script>
+	<!--/noindex-->
+	
+	<script type="text/javascript">
+		$(document).ready(function () {
+			$("ul#menu > li > a").hover(function(){
+				$("ul#menu > li > a").removeClass("active");
+				$(this).addClass("active");
+			});
+			$("ul#menu > li > a").mouseleave(function () {
+				$("ul#menu > li > a").removeClass("active");
+			});
+		});
+	</script>
+</head>
+<body>
+	
+
+<!--noindex-->
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript" >
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://cdn.jsdelivr.net/npm/yandex-metrica-watch/tag.js", "ym");
+
+   ym(19882240, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true
+   });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/19882240" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<!--/noindex-->
+
+	<form name="aspnetForm" method="post" action="../../pages/catalogproduct.aspx?pid=2147" id="aspnetForm" enctype="multipart/form-data">
+<div>
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwULLTE2MTY4OTY3MDBkGAEFC2N0bDAwJGN0bDE4DxQrAA5kZGRkBQlTb3J0T3JkZXJkZDwrAAUAAgVkZGRmAv////8PZM4wSbnfZ+4GR+JiEX+Jq0C6Z/H2YhsdLJG1ZDrVxsa+" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['aspnetForm'];
+if (!theForm) {
+    theForm = document.aspnetForm;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=M3ZImIPBJ09Z7ZQIg4oQ7-6KTKd0DLw0o8TNH4NQ-bFSk-_OvvrIJWrLkSTIHYbRZ2v7H86DF9E-eM8Odv1pbE8q7LO_aKJo9ligNG4WMW01&amp;t=638901644248157332" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=Ij-bC5qW_r5IMRgtCxOAkwGqedGsQ8DH1dCVDO7z1yS6xKK-SmT1UAKKW8DcJxev5Disd1YZz3uLi1vxxh8BSAyyt5Ee7EEUhix0qKO0XGFVwoMXMnkFU2D5_abputCYENqKOaDFuGZig-3vOTCe0n1e8dclnmaJoRB4yOyK6L41&amp;t=5c0e0825" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=wpqes3kc_Q77k90RwTd2lG4Hkc6snT9AcJLPfHXpcZiE_UHvPt80QRj8w4mofMQaYIjNahJNfv3lvZCdRC759TemlxHne22SR-B94iwilpZ21KFvPM9ybeGK2Bjq6qxujuNxoHKRLakblmGZ7LMgql_i3CZl8hOw50tMcwtTJCdEX5P-htZDBX9SmSPRIqkY0&amp;t=5c0e0825" type="text/javascript"></script>
+<div>
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="18001CDB" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="/wEdAALa7JycHpLQNevpqRVkS2NQWFnDkkBB3cvYVuLubJsWHf0BsKsnWXqmr7jfCTwJ6KqdK5MebwmnwJBpRSfzygyi" />
+</div>
+		<script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$ScriptManager1', 'aspnetForm', [], [], [], 90, 'ctl00');
+//]]>
+</script>
+
+		<!--Page-->
+		<div class="page">
+			
+			
+			<div class="header main_width">
+				<table class="header_top" style="width: 100%">
+					<tr>
+						<td style="width: 80px">
+							<a href="../../"><img class="main_logo" src="../../images/svg/stocksharp.svg" alt="S#" /></a>
+						</td>
+						<td class="slogan">
+							<h1>
+								
+	QQE Signals Strategy (Python). StockSharp
+
+							</h1>
+						</td>
+						<td style="vertical-align: top; width: 300px">
+							<table>
+								<tr>
+									<td style="vertical-align: top;">
+										<div id="ctl00_LoginView">
+	
+											
+												<div style="padding-top: 4px">
+													<a href="../../login/">Sign in</a> |
+													<a href="../../register/">Register</a>
+												</div>
+											
+</div>
+									</td>
+									<td>
+										
+
+<div class="langbox">
+	<a id="ctl00_ctl17_Ru" class="ru lang_btns" rel="nofollow" href="https://stocksharp.ru/store/stocksharp.strategies.0440_qqe_signals.py/"></a>
+	<a id="ctl00_ctl17_En" class="en lang_btns" rel="nofollow" href="https://stocksharp.com/store/stocksharp.strategies.0440_qqe_signals.py/"></a>
+	
+	
+</div>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+
+				<table class="menu_top menu">
+					<tr>
+						
+								<td>
+									<a title="Products" href="https://stocksharp.com/store/">Products</a>
+								</td>
+							
+								<td>
+									<a title="Prices" href="https://stocksharp.com/pricing/">Pricing</a>
+								</td>
+							
+								<td>
+									<a title="Blog" href="https://stocksharp.com/blog/">Blog</a>
+								</td>
+							
+								<td>
+									<a title="Development of trading strategies" href="https://stocksharp.com/develop/">Development</a>
+								</td>
+							
+								<td>
+									<a title="Chat" href="https://t.me/stocksharpchat/361">Chat</a>
+								</td>
+							
+						
+					</tr>
+				</table>
+			</div>
+			
+			<div class="content main_width">
+				
+	
+			<script type="application/ld+json">
+{
+  "@context": "http://www.schema.org",
+  "@type": "Product",
+  "name": "QQE Signals Strategy (Python)",
+  "image": "https://stocksharp.com/file/158301/Python.svg",
+  "description": "Implements the Quantitative Qualitative Estimation technique on RSI. The indicator builds dynamic upper and lower bands around a smoothed RSI line and tracks band crosses to signal trend changes. When...",
+  "brand": {
+    "@type": "Brand",
+    "name": "StockSharp"
+  },
+  "sku": "2147",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": "0",
+    "priceValidUntil": "2026-05-18",
+    "itemCondition": "http://schema.org/NewCondition",
+    "availability": "http://schema.org/InStock",
+    "url": "https://stocksharp.com/store/strategies.0440_qqe_signals.py/"
+  }
+}
+</script>
+
+			<div class="middleButtons">
+				<table>
+					<tr>
+						<td>
+							<img class="productLogo" src="../../file/158301/Python.svg" alt="Python.svg" style="border-width:0px;" />
+						</td>
+						<td>
+							<table class="productDetails">
+								<tr>
+									<td>
+										Author:
+										<a href="../../users/1/">StockSharp</a>
+									</td>
+								</tr>
+								<tr>
+									<td>
+										N: 2147
+									</td>
+								</tr>
+								<tr>
+									<td>
+										
+									</td>
+								</tr>
+								<tr>
+									<td>
+										
+
+v5.0.0 (4/12/2026)
+									</td>
+								</tr>
+								<tr style='visibility: visible'>
+									<td>
+										Downloads:&nbsp;461
+									</td>
+								</tr>
+								<tr>
+									<td>
+										
+									</td>
+								</tr>
+								<tr>
+									<td>
+										
+									</td>
+								</tr>
+							</table>
+						</td>
+						<td style="vertical-align:top">
+							
+
+<table>
+	<tr>
+		<td>
+			<div id="ctl00_Description_ProductInfo_ctl00_ctl08_MainPanel" style="width:200px;">
+	
+				<table style="line-height: 40px; width: 100%">
+					<tr>
+						<td>
+							
+						</td>
+					</tr>
+					<tr>
+						<td>
+							
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<input type="submit" name="ctl00$Description$ProductInfo$ctl00$ctl08$Download" value="Download" id="ctl00_Description_ProductInfo_ctl00_ctl08_Download" class="btn btn-primary resSubmit" style="width:150px;" />
+						</td>
+					</tr>
+					<tr>
+						<td>
+							
+							<a id="ctl00_Description_ProductInfo_ctl00_ctl08_SourcesLink" class="githubLink" href="https://github.com/StockSharp/AlgoTrading/tree/main/API/0440_Qqe_Signals/PY" target="_blank">Source codes</a>
+						</td>
+					</tr>
+				</table>
+			
+</div>
+		</td>
+		<td>
+			<table>
+				<tr>
+					<td>
+						
+					</td>
+				</tr>
+				<tr>
+					<td>
+						
+					</td>
+				</tr>
+			</table>
+		</td>
+		<td>
+			
+
+			
+
+			
+			
+
+			
+			
+			
+			
+			
+		</td>
+	</tr>
+</table>
+						</td>
+					</tr>
+				</table>
+			</div>
+			
+			<br/>
+			
+			
+
+<div class="yafnet">
+	
+			Implements the Quantitative Qualitative Estimation technique on RSI. The indicator builds dynamic upper and lower bands around a smoothed RSI line and tracks band crosses to signal trend changes. When RSI crosses above the trailing band a long signal is generated; crosses below trigger exits. <br />By adapting the bands to volatility, QQE seeks to smooth noise while remaining responsive. The strategy focuses on long trades and relies on the engine&#39;s trade reversals to close positions. <br /><ul> <br /><li><b>Entry Criteria</b>: <br /><ul> <br /><li><b>Long</b>: RSI smoothed line crosses above the trailing band. <br /></ul> <br /><li><b>Exit Criteria</b>: <br /><ul> <br /><li>RSI falls below the opposite band or an opposite signal appears. <br /></ul> <br /><li><b>Indicators</b>: <br /><ul> <br /><li>RSI (period 14, smoothing 5) <br /><li>QQE bands derived from ATR of RSI with factor 4.238 <br /></ul> <br /><li><b>Stops</b>: None by default; relies on opposite signals. <br /><li><b>Default Values</b>: <br /><ul> <br /><li><b>RsiPeriod</b> = 14 <br /><li><b>RsiSmoothing</b> = 5 <br /><li><b>QqeFactor</b> = 4.238 <br /><li><b>Threshold</b> = 10 <br /></ul> <br /><li><b>Filters</b>: <br /><ul> <br /><li>Trend-following <br /><li>Single timeframe <br /><li>Indicators: RSI, QQE <br /><li>Stops: None <br /><li>Complexity: Moderate <br /></ul> <br /></ul>
+
+			
+
+			
+			
+			
+		
+</div>
+			<br/>
+			
+			
+			<br />
+
+			
+			
+		
+	
+	
+<script src="https://www.google.com/recaptcha/api.js?render=6LfWDbEUAAAAAJEjMDcGuUBPbY4YAZFvri7Iigv0"></script>
+<script>
+	grecaptcha.ready(function() {
+		grecaptcha.execute('6LfWDbEUAAAAAJEjMDcGuUBPbY4YAZFvri7Iigv0', { action: 'robot' }).then(function (token) {
+			var data = {};
+			data.token = token;
+
+			$.ajax({
+				type: "POST",
+				url: '/services/captchaservice.asmx/SendToken',
+				data: JSON.stringify(data),
+				contentType: "application/json; charset=utf-8",
+				dataType: "json",
+				success: function (result) {
+				},
+				error: function (e) {
+					//console.log(e);
+				}
+			});
+		});
+	});
+</script>
+
+
+			</div>
+
+			<div class="clear"></div>
+		</div>
+
+        <div class="footer">
+	        <div class="footer_container main_width">
+				<p class="copyright">
+            		Copyright @ StockSharp Platform LLC 2010 - 2025<br />
+					
+							<a title="StockSharp project" href="https://stocksharp.com/company/">About us</a>
+						
+							<a title="Contact us" href="https://stocksharp.com/company/contacts/">Contact us</a>
+						
+							<a title="Terms of Website Use" href="https://stocksharp.com/terms/">Terms and Conditions</a>
+						
+							<a title="Possible payways" href="https://stocksharp.com/payways/">Payment ways</a>
+						
+							<a title="Website Privacy Policy GDPR" href="https://stocksharp.com/terms/privacy/">Privacy policy</a>
+						
+							<a title="Affiliate Program" href="https://stocksharp.com/company/affiliate/">Affiliate</a>
+						
+					
+				</p>
+				
+						<span class="footer-socials">
+					
+						<a title="Telegram" class="footer-social-link" rel="noopener" href="https://t.me/stocksharp" target="_blank"><img class="footer-social-img" src="../../file/151150/" alt="Telegram" /></a>
+					
+						<a title="Twitter" class="footer-social-link" rel="noopener" href="https://x.com/StockSharp" target="_blank"><img class="footer-social-img" src="../../file/151149/" alt="Twitter" /></a>
+					
+						<a title="YouTube" class="footer-social-link" rel="noopener" href="https://www.youtube.com/StockSharp" target="_blank"><img class="footer-social-img" src="../../file/151151/" alt="YouTube" /></a>
+					
+						<a title="FaceBook" class="footer-social-link" rel="noopener" href="https://www.facebook.com/stocksharp" target="_blank"><img class="footer-social-img" src="../../file/151856/" alt="FaceBook" /></a>
+					
+						<a title="LinkedIn" class="footer-social-link" rel="noopener" href="https://www.linkedin.com/company/stocksharp" target="_blank"><img class="footer-social-img" src="../../file/151147/" alt="LinkedIn" /></a>
+					
+						<a title="Medium" class="footer-social-link" rel="noopener" href="https://medium.com/@stocksharp" target="_blank"><img class="footer-social-img" src="../../file/151152/" alt="Medium" /></a>
+					
+						</span>
+					
+			</div>
+        </div>
+	</form>
+	
+	<script type="text/javascript">
+		$("a[data-preview-id]").tooltip({
+			items: "a",
+			content: function () {
+				var element = $(this);
+				var fid = element.attr("data-preview-id");
+				var src = 'https://stocksharp.com/file/' + fid + "/?size=100x100";
+				return "<img src='" + src + "'>";
+			}
+		});
+
+		function toggleSpoiler(btn, elid) {
+
+			var el = document.getElementById(elid);
+			if (el == null)
+				return;
+
+			if (el.style.display === '') {
+				el.style.display = 'none';
+				btn.value ='Show spoiler';
+			}
+			else
+			{
+				el.style.display = '';
+				btn.value='Hide spoiler';
+			}
+		}
+	</script>
+
+	<script>
+		$(document).ready(function () {
+			const options = { duration: 3.5 };
+
+			$('.mainPageCounters .counter').each(function () {
+				const target = parseInt($(this).text(), 10);
+				const countUp = new CountUp(this.id, target, options);
+
+				if (!countUp.error) {
+					countUp.start();
+				} else {
+					console.error(countUp.error);
+				}
+			});
+		});
+	</script>
+
+	
+</body>
+
+</html>

@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="structlog" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="index.html" />
+<meta property="og:site_name" content="structlog" />
+<meta property="og:description" content="Simple. Powerful. Fast. Pick three. Release 25.5.0( What’s new?) structlog is the production-ready logging solution for Python: Simple: Everything is about functions that take and return dictionari..." />
+<meta property="og:image" content="_static/structlog_logo.png" />
+<meta property="og:image:alt" content="structlog" />
+<meta name="description" content="Simple. Powerful. Fast. Pick three. Release 25.5.0( What’s new?) structlog is the production-ready logging solution for Python: Simple: Everything is about functions that take and return dictionari..." />
+
+    <title>structlog &#8212; structlog 25.5.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=d6232483" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=de7a50ed"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Why …" href="why.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="structlog" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/" /><meta name="readthedocs-http-status" content="200" /></head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="#">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/structlog_logo.svg" class="logo__image only-light" alt="structlog 25.5.0 documentation - Home"/>
+    <script>document.write(`<img src="_static/structlog_logo.svg" class="logo__image only-dark" alt="structlog 25.5.0 documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="why.html">Why …</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Basics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bound-loggers.html">Bound Loggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processors.html">Processors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contextvars.html">Context Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Development Affordances</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="console-output.html">Console Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="typing.html">Type Hints</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Integrations</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="frameworks.html">Frameworks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="standard-library.html">Standard Library Logging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="twisted.html">Twisted</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">In Practice</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="recipes.html">Recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="logging-best-practices.html">Logging Best Practices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="genindex.html">Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="py-modindex.html">Module Index</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deprecated Features</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="thread-local.html">Legacy Thread-local Context</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Meta</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="license.html">License and Hall of Fame</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://pypi.org/project/structlog/">PyPI</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/hynek/structlog/">GitHub</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/hynek/structlog/blob/main/CHANGELOG.md">Changelog</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/hynek/structlog/blob/main/.github/CONTRIBUTING.md">Contributing</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/hynek/structlog/blob/main/.github/SECURITY.md">Security Policy</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://hynek.me/say-thanks/">Funding</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/index.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>structlog</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sponsors">Sponsors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#basics">Basics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#development-affordances">Development affordances</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integration-with-existing-systems">Integration with existing systems</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#structlog-in-practice"><em>structlog</em> in practice</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reference">Reference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deprecated-features">Deprecated features</a><ul class="nav section-nav flex-column">
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="structlog">
+<h1>structlog<a class="headerlink" href="#structlog" title="Link to this heading">#</a></h1>
+<p><em>Simple. Powerful. Fast. Pick three.</em></p>
+<p>Release <strong>25.5.0</strong>  (<a class="reference external" href="https://github.com/hynek/structlog/blob/main/CHANGELOG.md">What’s new?</a>)</p>
+<hr class="docutils" />
+<p><em>structlog</em> is <em>the</em> production-ready logging solution for Python:</p>
+<ul class="simple">
+<li><p><strong>Simple</strong>: Everything is about <strong>functions</strong> that take and return <strong>dictionaries</strong> – all hidden behind <strong>familiar APIs</strong>.</p></li>
+<li><p><strong>Powerful</strong>: Functions and dictionaries aren’t just simple but also powerful.
+<em>structlog</em> leaves <em>you</em> in control.</p></li>
+<li><p><strong>Fast</strong>: <em>structlog</em> is not hamstrung by designs of yore.
+Its flexibility comes not at the price of performance.</p></li>
+</ul>
+<p>Thanks to its flexible design, <em>you</em> choose whether you want <em>structlog</em> to take care of the <strong>output</strong> of your log entries or whether you prefer to <strong>forward</strong> them to an existing logging system like the standard library’s <code class="docutils literal notranslate"><span class="pre">logging</span></code> module.</p>
+<p>The output format is just as flexible and <em>structlog</em> comes with support for JSON, <a class="reference external" href="https://brandur.org/logfmt"><em>logfmt</em></a>, as well as pretty console output out-of-the-box:</p>
+<p><a class="reference external" href="https://github.com/hynek/structlog/blob/main/docs/_static/console_renderer.png?raw=true"><img alt="Screenshot of colorful structlog output with ConsoleRenderer" src="https://github.com/hynek/structlog/blob/main/docs/_static/console_renderer.png?raw=true" /></a></p>
+<section id="sponsors">
+<h2>Sponsors<a class="headerlink" href="#sponsors" title="Link to this heading">#</a></h2>
+<p><em>structlog</em> would not be possible without our <a class="reference external" href="https://github.com/sponsors/hynek">amazing sponsors</a>.
+Especially those generously supporting us at the <em>The Organization</em> tier and higher:</p>
+<!-- [[[cog
+# This is mainly called from RTD's pre_build job!
+
+import pathlib, tomllib
+
+for sponsor in tomllib.loads(pathlib.Path("pyproject.toml").read_text())["tool"]["sponcon"]["sponsors"]:
+      print(f'<a href="{sponsor["url"]}"><img title="{sponsor["title"]}" src="_static/sponsors/{sponsor["img"]}" width="190" /></a>')
+]]] -->
+<p><a href="https://www.variomedia.de/"><img title="Variomedia AG" src="_static/sponsors/Variomedia.svg" width="190" /></a>
+<a href="https://tidelift.com/?utm_source=lifter&utm_medium=referral&utm_campaign=hynek"><img title="Tidelift" src="_static/sponsors/Tidelift.svg" width="190" /></a>
+<a href="https://privacy-solutions.org/"><img title="Privacy Solutions" src="_static/sponsors/Privacy-Solutions.svg" width="190" /></a>
+<a href="https://filepreviews.io/"><img title="FilePreviews" src="_static/sponsors/FilePreviews.svg" width="190" /></a>
+<a href="https://polar.sh/"><img title="Polar" src="_static/sponsors/Polar.svg" width="190" /></a></p>
+<!-- [[[end]]] -->
+<p align="center">
+   <strong>Please consider <a href="https://github.com/sponsors/hynek">joining them</a> to help make <em>structlog</em>’s maintenance more sustainable!</strong>
+</p>
+</section>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
+<p><em>structlog</em> has been successfully used in production at every scale since <strong>2013</strong>, while embracing cutting-edge technologies like <em>asyncio</em>, context variables, or type hints as they emerged.
+Its paradigms proved influential enough to <a class="reference external" href="https://twitter.com/sirupsen/status/638330548361019392">help design</a> structured logging <a class="reference external" href="https://github.com/sirupsen/logrus">packages across ecosystems</a>.</p>
+<p>If you’d like more information on why structured logging in general – and <em>structlog</em> in particular – are good ideas, we’ve prepared a <a class="reference internal" href="why.html"><span class="std std-doc">summary</span></a> just for you.</p>
+<p>Otherwise, let’s dive right in!</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+<section id="basics">
+<h2>Basics<a class="headerlink" href="#basics" title="Link to this heading">#</a></h2>
+<p>The first chapters teach you all you need to use <em>structlog</em> productively.
+They build gently on each other, so ideally, read them in order.
+If anything seems confusing, don’t hesitate to have a look at our <a class="reference internal" href="glossary.html"><span class="doc">Glossary</span></a>!</p>
+<div class="toctree-wrapper compound">
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Basics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html#your-first-log-entry">Your first log entry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html#building-a-context">Building a context</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html#manipulating-log-entries-in-flight">Manipulating log entries in flight</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html#rendering">Rendering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html#structlog-and-standard-librarys-logging"><em>structlog</em> and standard library’s <code class="docutils literal notranslate"><span class="pre">logging</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html#asyncio">asyncio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html#liked-what-you-saw">Liked what you saw?</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="bound-loggers.html">Bound Loggers</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="bound-loggers.html#context">Context</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bound-loggers.html#output">Output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bound-loggers.html#filtering-by-log-levels">Filtering by log levels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bound-loggers.html#wrapping-loggers-manually">Wrapping loggers manually</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#what-to-configure">What to configure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="processors.html">Processors</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="processors.html#chains">Chains</a></li>
+<li class="toctree-l2"><a class="reference internal" href="processors.html#filtering">Filtering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="processors.html#adapting-and-rendering">Adapting and rendering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="processors.html#third-party-packages">Third-Party packages</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="contextvars.html">Context Variables</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="contextvars.html#support-for-contextvars-token">Support for <code class="docutils literal notranslate"><span class="pre">contextvars.Token</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="contextvars.html#example-flask-and-thread-local-data">Example: Flask and thread-local data</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="exceptions.html">Exceptions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="exceptions.html#transformations">Transformations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exceptions.html#console-rendering">Console rendering</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="development-affordances">
+<h2>Development affordances<a class="headerlink" href="#development-affordances" title="Link to this heading">#</a></h2>
+<p><em>structlog</em>’s focus is on production systems, but it comes with <strong>pretty console logging</strong> and handy in-development helpers both for your <strong>comfort</strong> and your code’s <strong>quality</strong>.</p>
+<div class="toctree-wrapper compound">
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Development Affordances</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="console-output.html">Console Output</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="console-output.html#console-output-configuration">Console output configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console-output.html#standard-environment-variables">Standard environment variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console-output.html#disabling-exception-pretty-printing">Disabling exception pretty-printing</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="typing.html">Type Hints</a></li>
+</ul>
+</div>
+</section>
+<section id="integration-with-existing-systems">
+<span id="integration"></span><h2>Integration with existing systems<a class="headerlink" href="#integration-with-existing-systems" title="Link to this heading">#</a></h2>
+<p><em>structlog</em> is both zero-config as well as highly configurable.
+You can use it on its own or integrate with existing systems.
+Dedicated support for the standard library and Twisted is shipped out-of-the-box.</p>
+<div class="toctree-wrapper compound">
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Integrations</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="frameworks.html">Frameworks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="frameworks.html#celery">Celery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frameworks.html#django">Django</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frameworks.html#flask">Flask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frameworks.html#litestar">Litestar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frameworks.html#opentelemetry">OpenTelemetry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frameworks.html#pyramid">Pyramid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frameworks.html#twisted">Twisted</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="standard-library.html">Standard Library Logging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="standard-library.html#just-enough-logging">Just enough <code class="docutils literal notranslate"><span class="pre">logging</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="standard-library.html#concrete-bound-logger">Concrete bound logger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="standard-library.html#processors">Processors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="standard-library.html#suggested-configurations">Suggested configurations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="twisted.html">Twisted</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="twisted.html#concrete-bound-logger">Concrete bound logger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="twisted.html#processors">Processors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="twisted.html#bending-foreign-logging-to-your-will">Bending foreign logging to your will</a></li>
+<li class="toctree-l2"><a class="reference internal" href="twisted.html#suggested-configuration">Suggested configuration</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="structlog-in-practice">
+<h2><em>structlog</em> in practice<a class="headerlink" href="#structlog-in-practice" title="Link to this heading">#</a></h2>
+<p>The following chapters deal with considerations of using <em>structlog</em> in the real world.</p>
+<div class="toctree-wrapper compound">
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">In Practice</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="recipes.html">Recipes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="recipes.html#renaming-the-event-key">Renaming the <code class="docutils literal notranslate"><span class="pre">event</span></code> key</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recipes.html#fine-grained-log-level-filtering">Fine-grained log-level filtering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recipes.html#custom-wrappers">Custom wrappers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recipes.html#passing-context-to-worker-threads">Passing context to worker threads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recipes.html#switching-console-output-to-standard-error">Switching console output to standard error</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="logging-best-practices.html">Logging Best Practices</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="logging-best-practices.html#canonical-log-lines">Canonical log lines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logging-best-practices.html#pretty-printing-vs-structured-output">Pretty printing vs. structured output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logging-best-practices.html#centralized-logging">Centralized logging</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="performance.html#example">Example</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="reference">
+<h2>Reference<a class="headerlink" href="#reference" title="Link to this heading">#</a></h2>
+<div class="toctree-wrapper compound">
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#structlog-package"><code class="xref any docutils literal notranslate"><span class="pre">structlog</span></code> Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-structlog.dev"><code class="xref any docutils literal notranslate"><span class="pre">structlog.dev</span></code> Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-structlog.testing"><code class="xref any docutils literal notranslate"><span class="pre">structlog.testing</span></code> Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-structlog.contextvars"><code class="xref any docutils literal notranslate"><span class="pre">structlog.contextvars</span></code> Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#structlog-threadlocal-module"><code class="xref any docutils literal notranslate"><span class="pre">structlog.threadlocal</span></code> Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-structlog.processors"><code class="xref any docutils literal notranslate"><span class="pre">structlog.processors</span></code> Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-structlog.stdlib"><code class="xref any docutils literal notranslate"><span class="pre">structlog.stdlib</span></code> Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-structlog.tracebacks"><code class="xref any docutils literal notranslate"><span class="pre">structlog.tracebacks</span></code> Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-structlog.typing"><code class="xref any docutils literal notranslate"><span class="pre">structlog.typing</span></code> Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-structlog.twisted"><code class="xref any docutils literal notranslate"><span class="pre">structlog.twisted</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="genindex.html">Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="py-modindex.html">Module Index</a></li>
+</ul>
+</div>
+</section>
+<section id="deprecated-features">
+<h2>Deprecated features<a class="headerlink" href="#deprecated-features" title="Link to this heading">#</a></h2>
+<div class="toctree-wrapper compound">
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deprecated Features</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="thread-local.html">Legacy Thread-local Context</a></li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="right-next"
+       href="why.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Why …</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sponsors">Sponsors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#basics">Basics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#development-affordances">Development affordances</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integration-with-existing-systems">Integration with existing systems</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#structlog-in-practice"><em>structlog</em> in practice</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reference">Reference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deprecated-features">Deprecated features</a><ul class="nav section-nav flex-column">
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Hynek Schlawack
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2013, Hynek Schlawack.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

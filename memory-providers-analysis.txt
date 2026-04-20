@@ -1,0 +1,407 @@
+=============================================================================
+  COMPREHENSIVE MEMORY PROVIDER ANALYSIS - 10 GITHUB PROJECTS
+  Fetched from GitHub READMEs on 2026-04-16
+=============================================================================
+
+NOTE: GitHub API was rate-limited so star counts could not be independently 
+verified. Claims of 46k (MemPalace) and 20k (Beads) could not be confirmed 
+from the fetched data.
+
+=============================================================================
+1. MemPalace (MemPalace/mempalace)
+=============================================================================
+
+ARCHITECTURE: "The Palace" metaphor from Greek memory techniques
+  - Wings: top-level containers for people/projects
+  - Rooms: specific topics within a wing (auth, billing, etc.)
+  - Halls: connections between related rooms WITHIN the same wing
+  - Tunnels: connections BETWEEN wings (cross-domain links)
+  - Closets: summaries that point to original content
+  - Drawers: original verbatim files (never summarized)
+
+STORAGE: ChromaDB (local vector store) for raw verbatim storage
+MEMORY LAYERS (4-tier):
+  L0: Identity (~50 tokens, always loaded)
+  L1: Critical facts (~120 tokens, always loaded) 
+  L2: Room recall (on demand)
+  L3: Deep search (semantic query across all closets)
+
+KEY FEATURES:
+  - Raw verbatim storage (no summarization/extraction by default)
+  - AAAK: experimental lossy abbreviation dialect for compression
+  - 96.6% LongMemEval R@5 in raw mode (independently reproduced)
+  - 34% retrieval improvement from wing+room metadata filtering
+  - MCP integration (29 tools), works with Claude/Gemini/Cursor
+  - Local-only, zero cloud dependency, $0/yr operating cost
+  - Three mining modes: projects, convos, general (auto-classifies)
+
+UNIQUE vs LOCAL SQLite+GRAPH:
+  + Palace metaphor is unique hierarchical organization
+  + Raw verbatim storage approach (no LLM summarization)
+  + AAAK compression dialect (lossy, experimental)
+  - ChromaDB backend (not SQLite)
+  - No temporal tracking of facts
+  - No explicit graph edges (hierarchy-based, not relationship-based)
+
+=============================================================================
+2. Beads (gastownhall/beads) - NOTE: also referenced as steveyegge/beads
+=============================================================================
+
+ARCHITECTURE: Distributed graph issue tracker for AI agents
+STORAGE: Dolt (version-controlled SQL database with cell-level merge)
+
+KEY FEATURES:
+  - Compaction: Semantic "memory decay" summarizes old closed tasks
+    (closed tasks get summarized to save context window space)
+  - Graph Links: relates_to, duplicates, supersedes, replies_to
+  - Hash-based IDs (bd-a1b2) prevent merge collisions
+  - Two storage modes: Embedded (in-process Dolt) or Server mode
+  - Hierarchical IDs for epics: bd-a3f8 / bd-a3f8.1 / bd-a3f8.1.1
+  - Stealth mode for personal use on shared projects
+  - Git-free usage possible via BEADS_DIR env var
+
+MEMORY DECAY/COMPACTION EXPLAINED:
+  Old closed tasks are semantically summarized ("compacted") to reduce
+  the context window footprint. The raw task data is preserved in Dolt's
+  version history, but the active representation is compressed. This is
+  a form of lossy compression applied to completed work items.
+
+UNIQUE vs LOCAL SQLite+GRAPH:
+  + Dolt gives git-like versioning on the SQL database itself
+  + Cell-level merge (not file-level) for multi-agent conflict resolution
+  + Compaction/decay is a unique memory management strategy
+  + Purpose-built as issue tracker, not general memory
+  - Not a general-purpose memory system
+  - Requires Dolt (Go-based, heavier dependency than SQLite)
+  - No embedding/vector search built in
+
+=============================================================================
+3. Memvid (memvid/memvid)
+=============================================================================
+
+ARCHITECTURE: "Smart Frames" inspired by video encoding
+STORAGE: Single-file (.mv2 format), written in Rust
+
+"VIDEO-ENCODING-INSPIRED" MEANS:
+  NOT storing actual video. Rather, borrowing concepts from video encoding:
+  - Smart Frames: immutable append-only units storing content + timestamps
+    + checksums + metadata (like video frames)
+  - Frames grouped for efficient compression, indexing, parallel reads
+  - Append-only writes without modifying existing data
+  - Time-travel: can query past memory states
+  - Crash safety through committed immutable frames
+  - Codec Intelligence: auto-selects and upgrades compression over time
+
+KEY FEATURES:
+  - Single-file portable memory (.mv2 capsule format)
+  - Capsule Context (.mv2): self-contained, shareable, with rules + expiry
+  - Time-travel debugging: rewind, replay, branch any memory state
+  - Sub-5ms local memory access with predictive caching
+  - Multi-modal: text, images (CLIP), audio (Whisper), PDFs
+  - Feature flags: lex (BM25/Tantivy), vec (HNSW+ONNX embeddings),
+    clip, whisper, temporal_track, encryption
+  - LoCoMo benchmark claims: +35% SOTA, +76% multi-hop, +56% temporal
+
+UNIQUE vs LOCAL SQLite+GRAPH:
+  + Single-file format is truly unique (portable, shareable)
+  + Frame-based append-only design (video codec metaphor)
+  + Time-travel debugging built into the storage format
+  + Native multi-modal (CLIP, Whisper) without external services
+  - Proprietary file format (not queryable with standard tools)
+  - No graph relationships (flat frame sequence)
+  - Rust-only core (Python/Node SDKs wrap the Rust core)
+
+=============================================================================
+4. memU (NevaMind-AI/memU)
+=============================================================================
+
+ARCHITECTURE: "Memory as File System, File System as Memory"
+  - Folders = Categories (auto-organized topics)
+  - Files = Memory Items (extracted facts, preferences, skills)
+  - Symlinks = Cross-references (related memories linked)
+  - Mount Points = Resources (conversations, documents, images)
+
+STORAGE: PostgreSQL with pgvector (self-hosted) or cloud API
+
+THREE-LAYER HIERARCHY:
+  Resource -> Item -> Category
+  (raw data -> extracted facts -> summary-level overview)
+
+KEY FEATURES:
+  - 24/7 proactive agent architecture (continuous background processing)
+  - User intention capture and prediction
+  - Cost reduction via caching insights, avoiding redundant LLM calls
+  - Proactive behaviors: pre-fetch context, prepare recommendations
+  - Dual-agent architecture: Main Agent + MemU Bot (background)
+  - Cloud API v3 with memorize, categories, retrieve endpoints
+  - Python 3.13+ required
+
+UNIQUE vs LOCAL SQLite+GRAPH:
+  + File-system metaphor for navigation is intuitive
+  + Proactive/predictive memory (agent acts without being asked)
+  + Dual-agent pattern (foreground + background memory agent)
+  + Self-organizing categories
+  - Requires PostgreSQL + pgvector (heavier than SQLite)
+  - Cloud-first design (self-hosted is secondary)
+  - Requires OpenAI API key
+
+=============================================================================
+5. Memori (MemoriLabs/Memori)
+=============================================================================
+
+ARCHITECTURE: Agent-native memory with attribution model
+  Entity -> Process -> Session hierarchy
+
+STORAGE: Cloud-hosted (Memori Cloud) or BYODB (bring your own DB)
+
+KEY FEATURES:
+  - "Memory from what agents do, not just what they say"
+  - Attribution model: entity_id + process_id for memory scoping
+  - Advanced Augmentation: attributes, events, facts, people,
+    preferences, relationships, rules, skills
+  - LLM-agnostic: OpenAI, Anthropic, Bedrock, DeepSeek, Gemini, Grok
+  - Framework-agnostic: Agno, LangChain, Pydantic AI
+  - MCP integration (one-command setup for Claude Code, Cursor, etc.)
+  - OpenClaw plugin for persistent gateway memory
+  - LoCoMo: 81.95% accuracy, 1,294 avg tokens/query (4.97% of full context)
+  - Background augmentation (zero latency impact)
+
+UNIQUE vs LOCAL SQLite+GRAPH:
+  + Attribution model is unique (entity + process scoping)
+  + Background augmentation without latency impact
+  + Deep framework integration (LangChain, Pydantic AI)
+  + OpenClaw gateway plugin
+  - Cloud-first (BYODB exists but primary is cloud)
+  - Not fully local by default
+  - Requires API keys for both Memori and LLM provider
+
+=============================================================================
+6. MemOS (MemTensor/MemOS)
+=============================================================================
+
+ARCHITECTURE: "Memory Operating System" with MemCube abstraction
+STORAGE: Neo4j (graph) + Qdrant (vector) for self-hosted, SQLite for local plugin
+
+KEY FEATURES:
+  - Unified Memory API: add, retrieve, edit, delete (graph-structured)
+  - Multi-Modal Memory: text, images, tool traces, personas
+  - Multi-Cube Knowledge Base: composable memory cubes with isolation/sharing
+  - MemScheduler: async ingestion with ms-level latency
+  - Memory Feedback & Correction: natural-language memory refinement
+  - Knowledge Base: doc/URL parsing + cross-project sharing
+  - Tool Memory: for agent planning and tool usage history
+  - Two deployment modes: Cloud (hosted) and Local (SQLite+FTS5+vector)
+  - Benchmarks: +43.70% vs OpenAI Memory, 75.80 LoCoMo
+  - 35.24% memory token savings
+  - OpenClaw plugin (both cloud and local variants)
+  - Multi-agent memory sharing via same user_id
+
+UNIQUE vs LOCAL SQLite+GRAPH:
+  + MemCube abstraction (composable, isolated memory units)
+  + Memory feedback/correction in natural language
+  + Multi-modal by design (tool traces, images, personas)
+  + Async scheduler for production-grade throughput
+  + Both cloud AND local SQLite options
+  - Self-hosted requires Neo4j + Qdrant (heavy stack)
+  - Local plugin IS close to SQLite+graph+embedding
+  - Chinese-first documentation/references
+
+=============================================================================
+7. ByteRover (campfirein/byterover-cli)
+=============================================================================
+
+ARCHITECTURE: Context tree with git-like version control
+STORAGE: Local + cloud sync
+
+KEY FEATURES:
+  - Interactive TUI REPL (React/Ink-based)
+  - Context tree + knowledge storage management
+  - Git-like version control: branch, commit, merge, push/pull
+  - 18 LLM providers supported
+  - 24 built-in agent tools
+  - Review workflow for curate operations (approve/reject)
+  - MCP integration
+  - Hub and connectors ecosystem
+  - Works with 22+ AI coding agents (Cursor, Claude Code, Windsurf)
+  - LoCoMo: 96.1%, LongMemEval-S: 92.8%
+  - Worktree support (like git worktree for subprojects)
+  - Source references to other projects' knowledge
+
+UNIQUE vs LOCAL SQLite+GRAPH:
+  + Full git-like VC on the context tree (branching, merging)
+  + Review workflow (human-in-the-loop curation)
+  + TUI REPL is unique among these tools
+  + 18 LLM providers out of the box
+  + Worktree pattern for monorepo support
+  - More of an agent IDE than a memory library
+  - Cloud dependency for sync features
+  - Not embeddable as a library
+
+=============================================================================
+8. EverMind/EverOS (EverMind-AI/EverOS)
+=============================================================================
+
+ARCHITECTURE: Two complementary methods:
+  1. EverCore: Self-organizing memory OS inspired by biological imprinting
+  2. HyperMem: Hypergraph-based hierarchical memory
+
+STORAGE: Not specified in README (method-dependent)
+
+KEY FEATURES:
+  - HyperMem: hypergraph with hyperedges for high-order associations
+  - Three layers: Topic -> Event -> Fact (coarse-to-fine)
+  - EverCore: extracts, structures, retrieves long-term knowledge
+  - Inspired by biological imprinting
+  - Benchmarks: EverMemBench (3-layer eval), EvoAgentBench (self-evolution)
+  - LoCoMo: HyperMem 92.73%, EverCore ~93%
+  - Use cases: companion AI, wearables, multi-agent, computer-use
+  - OpenClaw plugin
+  - Skills that self-upgrade via agent self-evolution
+
+UNIQUE vs LOCAL SQLite+GRAPH:
+  + HYPERGRAPH is truly unique (hyperedges, not just edges)
+  + Biological imprinting inspiration is novel
+  + Self-evolving agent skills
+  + Three-layer coarse-to-fine retrieval
+  + Both memory methods AND benchmarks in one repo
+  - Academic/research-oriented (less production-ready)
+  - Storage backend not clearly specified
+  - Multiple methods require choosing which to use
+
+=============================================================================
+9. HippoRAG (OSU-NLP-Group/HippoRAG)
+=============================================================================
+
+ARCHITECTURE: Hippocampal indexing inspired by human brain
+  - Models the hippocampus's role in memory consolidation
+  - Uses OpenIE to extract entities and relationships from text
+  - Builds a knowledge graph from extracted triples
+  - Personalized PageRank for retrieval over the graph
+
+STORAGE: File-based (save_dir), uses LLM for OpenIE + embeddings
+
+KEY FEATURES:
+  - Neurobiologically inspired (hippocampus -> neocortex memory theory)
+  - OpenIE (Open Information Extraction) for triple extraction
+  - Knowledge graph construction from documents
+  - Personalized PageRank for graph-based retrieval
+  - Continual learning: can incrementally index new documents
+  - Multi-hop retrieval (associativity)
+  - Sense-making (integrating large complex contexts)
+  - Cost-efficient: cheap offline indexing, cheap online retrieval
+  - Supports OpenAI and local vLLM models
+  - Published at NeurIPS '24 (v1) and ICML '25 (v2)
+  - Works with NV-Embed, GritLM, Contriever embeddings
+
+UNIQUE vs LOCAL SQLite+GRAPH:
+  + Personalized PageRank over KG is unique retrieval mechanism
+  + Hippocampal theory mapping is academically rigorous
+  + OpenIE-based graph construction (not manual schema)
+  + Strong on multi-hop reasoning tasks
+  + Academic pedigree (NeurIPS, ICML)
+  - Research code, not a production framework
+  - Requires GPU for local LLM deployment
+  - No temporal tracking
+  - No built-in memory management (index once, query many)
+
+=============================================================================
+10. Graphiti (getzep/graphiti)
+=============================================================================
+
+ARCHITECTURE: Temporal context graph engine
+  - Entities (nodes) with evolving summaries
+  - Facts/Relationships (edges) with temporal validity windows
+  - Episodes (provenance) - raw data that produced facts
+  - Custom Types (ontology) via Pydantic models
+
+STORAGE: Neo4j, FalkorDB, Kuzu, or Amazon Neptune
+
+KEY FEATURES:
+  - BI-TEMPORAL TRACKING: facts have validity windows
+    (when it became true + when it was superseded)
+  - Automatic fact invalidation (old facts superseded, not deleted)
+  - Full provenance: every fact traces back to source episodes
+  - Prescribed + learned ontology (define types or let them emerge)
+  - Incremental graph construction (no batch recomputation)
+  - Hybrid retrieval: semantic embeddings + BM25 + graph traversal
+  - Sub-second query latency
+  - Contradiction handling with temporal history preserved
+  - MCP server integration
+  - Multiple graph backends (Neo4j, FalkorDB, Kuzu, Neptune)
+  - OpenAI (default), Anthropic, Groq, Gemini support
+
+UNIQUE vs LOCAL SQLite+GRAPH:
+  + TEMPORAL VALIDITY WINDOWS are the killer feature
+  + Bi-temporal model (valid time + transaction time)
+  + Provenance tracking to raw episodes
+  + Automatic contradiction resolution
+  + Incremental updates without recomputation
+  + Hybrid retrieval (semantic + keyword + graph)
+  + Most complete graph-based approach
+  - Requires graph database (Neo4j etc.) - not SQLite
+  - Heavier infrastructure requirement
+  - LLM calls required for ingestion
+
+=============================================================================
+COMPARISON MATRIX: vs LOCAL SQLite+GRAPH+EMBEDDING
+=============================================================================
+
+                    Storage         Temporal  Graph  Embedding  Local  Unique Moat
+                    ----            ----      ----   ----       ----   -----------
+MemPalace           ChromaDB        No        No*    Yes        Yes    Palace hierarchy, raw verbatim
+Beads               Dolt            Partial   Yes    No         Yes    Version-controlled SQL, compaction
+Memvid              Custom .mv2     Yes**     No     Yes        Yes    Single-file, frame-based
+memU                PostgreSQL      No        Yes    Yes        Semi   Proactive agent, FS metaphor
+Memori              Cloud           No        No     Yes        No     Attribution model, background aug
+MemOS               Neo4j+Qdrant    No        Yes    Yes        Semi   MemCube, feedback/correction
+ByteRover           Local+Cloud     No        Yes    Yes        Semi   Git-like VC, TUI REPL
+EverOS              Various         No        Yes*** Yes        Yes    Hypergraph, bio-inspired
+HippoRAG            Files           No        Yes    Yes        Yes    PageRank retrieval, hippocampal
+Graphiti            Neo4j/etc       YES       YES    Yes        Semi   Temporal validity windows
+
+* MemPalace has wings/rooms hierarchy but not graph edges per se
+** Memvid has time-travel on frames, not temporal fact validity
+*** HyperMem uses hyperedges (higher-order than standard graphs)
+
+=============================================================================
+WHAT'S ACTUALLY UNIQUE (vs a local SQLite+graph+embedding system):
+=============================================================================
+
+1. TEMPORAL FACT TRACKING: Only Graphiti does this properly (bi-temporal
+   validity windows, automatic invalidation). Your SQLite system would
+   need explicit valid_from/valid_to columns + invalidation logic.
+
+2. VERSION CONTROL: ByteRover (git-like VC on context) and Beads (Dolt
+   with cell-level merge). Your SQLite system would need something like
+   litestream or custom versioning.
+
+3. SINGLE-FILE PORTABILITY: Memvid's .mv2 format. SQLite is already
+   single-file, but Memvid adds frame-based structure and time-travel.
+
+4. HYPERGRAPH RELATIONSHIPS: EverOS HyperMem. Your SQLite system has
+   standard edges; hyperedges require a separate table for n-ary relations.
+
+5. PROACTIVE MEMORY: memU's background agent that predicts intent. This
+   is an application-layer concern, not a storage concern.
+
+6. PALACE HIERARCHY: MemPalace's wing/room/hall/tunnel structure. You
+   could replicate this with SQLite tables for hierarchical namespaces.
+
+7. MEMORY COMPACTION/DECAY: Beads' summarization of old tasks. This is
+   an application-layer strategy that could be implemented on any backend.
+
+8. PERSONALIZED PAGERANK: HippoRAG's retrieval mechanism. This is a
+   query-time algorithm, independent of storage backend.
+
+BOTTOM LINE: Most of these systems' innovations are at the APPLICATION
+LAYER (organization, retrieval algorithms, proactive behaviors) rather
+than the STORAGE LAYER. A SQLite+graph+embedding system provides the
+storage primitives; you'd still need to build the application logic.
+
+The exceptions with truly novel storage concerns:
+- Graphiti: temporal validity windows
+- Memvid: frame-based single-file format
+- Beads: Dolt-powered version control
+- EverOS: hypergraph data model
+
+=============================================================================

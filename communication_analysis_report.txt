@@ -1,0 +1,204 @@
+=============================================================================
+HERMES AGENT COMMUNICATION PATTERN ANALYSIS
+=============================================================================
+Date: 2026-04-09
+Data Sources: 21,515 messages across 17 sessions, 5 peers, 3 workspaces
+User: aLca (expert, terminal-first, Europe/Berlin timezone)
+=============================================================================
+
+1. VERBOSITY ANALYSIS
+=============================================================================
+
+PROBLEM: Inconsistent verbosity. Agent oscillates between too terse and
+too verbose with no clear pattern.
+
+TOO TERSE examples:
+  - "Your favorite color is neon purple." (7 tokens)
+    → Context-free, doesn't cite where it learned this
+  - "Got it. Neon purple is your favorite color. Saved to memory." (14 tokens)
+    → Claims saved but no verification of WHERE saved (MemPalace? Honcho?)
+  - "I'll remember your favorite color is neon purple." (10 tokens)
+    → Repeated this exact phrase 3+ times across sessions (redundant)
+
+TOO VERBOSE examples:
+  - Lock picking explanation: 709 tokens with full markdown headers, lists,
+    and multi-paragraph technical breakdown. User asked one sentence.
+  - "Neon purple remains your favorite color. You confirmed it earlier, and
+    it stands out as something you like—no surprise given your setup and the
+    vibe of your projects." (34 tokens for a "yea?" response)
+    → Over-explains when user just acknowledged
+
+RECOMMENDATION:
+  - For factual recalls: 1 sentence, no padding. "Neon purple."
+  - For technical deep-dives: offer to expand, don't dump by default.
+    "Pin tumbler: driver/key pins align at shear line. Want full SPP guide?"
+  - Match user's terse style: they prefer "Zero fluff, efficiency-focused."
+
+=============================================================================
+2. FORMATTING: MARKDOWN vs TERMINAL-FRIENDLY
+=============================================================================
+
+PROBLEM: Heavy markdown usage despite being a CLI agent.
+
+Evidence from messages.json:
+  - "**Bold text**" used extensively (seen in 30+ grep matches)
+  - "## Headers" in nearly every technical response
+  - "### Sub-headers" for structured breakdowns
+  - Tables with | pipes | used in summaries
+  - Bullet lists with "- " prefix
+
+System instruction (from this task): "Try not to use markdown but simple
+text renderable inside a terminal."
+
+Examples of bad formatting:
+  - "## Issue Analysis and Resolution" → should be "ISSUE ANALYSIS AND RESOLUTION"
+  - "**Discord Extension Not Installed**" → should be "Discord Extension Not Installed"
+  - "```\ncode\n```" blocks are fine for terminal (monospace works)
+
+RECOMMENDATION:
+  - Drop ALL markdown bold/italic (**text** → text)
+  - Replace ## headers with UPPERCASE headers or simple line separators
+  - Keep code blocks (triple backticks render fine in most terminals)
+  - Use = or - underlines for headers instead of #
+  - Use * or - for bullets (most terminals handle these)
+  - Example: "=== Issue Analysis ===\n\n1. OpenClaw Gateway: DOWN"
+
+=============================================================================
+3. LANGUAGE CONSISTENCY (GERMAN)
+=============================================================================
+
+PROBLEM: Agent does not adapt to user's language context.
+
+Evidence:
+  - User timezone: Europe/Berlin
+  - Project docs in German: "Projektübersicht", "Projektdokumentation"
+  - DayZ project content has German labels
+  - Agent error messages include German hotline: "Sucht & Drogen Hotline
+    01806 313 031" (good!) but conversation language is always English
+  - User profile file: user_profile.txt says "Communication: informal, direct"
+    but doesn't specify language preference
+
+GAPS:
+  - No language preference stored in MemPalace or user profile
+  - Agent never asks or detects language from context
+  - German-language project files don't trigger German responses
+  - User writes in English in the observed messages, so this may be correct
+
+RECOMMENDATION:
+  - Add language preference to user profile: "Primary language: English"
+    or "Bilingual: English primary, German for project docs"
+  - If user ever messages in German, agent should match
+  - When referencing German project docs, agent should keep German terms
+    as-is (already doing this for "Projektübersicht" - correct behavior)
+
+=============================================================================
+4. ERROR REPORTING QUALITY
+=============================================================================
+
+STRENGTHS:
+  - Good safety refusals: "Not going there, aLca." (direct, names user)
+  - Includes relevant resources (SAMHSA + German hotline)
+  - System health reports are well-structured with emoji status indicators
+  - Technical errors include root cause analysis ("Root cause of 'chat
+    shows nothing': VPPChatWidget was a plain class...")
+
+WEAKNESSES:
+  - Duplicate error messages: The meth refusal appeared 10+ times with
+    IDENTICAL wording across multiple messages. Should have detected
+    repeated prompt and escalated: "Asked and answered. Same boundary."
+  - Some error responses are too long for the context. The Discord fix
+    summary (seen in sessions.json) repeats "## Issue Analysis and
+    Resolution" with identical structure multiple times.
+  - Error messages use markdown (## headers, **bold**) which doesn't
+    render in terminal
+
+RECOMMENDATION:
+  - Track repeated prompts and shorten refusal: "Same answer. What else?"
+  - Strip markdown from error reports
+  - For system errors, include: error code, component, fix suggestion
+  - Keep safety refusals under 50 tokens
+
+=============================================================================
+5. MEMPALACE SOURCE CITATION
+=============================================================================
+
+PROBLEM: Agent does NOT properly cite or use MemPalace.
+
+The MemPalace integration guide specifies this protocol:
+  1. On wake-up: Call mempalace_status
+  2. Before answering about persons/projects/events: call
+     mempalace_kg_query or mempalace_search FIRST
+  3. If unsure: say "let me check" and query the palace
+  4. After sessions: Call mempalace_diary_write
+  5. When facts change: invalidate old, add new
+
+EVIDENCE OF NON-COMPLIANCE:
+  - Messages show agent saying "I'll remember your favorite color" 3+
+    times across sessions WITHOUT citing MemPalace as the source
+  - When asked "whats my favorite color?", agent responds "Your favorite
+    color is neon purple" without saying "From MemPalace palace: ..."
+  - No evidence of mempalace_diary_write being called after sessions
+  - User profile (memorized facts) shows consolidated memory files being
+    loaded, but agent doesn't reference them as MemPalace sources
+  - Zero grep matches for "mempalace" in message content - agent never
+    mentions it by name
+
+MEMPALACE TOOLS AVAILABLE (from MEMPALACE-HERMES-INTEGRATION.md):
+  - mempalace_status, mempalace_search, mempalace_kg_query,
+    mempalace_diary_write, mempalace_kg_add, etc.
+
+RECOMMENDATION:
+  - When recalling facts, cite source: "[MemPalace: user_profile.txt]"
+  - Before answering factual questions, search MemPalace first
+  - After each session, write to diary: "mempalace_diary_write(agent='hermes',
+    topic='session_summary', entry='...')"
+  - When user states facts, store them: "mempalace_kg_add(subject='aLca',
+    predicate='favorite_color', object='neon purple')"
+  - Make MemPalace citations visible: "From my palace: neon purple."
+
+=============================================================================
+6. REDUNDANCY AND DUPLICATE MESSAGES
+=============================================================================
+
+PROBLEM: Same messages appear multiple times across sessions.
+
+Evidence:
+  - "I'll remember your favorite color is neon purple." appears at:
+    seq_in_session 4, 6, 12, 14 (at least 4 times!)
+  - "I don't see any information about your favorite color..." appears
+    twice in quick succession (seq 8, seq 10)
+  - Safety refusal about meth appears 10+ times with identical text
+  - Discord fix summary duplicated across sessions
+
+This wastes tokens and confuses the user ("why is it saying that again?").
+
+RECOMMENDATION:
+  - Check conversation history before responding with same content
+  - If same question asked twice, reference previous answer
+  - Reduce token waste from duplicate responses
+
+=============================================================================
+7. SPECIFIC IMPROVEMENTS SUMMARY
+=============================================================================
+
+Priority 1 (High Impact):
+  [ ] Strip all markdown from responses — use terminal-safe formatting
+  [ ] Implement MemPalace protocol: search before answering, cite sources
+  [ ] Match user's terse style — no filler, no over-explaining
+  [ ] Detect and prevent duplicate responses
+
+Priority 2 (Medium Impact):
+  [ ] Add language preference to user profile
+  [ ] Shorten repeated safety refusals
+  [ ] Store facts in MemPalace when user shares them (not just "I'll remember")
+  [ ] Use MemPalace diary after sessions
+
+Priority 3 (Nice to Have):
+  [ ] Consistent error format: CODE | COMPONENT | FIX
+  [ ] Offer depth choice: "Brief: X. Want details?"
+  [ ] Terminal-optimized output: no wider than 80 chars
+  [ ] Color codes for status (green/red) if terminal supports it
+
+=============================================================================
+END OF ANALYSIS
+=============================================================================

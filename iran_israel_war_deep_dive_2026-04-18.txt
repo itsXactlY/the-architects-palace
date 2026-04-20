@@ -1,0 +1,185 @@
+==============================================================================
+IRAN-ISRAEL WAR DEEP DIVE REPORT — April 18, 2026
+==============================================================================
+
+SOURCES: Google News RSS, CoinGecko API, HN Algolia API, Polymarket API,
+         Reuters, NYT, BBC, Al Jazeera, CNBC, EIA, CBS, NPR, Fortune
+
+==============================================================================
+1. CURRENT MILITARY STATUS
+==============================================================================
+- US-Israel military operation against Iran ongoing since late Feb/early Mar 2026
+  (now in ~7th week / ~day 50+)
+- This appears to be SECOND phase — a "12-Day War" occurred in June 2025
+- Israel launched "broad wave of strikes" on Iran's infrastructure (NYT, Apr 15)
+- Iran escalating retaliatory strikes; US signals "long battle" (NYT, Apr 15)
+- 2 US military planes down; Iran hit Gulf refineries (NPR, Apr 3 - 5th week)
+- US refueling plane crashed in Iraq (NYT, Apr 15)
+- 7th US service member died; Mojtaba Khamenei named new supreme leader (CBS, Mar 9)
+- Israel-Lebanon 10-day ceasefire went into effect (NYT, Apr 16)
+- Houthis entered war on Iran's side, launched ballistic missiles
+- Trump considering "winding down" but no formal ceasefire with Iran yet
+- US House voted down effort to curtail Trump's war powers (Al Jazeera, Apr 16)
+- Over 100 international law experts warn US strikes may be war crimes (Just Security)
+
+==============================================================================
+2. CEASEFIRE STATUS & NEGOTIATIONS
+==============================================================================
+- Trump says talks going "very well" but warns ceasefire may not hold
+- Iran and US to hold second round of ceasefire talks in Pakistan (Monday)
+- Trump says he has "good news" on Iran but no clarity on peace deal
+- Trump uncertain: "Maybe I won't extend it" on ceasefire extension
+- Pakistan PM and military chief completed diplomatic tour for Iran peace
+- Israel-Lebanon ceasefire is separate from Iran situation
+- CURRENT PHASE: Ceasefire talks ongoing, fragile but active
+
+==============================================================================
+3. OIL & HORMUZ IMPACT
+==============================================================================
+- Strait of Hormuz was GRIDLOCKED/CLOSED for weeks during conflict
+- Gulf nations backed UN resolution authorizing "all necessary measures"
+  to reopen Hormuz (Times of Israel, Apr 2)
+- Iran announced Strait of Hormuz "open" during ceasefire talks
+- Oil prices PLUNGED on Hormuz reopening news:
+  * Brent fell below $90/barrel (from near $100 peak)
+  * "Oil prices plunge as Iran says Strait of Hormuz 'open'" (BBC)
+  * "Oil price drops below $90 after Hormuz open" (Guardian)
+- Earlier surge: "US crude jumps 11%, Brent nearly 8% after Trump vows attacks" (Reuters)
+- EIA: "Crude oil prices increased sharply in Q1 2026"
+- EIA boosted 2026 Brent projection to $96/barrel
+- ANZ expects Brent to end 2026 at $88 on Middle East supply losses
+- "The Iran war has shattered oil's price compass" (Reuters)
+- Oil trade was "paralyzed" during Hormuz closure
+
+==============================================================================
+4. CRYPTO MARKET REACTION
+==============================================================================
+Current prices (Apr 18, 2026 via CoinGecko):
+- BTC: $77,064 (+2.77% 24h) — 24h volume: $72.6B
+- ETH: $2,408 (+3.06% 24h) — 24h volume: $25.7B
+- USDT: $1.00 — 24h volume: $108.1B (elevated)
+- USDC: $0.9998 — 24h volume: $20.2B
+
+BTC 30-day range: $65,604 (low) to $77,957 (high) = 15.8% max drawdown
+ETH 30-day range: $1,973 (low) to $2,451 (high) = 19.5% max drawdown
+
+Key events:
+- "Bitcoin Price Braces for $60K as US-Iran Strikes Erase $128B in Flash Crash" (FXLeaders)
+- "Bitcoin Rebounds After Iran Strike Shock As $250M Liquidations Rock Crypto" (Yellow)
+- "Bitcoin recovers instantly after Iran war crashes price" (CryptoSlate)
+- "War in Iran: Crypto Volume Plunges 80%" (MEXC)
+- Iran crypto outflows jumped 700% minutes after strikes (Elliptic/CoinDesk)
+- $10.3M crypto outflows from Iran after Feb 28 strikes (WION)
+
+==============================================================================
+5. DXY (US DOLLAR INDEX)
+==============================================================================
+- "Dollar heads for STRONGEST MONTH since 2024 as Iran war drives safe-haven demand" (Seeking Alpha)
+- "US Dollar Index Grips 100.00 as Iran War Fears Rattle Markets" (MEXC)
+- "Dollar sheds bulk of Iran war premium, but few expect sharper drop" (Reuters)
+- "This is the real reason behind the US dollar's climb as Iran conflict drags on" (MarketWatch)
+- Risk-off sentiment clearly visible: USD surged as safe haven currency
+- USD/CHF below 0.7800 as talks resume
+
+==============================================================================
+6. STABLECOIN SIGNALS (USDT/USDC)
+==============================================================================
+- Stablecoin market cap hit RECORD $313 BILLION during US-Iran war
+- "Dollar-Pegged Stablecoins Surge to $313B in Risk-Off Pivot amid US-Iran Conflict" (Finance Magnates)
+- USDC market cap nears record $80B amid "capital flight" in UAE (TradingView)
+- Tether, Circle froze Wallex Iran exchange wallets (BeInCrypto)
+- Iranian crypto outflows jumped 700% post-strikes (Elliptic)
+- Capital flight signal: CONFIRMED — massive stablecoin accumulation
+  during conflict = risk-off, capital preservation behavior
+- TRON now holds more USDT than Ethereum ($85.3B in stablecoins)
+
+==============================================================================
+7. NUCLEAR RHETORIC / WMD MENTIONS
+==============================================================================
+- "When the Shooting Stops: Securing Iran's Nuclear Program After the War" (NTI)
+- Trump's "whole civilization will die" threat exploits ambiguity on war legality (Bulletin of Atomic Scientists)
+- Iranian clerics escalated war rhetoric as US ordered regional departures (Iran International)
+- "Why Israel's nukes get a pass while Iran is scrutinized" (Al Jazeera)
+- "Nuclear war against Iran?" (Independent Catholic News)
+- Israel fears "public rhetoric on Iran raise risk of unintended war" (Ynet)
+- Negotiations ongoing about nuclear program post-conflict
+- "How Trump's stated reasons, goals and timeline for Iran war have shifted" (Reuters)
+
+==============================================================================
+8. REDDIT/HN COMMUNITY ANALYSIS
+==============================================================================
+Reddit (from Pulse Wave 1):
+- Italy suspended 20+ year defense pact with Israel (17,360 pts r/worldnews)
+- Houthis entered war on Iran's side (12,770 pts)
+- France refused Israel airspace for US weapons transfers (12,355 pts)
+
+Hacker News:
+- "Iran War Widens as Iran Attacks Saudi Oil Infrastructure" (6pts)
+- "The Strait of Hormuz Oil Shock Is Now Heading West" (82pts, Mar 30)
+- "Why Little Was Done to Head Off Oil's Hormuz Problem" (5pts)
+- "Fighting with Iran has spread to tankers at sea" (4pts)
+- "US Navy will escort vessels via Strait of Hormuz" (7pts)
+- "What it will mean for the economy if Hormuz stays closed" (3pts)
+- "Iran's Guards challenges Trump to have US Navy escort oil tankers" (6pts)
+- "Newly created Polymarket accounts win big on well-timed Iran ceasefire bets" (168pts, Apr 9)
+- "Bets on US-Iran ceasefire show signs of insider knowledge, say experts" (193pts, Mar 23)
+- "The Strait of Hormuz is now open" (2pts, Apr 17)
+
+==============================================================================
+9. ESCALATION vs DE-ESCALATION TIMELINE
+==============================================================================
+Late Feb 2026: US-Israel strikes begin on Iran
+Early Mar:       War enters week 1-2, oil surges, Hormuz closes
+Mar 5:           Day 6 of US-Israel attacks (Al Jazeera)
+Mar 7:           Trump says war could last weeks (PBS)
+Mar 9:           7th US casualty; Mojtaba Khamenei named new supreme leader
+Mar 10:          Day 11 of attacks; "mission creep" criticism begins
+Mar 13:          Iran war paralyzes oil trade (CBS)
+Mar 14:          "Why Little Was Done to Head Off Hormuz Problem" (HN)
+Mar 20:          Trump says he doesn't want ceasefire but considering "winding down"
+Mar 23:          Polymarket insider trading concerns surface (193pts HN)
+Mar 30:          "Strait of Hormuz Oil Shock Heading West" — peak crisis (82pts HN)
+Apr 2:           Trump says "winding down"; Gulf nations push UN Hormuz resolution
+Apr 3:           5th week — 2 US planes down, Iran hits Gulf refineries
+Apr 9:           Polymarket ceasefire bets with insider knowledge flagged (168pts HN)
+Apr 15:          Israel "broad wave of strikes"; Trump considering wind-down
+Apr 16:          Israel-Lebanon 10-day ceasefire begins; US House rejects war limits
+Apr 17:          Hormuz declared "open"; oil plunges below $90
+Apr 18:          US-Iran ceasefire talks in Pakistan ongoing; 2nd round Monday
+
+ASSESSMENT: DE-ESCALATION PHASE — but fragile
+- Multiple ceasefire tracks active (Lebanon done, Iran in talks)
+- Hormuz reopening = supply fears easing
+- Trump signaling wind-down but not committed: "Maybe I won't extend it"
+- Risk: talks collapse → re-escalation with no off-ramp
+- Still ~day 50+ of conflict; no formal peace agreement
+
+==============================================================================
+10. POLYMARKET / PREDICTION MARKET STATUS
+==============================================================================
+- No specific "Iran ceasefire" market found in active Polymarket events
+  (Iran-specific markets may have resolved or been removed)
+- INSIDER TRADING SCANDAL: 193pt HN story on ceasefire bets showing
+  "signs of insider knowledge" (Mar 23)
+- Newly created accounts won big on "well-timed Iran ceasefire bets" (Apr 9)
+- Related active markets:
+  * US x Russia military clash ($598K volume)
+  * China invade Taiwan by 2027 ($19.6M volume)
+  * Russia-Ukraine ceasefire ($14M volume)
+  * Israel x Syria security agreement ($768K volume)
+  * Will Russia invade NATO country ($3.9M volume)
+
+==============================================================================
+OVERALL ASSESSMENT
+==============================================================================
+PHASE: De-escalation (fragile)
+WAR DURATION: ~50 days (7+ weeks)
+OIL IMPACT: Severe (Hormuz closed weeks, Brent peaked ~$100, now <$90)
+CRYPTO IMPACT: Flash crash erased $128B, BTC hit $65K, recovered to $77K
+DXY: Strongest month since 2024, gripping 100.00 on safe-haven flows
+STABLECOINS: Record $313B market cap = confirmed capital flight signal
+NUCLEAR RISK: Rhetoric elevated but no imminent WMD use signals
+CEASEFIRE ODDS: Moderate — talks active but Trump noncommittal
+KEY RISK: Pakistan talks Monday — if they fail, re-escalation likely
+
+==============================================================================

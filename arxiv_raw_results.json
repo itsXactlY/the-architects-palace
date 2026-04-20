@@ -1,0 +1,764 @@
+{
+  "multi_source": [
+    {
+      "title": "Multi-source Heterogeneous Public Opinion Analysis via Collaborative Reasoning and Adaptive Fusion: A Systematically Integrated Approach",
+      "authors": "Yi Liu",
+      "arxiv_id": "2602.15857v1",
+      "published": "2026-01-25",
+      "categories": "cs.CL",
+      "summary": "The analysis of public opinion from multiple heterogeneous sources presents significant challenges due to structural differences, semantic variations, and platform-specific biases. This paper introduces a novel Collaborative Reasoning and Adaptive Fusion (CRAF) framework that systematically integrates traditional feature-based methods with large language models (LLMs) through a structured multi-stage reasoning mechanism. Our approach features four key innovations: (1) a cross-platform collaborative attention module that aligns semantic representations while preserving source-specific characteristics, (2) a hierarchical adaptive fusion mechanism that dynamically weights features based on both data quality and task requirements, (3) a joint optimization strategy that simultaneously learns to"
+    },
+    {
+      "title": "A Late Collaborative Perception Framework for 3D Multi-Object and Multi-Source Association and Fusion",
+      "authors": "Maryem Fadili, Mohamed Anis Ghaoui, Louis Lecrosnier, Steve Pechberti, Redouane Khemmar",
+      "arxiv_id": "2507.02430v1",
+      "published": "2025-07-03",
+      "categories": "cs.RO, eess.IV, eess.SP",
+      "summary": "In autonomous driving, recent research has increasingly focused on collaborative perception based on deep learning to overcome the limitations of individual perception systems. Although these methods achieve high accuracy, they rely on high communication bandwidth and require unrestricted access to each agent's object detection model architecture and parameters. These constraints pose challenges real-world autonomous driving scenarios, where communication limitations and the need to safeguard proprietary models hinder practical implementation. To address this issue, we introduce a novel late collaborative framework for 3D multi-source and multi-object fusion, which operates solely on shared 3D bounding box attributes-category, size, position, and orientation-without necessitating direct ac"
+    },
+    {
+      "title": "Synergistic Fusion of Multi-Source Knowledge via Evidence Theory for High-Entropy Alloy Discovery",
+      "authors": "Minh-Quyet Ha, Dinh-Khiet Le, Duc-Anh Dao, Tien-Sinh Vu, Duong-Nguyen Nguyen...",
+      "arxiv_id": "2502.14631v1",
+      "published": "2025-02-20",
+      "categories": "cs.LG",
+      "summary": "Discovering novel high-entropy alloys (HEAs) with desirable properties is challenging due to the vast compositional space and complex phase formation mechanisms. Efficient exploration of this space requires a strategic approach that integrates heterogeneous knowledge sources. Here, we propose a framework that systematically combines knowledge extracted from computational material datasets with domain knowledge distilled from scientific literature using large language models (LLMs). A central feature of this approach is the explicit consideration of element substitutability, identifying chemically similar elements that can be interchanged to potentially stabilize desired HEAs. Dempster-Shafer theory, a mathematical framework for reasoning under uncertainty, is employed to model and combine "
+    },
+    {
+      "title": "Expand Heterogeneous Learning Systems with Selective Multi-Source Knowledge Fusion",
+      "authors": "Gaole Dai, Huatao Xu, Yifan Yang, Rui Tan, Mo Li",
+      "arxiv_id": "2412.04060v2",
+      "published": "2024-12-05",
+      "categories": "cs.AI",
+      "summary": "Expanding existing learning systems to provide high-quality customized models for more domains, such as new users, is challenged by the limited labeled data and the data and device heterogeneities. While knowledge distillation methods could overcome label scarcity and device heterogeneity, they assume the teachers are fully reliable and overlook the data heterogeneity, which prevents the direct adoption of existing models. To address this problem, this paper proposes a framework, HaT, to expand learning systems. It first selects multiple high-quality models from the system at a low cost and then fuses their knowledge by assigning sample-wise weights to their predictions. Later, the fused knowledge is selectively injected into the customized models based on the knowledge quality. Extensive "
+    },
+    {
+      "title": "Multi-Sources Fusion Learning for Multi-Points NLOS Localization in OFDM System",
+      "authors": "Bohao Wang, Zitao Shuai, Chongwen Huang, Qianqian Yang, Zhaohui Yang...",
+      "arxiv_id": "2409.02454v1",
+      "published": "2024-09-04",
+      "categories": "cs.IT, eess.SP",
+      "summary": "Accurate localization of mobile terminals is a pivotal aspect of integrated sensing and communication systems. Traditional fingerprint-based localization methods, which infer coordinates from channel information within pre-set rectangular areas, often face challenges due to the heterogeneous distribution of fingerprints inherent in non-line-of-sight (NLOS) scenarios, particularly within orthogonal frequency division multiplexing systems. To overcome this limitation, we develop a novel multi-sources information fusion learning framework referred to as the Autosync Multi-Domains NLOS Localization (AMDNLoc). Specifically, AMDNLoc employs a two-stage matched filter fused with a target tracking algorithm and iterative centroid-based clustering to automatically and irregularly segment NLOS regio"
+    },
+    {
+      "title": "MSFMamba: Multi-Scale Feature Fusion State Space Model for Multi-Source Remote Sensing Image Classification",
+      "authors": "Feng Gao, Xuepeng Jin, Xiaowei Zhou, Junyu Dong, Qian Du",
+      "arxiv_id": "2408.14255v2",
+      "published": "2024-08-26",
+      "categories": "eess.IV",
+      "summary": "In the field of multi-source remote sensing image classification, remarkable progress has been made by using Convolutional Neural Network (CNN) and Transformer. Recently, Mamba-based methods built upon the State Space Model (SSM) have shown great potential for long-range dependency modeling with linear complexity, but they have rarely been explored for multi-source remote sensing image classification tasks. To address this issue, we propose the Multi-Scale Feature Fusion Mamba (MSFMamba) network, a novel framework designed for the joint classification of hyperspectral image (HSI) and Light Detection and Ranging (LiDAR)/Synthetic Aperture Radar (SAR) data. The MSFMamba network is composed of three key components: the Multi-Scale Spatial Mamba (MSpa-Mamba) block, the Spectral Mamba (Spe-Mamb"
+    },
+    {
+      "title": "Heterogenous Multi-Source Data Fusion Through Input Mapping and Latent Variable Gaussian Process",
+      "authors": "Yigitcan Comlek, Sandipp Krishnan Ravi, Piyush Pandita, Sayan Ghosh, Liping Wang...",
+      "arxiv_id": "2407.11268v1",
+      "published": "2024-07-15",
+      "categories": "stat.ML, cs.CE, cs.LG",
+      "summary": "Artificial intelligence and machine learning frameworks have served as computationally efficient mapping between inputs and outputs for engineering problems. These mappings have enabled optimization and analysis routines that have warranted superior designs, ingenious material systems and optimized manufacturing processes. A common occurrence in such modeling endeavors is the existence of multiple source of data, each differentiated by fidelity, operating conditions, experimental conditions, and more. Data fusion frameworks have opened the possibility of combining such differentiated sources into single unified models, enabling improved accuracy and knowledge transfer. However, these frameworks encounter limitations when the different sources are heterogeneous in nature, i.e., not sharing "
+    },
+    {
+      "title": "Multi-Source Interactive Resilient Fusion Algorithm Based on RIEKF",
+      "authors": "Ye Xiaoyu, Song Fujun, Zhu Xiaohu, Zeng Qinghua",
+      "arxiv_id": "2403.01134v1",
+      "published": "2024-03-02",
+      "categories": "eess.SP",
+      "summary": "As the number of heterogeneous redundant sensors on unmanned aerial vehicle (UAV) increases, onboard sensors require a more rational and efficient credibility evaluation system and a resilient fusion framework to achieve the essence of seamless sensor group switching. A simple and efficient sensor credibility evaluation system is proposed to guide the selection of the optimal multi-source sensor submodel combination, thereby providing key model prior knowledge for multi-source resilient fusion. Furthermore, a multi-model interactive resilient fusion framework based on RIEKF is proposed, utilizing the defined sensor credibility indexes to guide the design of the model transition probability matrix, thereby reducing the sensitivity of submodel weights to fusion stability and solving the prob"
+    },
+    {
+      "title": "Multi-Sources Information Fusion Learning for Multi-Points NLOS Localization",
+      "authors": "Bohao Wang, Fenghao Zhu, Mengbing Liu, Chongwen Huang, Qianqian Yang...",
+      "arxiv_id": "2401.12538v3",
+      "published": "2024-01-23",
+      "categories": "cs.IT",
+      "summary": "Accurate localization of mobile terminals is crucial for integrated sensing and communication systems. Existing fingerprint localization methods, which deduce coordinates from channel information in pre-defined rectangular areas, struggle with the heterogeneous fingerprint distribution inherent in non-line-of-sight (NLOS) scenarios. To address the problem, we introduce a novel multi-source information fusion learning framework referred to as the Autosync Multi-Domain NLOS Localization (AMDNLoc). Specifically, AMDNLoc employs a two-stage matched filter fused with a target tracking algorithm and iterative centroid-based clustering to automatically and irregularly segment NLOS regions, ensuring uniform fingerprint distribution within channel state information across frequency, power, and time"
+    },
+    {
+      "title": "A Multi-Mode Structured Light 3D Imaging System with Multi-Source Information Fusion for Underwater Pipeline Detection",
+      "authors": "Qinghan Hu, Haijiang Zhu, Na Sun, Lei Chen, Zhengqiang Fan...",
+      "arxiv_id": "2512.11354v2",
+      "published": "2025-12-12",
+      "categories": "cs.CV",
+      "summary": "Underwater pipelines are highly susceptible to corrosion, which not only shorten their service life but also pose significant safety risks. Compared with manual inspection, the intelligent real-time imaging system for underwater pipeline detection has become a more reliable and practical solution. Among various underwater imaging techniques, structured light 3D imaging can restore the sufficient spatial detail for precise defect characterization. Therefore, this paper develops a multi-mode underwater structured light 3D imaging system for pipeline detection (UW-SLD system) based on multi-source information fusion. First, a rapid distortion correction (FDC) method is employed for efficient underwater image rectification. To overcome the challenges of extrinsic calibration among underwater s"
+    },
+    {
+      "title": "MedAide: Information Fusion and Anatomy of Medical Intents via LLM-based Agent Collaboration",
+      "authors": "Dingkang Yang, Jinjie Wei, Mingcheng Li, Jiyao Liu, Lihao Liu...",
+      "arxiv_id": "2410.12532v3",
+      "published": "2024-10-16",
+      "categories": "cs.CL",
+      "summary": "In healthcare intelligence, the ability to fuse heterogeneous, multi-intent information from diverse clinical sources is fundamental to building reliable decision-making systems. Large Language Model (LLM)-driven information interaction systems currently showing potential promise in the healthcare domain. Nevertheless, they often suffer from information redundancy and coupling when dealing with complex medical intents, leading to severe hallucinations and performance bottlenecks. To this end, we propose MedAide, an LLM-based medical multi-agent collaboration framework designed to enable intent-aware information fusion and coordinated reasoning across specialized healthcare domains. Specifically, we introduce a regularization-guided module that combines syntactic constraints with retrieval "
+    },
+    {
+      "title": "EMIF: Evidence-aware Multi-source Information Fusion Network for Explainable Fake News Detection",
+      "authors": "Qingxing Dong, Mengyi Zhang, Shiyuan Wu, Xiaozhen Wu",
+      "arxiv_id": "2407.01213v1",
+      "published": "2024-07-01",
+      "categories": "cs.SI",
+      "summary": "Extensive research on automatic fake news detection has been conducted due to the significant detrimental effects of fake news proliferation. Most existing approaches rely on a single source of evidence, such as comments or relevant news, to derive explanatory evidence for decision-making, demonstrating exceptional performance. However, their single evidence source suffers from two critical drawbacks: (i) noise abundance, and (ii) resilience deficiency. Inspired by the natural process of fake news identification, we propose an Evidence-aware Multi-source Information Fusion (EMIF) network that jointly leverages user comments and relevant news to make precise decision and excavate reliable evidence. To accomplish this, we initially construct a co-attention network to capture general semantic"
+    },
+    {
+      "title": "Deep learning-based astronomical multimodal data fusion: A comprehensive review",
+      "authors": "Wujun Shao, Dongwei Fan, Chenzhou Cui, Yunfei Xu, Shirui Wei...",
+      "arxiv_id": "2603.00699v1",
+      "published": "2026-02-28",
+      "categories": "astro-ph.IM",
+      "summary": "With the rapid advancements in observational technologies and the widespread implementation of large-scale sky surveys, diverse electromagnetic wave data (e.g., optical and infrared) and non-electromagnetic wave data (e.g., gravitational waves) have become increasingly accessible. Astronomy has thus entered an unprecedented era of data abundance and complexity. Astronomers have long relied on unimodal data analysis to perceive the universe, but these efforts often provide only limited insights when confronted with the current massive and heterogeneous astronomical data. In this context, multimodal data fusion (MDF), as an emerging method, provides new opportunities to enhance the value of astronomical data and deepening the understanding of the universe by integrating information from diff"
+    },
+    {
+      "title": "Trust-Aware Multimodal Data Fusion for Yield Estimation: A Case Study of the 2020 Beirut Explosion",
+      "authors": "Lekha Patel, Craig Ulmer, Stephen J. Verzi, Daniel J. Krofcheck, Indu Manickam...",
+      "arxiv_id": "2511.16816v1",
+      "published": "2025-11-20",
+      "categories": "stat.AP, stat.CO",
+      "summary": "The estimation of explosive yield from heterogeneous observational data presents fundamental challenges in inverse problems, particularly when combining traditional physical measurements with modern artificial intelligence-interpreted modalities. We present a novel Bayesian fractional posterior framework that fuses seismic waves, crater dimensions, synthetic aperture radar imagery, and vision-language model interpreted ground-level images to estimate the yield of the 2020 Beirut explosion. Unlike conventional approaches that may treat data sources equally, our method learns trust weights for each modality through a Dirichlet prior, automatically calibrating the relative information content of disparate observations. Applied to the Beirut explosion, the framework yields an estimate of 0.34-"
+    },
+    {
+      "title": "Robust Data Fusion via Subsampling",
+      "authors": "Jing Wang, HaiYing Wang, Kun Chen",
+      "arxiv_id": "2508.12048v1",
+      "published": "2025-08-16",
+      "categories": "stat.ML, cs.LG",
+      "summary": "Data fusion and transfer learning are rapidly growing fields that enhance model performance for a target population by leveraging other related data sources or tasks. The challenges lie in the various potential heterogeneities between the target and external data, as well as various practical concerns that prevent a naïve data integration. We consider a realistic scenario where the target data is limited in size while the external data is large but contaminated with outliers; such data contamination, along with other computational and operational constraints, necessitates proper selection or subsampling of the external data for transfer learning. To our knowledge,transfer learning and subsampling under data contamination have not been thoroughly investigated. We address this gap by studyin"
+    },
+    {
+      "title": "Data Fusion for Partial Identification of Causal Effects",
+      "authors": "Quinn Lanners, Cynthia Rudin, Alexander Volfovsky, Harsh Parikh",
+      "arxiv_id": "2505.24296v1",
+      "published": "2025-05-30",
+      "categories": "stat.ME, cs.LG, econ.EM",
+      "summary": "Data fusion techniques integrate information from heterogeneous data sources to improve learning, generalization, and decision making across data sciences. In causal inference, these methods leverage rich observational data to improve causal effect estimation, while maintaining the trustworthiness of randomized controlled trials. Existing approaches often relax the strong no unobserved confounding assumption by instead assuming exchangeability of counterfactual outcomes across data sources. However, when both assumptions simultaneously fail - a common scenario in practice - current methods cannot identify or estimate causal effects. We address this limitation by proposing a novel partial identification framework that enables researchers to answer key questions such as: Is the causal effect"
+    },
+    {
+      "title": "Research on Personalized Medical Intervention Strategy Generation System based on Group Relative Policy Optimization and Time-Series Data Fusion",
+      "authors": "Dingxin Lu, Shurui Wu, Xinyi Huang",
+      "arxiv_id": "2504.18631v1",
+      "published": "2025-04-25",
+      "categories": "cs.AI, cs.LG",
+      "summary": "With the timely formation of personalized intervention plans based on high-dimensional heterogeneous time series information becoming an important challenge in the medical field today, electronic medical records, wearables, and other multi-source medical data are increasingly generated and diversified. In this work, we develop a system to generate personalized medical intervention strategies based on Group Relative Policy Optimization (GRPO) and Time-Series Data Fusion. First, by incorporating relative policy constraints among the groups during policy gradient updates, we adaptively balance individual and group gains. To improve the robustness and interpretability of decision-making, a multi-layer neural network structure is employed to group-code patient characteristics. Second, for the r"
+    },
+    {
+      "title": "Enhanced ECG Arrhythmia Detection Accuracy by Optimizing Divergence-Based Data Fusion",
+      "authors": "Baozhuo Su, Qingli Dou, Kang Liu, Zhengxian Qu, Jerry Deng...",
+      "arxiv_id": "2504.02842v1",
+      "published": "2025-03-19",
+      "categories": "eess.SP, cs.LG, stat.AP",
+      "summary": "AI computation in healthcare faces significant challenges when clinical datasets are limited and heterogeneous. Integrating datasets from multiple sources and different equipments is critical for effective AI computation but is complicated by their diversity, complexity, and lack of representativeness, so we often need to join multiple datasets for analysis. The currently used method is fusion after normalization. But when using this method, it can introduce redundant information, decreasing the signal-to-noise ratio and reducing classification accuracy. To tackle this issue, we propose a feature-based fusion algorithm utilizing Kernel Density Estimation (KDE) and Kullback-Leibler (KL) divergence. Our approach involves initially preprocessing and continuous estimation on the extracted feat"
+    }
+  ],
+  "engagement": [
+    {
+      "title": "Beyond Leakage and Complexity: Towards Realistic and Efficient Information Cascade Prediction",
+      "authors": "Jie Peng, Rui Wang, Qiang Wang, Zhewei Wei, Bin Tong...",
+      "arxiv_id": "2510.25348v1",
+      "published": "2025-10-29",
+      "categories": "cs.LG, cs.SI",
+      "summary": "Information cascade popularity prediction is a key problem in analyzing content diffusion in social networks. However, current related works suffer from three critical limitations: (1) temporal leakage in current evaluation--random cascade-based splits allow models to access future information, yielding unrealistic results; (2) feature-poor datasets that lack downstream conversion signals (e.g., likes, comments, or purchases), which limits more practical applications; (3) computational inefficiency of complex graph-based methods that require days of training for marginal gains. We systematically address these challenges from three perspectives: task setup, dataset construction, and model design. First, we propose a time-ordered splitting strategy that chronologically partitions data into c"
+    },
+    {
+      "title": "Information Cascade Prediction under Public Emergencies: A Survey",
+      "authors": "Qi Zhang, Guang Wang, Li Lin, Kaiwen Xia, Shuai Wang",
+      "arxiv_id": "2404.01319v2",
+      "published": "2024-03-28",
+      "categories": "cs.SI, cs.AI, cs.CY",
+      "summary": "With the advent of the era of big data, massive information, expert experience, and high-accuracy models bring great opportunities to the information cascade prediction of public emergencies. However, the involvement of specialist knowledge from various disciplines has resulted in a primarily application-specific focus (e.g., earthquakes, floods, infectious diseases) for information cascade prediction of public emergencies. The lack of a unified prediction framework poses a challenge for classifying intersectional prediction methods across different application fields. This survey paper offers a systematic classification and summary of information cascade modeling, prediction, and application. We aim to help researchers identify cutting-edge research and comprehend models and methods of in"
+    },
+    {
+      "title": "Detecting Viral Social Events through Censored Observation with Deep Survival Analysis",
+      "authors": "Maryam Ramezani, Hossein Goli, AmirMohammad Izad, Hamid R. Rabiee",
+      "arxiv_id": "2410.01320v1",
+      "published": "2024-10-02",
+      "categories": "cs.SI",
+      "summary": "Users increasing activity across various social networks made it the most widely used platform for exchanging and propagating information among individuals. To spread information within a network, a user initially shared information on a social network, and then other users in direct contact with him might have shared that information. Information expanded throughout the network by repeatedly following this process. A set of information that became popular and was repeatedly shared by different individuals was called viral events. Identifying and analyzing viral social events led to valuable insights into the dynamics of information dissemination within a network. However, more importantly, proactive approaches emerged. In other words, by observing the dissemination pattern of a piece of i"
+    },
+    {
+      "title": "Image memorability predicts social media virality and externally-associated commenting",
+      "authors": "Shikang Peng, Wilma A. Bainbridge",
+      "arxiv_id": "2409.14659v3",
+      "published": "2024-09-23",
+      "categories": "cs.HC, cs.CE, cs.SI",
+      "summary": "Visual content on social media plays a key role in entertainment and information sharing, yet some images gain more engagement than others. We propose that image memorability - the ability to be remembered - may predict viral potential. Using 1,247 Reddit image posts across three timepoints, we assessed memorability with neural network ResMem and correlated the predicted memorability scores with virality metrics. Memorable images were consistently associated with more comments, even after controlling for image categories with ResNet-152. Semantic analysis revealed that memorable images relate to more neutral-affect comments, suggesting a distinct pathway to virality from emotional content. Additionally, visual consistency analysis showed that memorable posts inspired diverse, externally-as"
+    },
+    {
+      "title": "Avoiding Over-smoothing in Social Media Rumor Detection with Pre-trained Propagation Tree Transformer",
+      "authors": "Chaoqun Cui, Caiyan Jia",
+      "arxiv_id": "2603.22854v1",
+      "published": "2026-03-24",
+      "categories": "cs.CL, cs.AI",
+      "summary": "Deep learning techniques for rumor detection typically utilize Graph Neural Networks (GNNs) to analyze post relations. These methods, however, falter due to over-smoothing issues when processing rumor propagation structures, leading to declining performance. Our investigation into this issue reveals that over-smoothing is intrinsically tied to the structural characteristics of rumor propagation trees, in which the majority of nodes are 1-level nodes. Furthermore, GNNs struggle to capture long-range dependencies within these trees. To circumvent these challenges, we propose a Pre-Trained Propagation Tree Transformer (P2T3) method based on pure Transformer architecture. It extracts all conversation chains from a tree structure following the propagation direction of replies, utilizes token-wi"
+    },
+    {
+      "title": "LLM-Enhanced Rumor Detection via Virtual Node Induced Edge Prediction",
+      "authors": "Jiran Tao, Cheng Wang, Binyan Jiang",
+      "arxiv_id": "2602.13279v2",
+      "published": "2026-02-06",
+      "categories": "cs.SI, cs.AI",
+      "summary": "The rapid proliferation of rumors on social networks poses a significant threat to information integrity. While rumor dissemination forms complex structural patterns, existing detection methods often fail to capture the intricate interplay between textual coherence and propagation dynamics. Current approaches typically represent nodes through isolated textual embeddings, neglecting the semantic flow across the entire propagation path. To bridge this gap, we introduce a novel framework that integrates Large Language Models (LLMs) as a structural augmentation layer for graph-based rumor detection. Moving beyond conventional methods, our framework employs LLMs to evaluate information subchains and strategically introduce a virtual node into the graph. This structural modification converts lat"
+    },
+    {
+      "title": "Toward Effective Multi-Domain Rumor Detection in Social Networks Using Domain-Gated Mixture-of-Experts",
+      "authors": "Mohadeseh Sheikhqoraei, Zainabolhoda Heshmati, Zeinab Rajabi, Leila Rabiei",
+      "arxiv_id": "2602.21214v1",
+      "published": "2026-01-28",
+      "categories": "cs.SI, cs.CL, cs.IR",
+      "summary": "Social media platforms have become key channels for spreading and tracking rumors due to their widespread accessibility and ease of information sharing. Rumors can continuously emerge across diverse domains and topics, often with the intent to mislead society for personal or commercial gain. Therefore, developing methods that can accurately detect rumors at early stages is crucial to mitigating their negative impact. While existing approaches often specialize in single-domain detection, their performance degrades when applied to new domains due to shifts in data distribution, such as lexical patterns and propagation dynamics. To bridge this gap, this study introduces PerFact, a large-scale multi-domain rumor dataset comprising 8,034 annotated posts from the X platform, annotated into two p"
+    },
+    {
+      "title": "Multimodal Rumor Detection Enhanced by External Evidence and Forgery Features",
+      "authors": "Han Li, Hua Sun",
+      "arxiv_id": "2601.14954v2",
+      "published": "2026-01-21",
+      "categories": "cs.LG",
+      "summary": "Social media increasingly disseminates information through mixed image text posts, but rumors often exploit subtle inconsistencies and forged content, making detection based solely on post content difficult. Deep semantic mismatch rumors, which superficially align images and texts, pose particular challenges and threaten online public opinion. Existing multimodal rumor detection methods improve cross modal modeling but suffer from limited feature extraction, noisy alignment, and inflexible fusion strategies, while ignoring external factual evidence necessary for verifying complex rumors. To address these limitations, we propose a multimodal rumor detection model enhanced with external evidence and forgery features. The model uses a ResNet34 visual encoder, a BERT text encoder, and a forger"
+    },
+    {
+      "title": "TRGCN: A Hybrid Framework for Social Network Rumor Detection",
+      "authors": "Yanqin Yan, Suiyu Zhang, Dingguo Yu, Yijie Zhou, Cheng-Jun Wang...",
+      "arxiv_id": "2601.13573v1",
+      "published": "2026-01-20",
+      "categories": "cs.SI, physics.soc-ph",
+      "summary": "Accurate and efficient rumor detection is critical for information governance, particularly in the context of the rapid spread of misinformation on social networks. Traditional rumor detection relied primarily on manual analysis. With the continuous advancement of technology, machine learning and deep learning approaches for rumor identification have gradually emerged and gained prominence. However, previous approaches often struggle to simultaneously capture both the sequential and the global structural relationships among topological nodes within a social network. To tackle this issue, we introduce a hybrid model for detecting rumors that integrates a Graph Convolutional Network (GCN) with a Transformer architecture, aiming to leverage the complementary strengths of structural and semant"
+    },
+    {
+      "title": "LLM-based Few-Shot Early Rumor Detection with Imitation Agent",
+      "authors": "Fengzhu Zeng, Qian Shao, Ling Cheng, Wei Gao, Shih-Fen Cheng...",
+      "arxiv_id": "2512.18352v2",
+      "published": "2025-12-20",
+      "categories": "cs.CL, cs.AI",
+      "summary": "Early Rumor Detection (EARD) aims to identify the earliest point at which a claim can be accurately classified based on a sequence of social media posts. This is especially challenging in data-scarce settings. While Large Language Models (LLMs) perform well in few-shot NLP tasks, they are not well-suited for time-series data and are computationally expensive for both training and inference. In this work, we propose a novel EARD framework that combines an autonomous agent and an LLM-based detection model, where the agent acts as a reliable decision-maker for \\textit{early time point determination}, while the LLM serves as a powerful \\textit{rumor detector}. This approach offers the first solution for few-shot EARD, necessitating only the training of a lightweight agent and allowing the LLM "
+    },
+    {
+      "title": "Enhancing Rumor Detection Methods with Propagation Structure Infused Language Model",
+      "authors": "Chaoqun Cui, Siyuan Li, Kunkun Ma, Caiyan Jia",
+      "arxiv_id": "2508.07209v1",
+      "published": "2025-08-10",
+      "categories": "cs.CL, cs.SI",
+      "summary": "Pretrained Language Models (PLMs) have excelled in various Natural Language Processing tasks, benefiting from large-scale pretraining and self-attention mechanism's ability to capture long-range dependencies. However, their performance on social media application tasks like rumor detection remains suboptimal. We attribute this to mismatches between pretraining corpora and social texts, inadequate handling of unique social symbols, and pretraining tasks ill-suited for modeling user engagements implicit in propagation structures. To address these issues, we propose a continue pretraining strategy called Post Engagement Prediction (PEP) to infuse information from propagation structures into PLMs. PEP makes models to predict root, branch, and parent relations between posts, capturing interacti"
+    },
+    {
+      "title": "Towards Real-World Rumor Detection: Anomaly Detection Framework with Graph Supervised Contrastive Learning",
+      "authors": "Chaoqun Cui, Caiyan Jia",
+      "arxiv_id": "2508.07205v1",
+      "published": "2025-08-10",
+      "categories": "cs.SI, cs.CL",
+      "summary": "Current rumor detection methods based on propagation structure learning predominately treat rumor detection as a class-balanced classification task on limited labeled data. However, real-world social media data exhibits an imbalanced distribution with a minority of rumors among massive regular posts. To address the data scarcity and imbalance issues, we construct two large-scale conversation datasets from Weibo and Twitter and analyze the domain distributions. We find obvious differences between rumor and non-rumor distributions, with non-rumors mostly in entertainment domains while rumors concentrate in news, indicating the conformity of rumor detection to an anomaly detection paradigm. Correspondingly, we propose the Anomaly Detection framework with Graph Supervised Contrastive Learning "
+    },
+    {
+      "title": "Propagation Tree Is Not Deep: Adaptive Graph Contrastive Learning Approach for Rumor Detection",
+      "authors": "Chaoqun Cui, Caiyan Jia",
+      "arxiv_id": "2508.07201v1",
+      "published": "2025-08-10",
+      "categories": "cs.SI, cs.AI, cs.CL",
+      "summary": "Rumor detection on social media has become increasingly important. Most existing graph-based models presume rumor propagation trees (RPTs) have deep structures and learn sequential stance features along branches. However, through statistical analysis on real-world datasets, we find RPTs exhibit wide structures, with most nodes being shallow 1-level replies. To focus learning on intensive substructures, we propose Rumor Adaptive Graph Contrastive Learning (RAGCL) method with adaptive view augmentation guided by node centralities. We summarize three principles for RPT augmentation: 1) exempt root nodes, 2) retain deep reply nodes, 3) preserve lower-level nodes in deep sections. We employ node dropping, attribute masking and edge dropping with probabilities from centrality-based importance sc"
+    },
+    {
+      "title": "Graph Representation Learning with Massive Unlabeled Data for Rumor Detection",
+      "authors": "Chaoqun Cui, Caiyan Jia",
+      "arxiv_id": "2508.04252v1",
+      "published": "2025-08-06",
+      "categories": "cs.SI, cs.CL",
+      "summary": "With the development of social media, rumors spread quickly, cause great harm to society and economy. Thereby, many effective rumor detection methods have been developed, among which the rumor propagation structure learning based methods are particularly effective compared to other methods. However, the existing methods still suffer from many issues including the difficulty to obtain large-scale labeled rumor datasets, which leads to the low generalization ability and the performance degeneration on new events since rumors are time-critical and usually appear with hot topics or newly emergent events. In order to solve the above problems, in this study, we used large-scale unlabeled topic datasets crawled from the social media platform Weibo and Twitter with claim propagation structure to i"
+    },
+    {
+      "title": "ISMAF: Intrinsic-Social Modality Alignment and Fusion for Multimodal Rumor Detection",
+      "authors": "Zihao Yu, Xiang Li, Jing Zhang",
+      "arxiv_id": "2505.24176v1",
+      "published": "2025-05-30",
+      "categories": "cs.MM",
+      "summary": "The rapid dissemination of rumors on social media highlights the urgent need for automatic detection methods to safeguard societal trust and stability. While existing multimodal rumor detection models primarily emphasize capturing consistency between intrinsic modalities (e.g., news text and images), they often overlook the intricate interplay between intrinsic and social modalities. This limitation hampers the ability to fully capture nuanced relationships that are crucial for a comprehensive understanding. Additionally, current methods struggle with effectively fusing social context with textual and visual information, resulting in fragmented interpretations. To address these challenges, this paper proposes a novel Intrinsic-Social Modality Alignment and Fusion (ISMAF) framework for mult"
+    },
+    {
+      "title": "RAGAT-Mind: A Multi-Granular Modeling Approach for Rumor Detection Based on MindSpore",
+      "authors": "Zhenkai Qin, Guifang Yang, Dongze Wu",
+      "arxiv_id": "2504.17574v1",
+      "published": "2025-04-24",
+      "categories": "cs.CL, cs.CY",
+      "summary": "As false information continues to proliferate across social media platforms, effective rumor detection has emerged as a pressing challenge in natural language processing. This paper proposes RAGAT-Mind, a multi-granular modeling approach for Chinese rumor detection, built upon the MindSpore deep learning framework. The model integrates TextCNN for local semantic extraction, bidirectional GRU for sequential context learning, Multi-Head Self-Attention for global dependency focusing, and Bidirectional Graph Convolutional Networks (BiGCN) for structural representation of word co-occurrence graphs. Experiments on the Weibo1-Rumor dataset demonstrate that RAGAT-Mind achieves superior classification performance, attaining 99.2% accuracy and a macro-F1 score of 0.9919. The results validate the eff"
+    },
+    {
+      "title": "Enhancing Social Media Rumor Detection: A Semantic and Graph Neural Network Approach for the 2024 Global Election",
+      "authors": "Liu Yan, Liu Yunpeng, Zhao Liang",
+      "arxiv_id": "2503.01394v1",
+      "published": "2025-03-03",
+      "categories": "cs.SI, cs.AI",
+      "summary": "The development of social media platforms has revolutionized the speed and manner in which information is disseminated, leading to both beneficial and detrimental effects on society. While these platforms facilitate rapid communication, they also accelerate the spread of rumors and extremist speech, impacting public perception and behavior significantly. This issue is particularly pronounced during election periods, where the influence of social media on election outcomes has become a matter of global concern. With the unprecedented number of elections in 2024, against this backdrop, the election ecosystem has encountered unprecedented challenges. This study addresses the urgent need for effective rumor detection on social media by proposing a novel method that combines semantic analysis w"
+    },
+    {
+      "title": "Rumor Detection by Multi-task Suffix Learning based on Time-series Dual Sentiments",
+      "authors": "Zhiwei Liu, Kailai Yang, Eduard Hovy, Sophia Ananiadou",
+      "arxiv_id": "2502.14383v2",
+      "published": "2025-02-20",
+      "categories": "cs.CL",
+      "summary": "The widespread dissemination of rumors on social media has a significant impact on people's lives, potentially leading to public panic and fear. Rumors often evoke specific sentiments, resonating with readers and prompting sharing. To effectively detect and track rumors, it is essential to observe the fine-grained sentiments of both source and response message pairs as the rumor evolves over time. However, current rumor detection methods fail to account for this aspect. In this paper, we propose MSuf, the first multi-task suffix learning framework for rumor detection and tracking using time series dual (coupled) sentiments. MSuf includes three modules: (1) an LLM to extract sentiment intensity features and sort them chronologically; (2) a module that fuses the sorted sentiment features wit"
+    },
+    {
+      "title": "Rumor Detection on Social Media with Temporal Propagation Structure Optimization",
+      "authors": "Xingyu Peng, Junran Wu, Ruomei Liu, Ke Xu",
+      "arxiv_id": "2412.08316v2",
+      "published": "2024-12-11",
+      "categories": "cs.SI, cs.CL",
+      "summary": "Traditional methods for detecting rumors on social media primarily focus on analyzing textual content, often struggling to capture the complexity of online interactions. Recent research has shifted towards leveraging graph neural networks to model the hierarchical conversation structure that emerges during rumor propagation. However, these methods tend to overlook the temporal aspect of rumor propagation and may disregard potential noise within the propagation structure. In this paper, we propose a novel approach that incorporates temporal information by constructing a weighted propagation tree, where the weight of each edge represents the time interval between connected posts. Drawing upon the theory of structural entropy, we transform this tree into a coding tree. This transformation aim"
+    }
+  ],
+  "bandit_source": [
+    {
+      "title": "Bandit on the Hunt: Dynamic Crawling for Cyber Threat Intelligence",
+      "authors": "Philipp Kuehn, Dilara Nadermahmoodi, Markus Bayer, Christian Reuter",
+      "arxiv_id": "2504.18375v1",
+      "published": "2025-04-25",
+      "categories": "cs.CR",
+      "summary": "Public information contains valuable Cyber Threat Intelligence (CTI) that is used to prevent future attacks. While standards exist for sharing this information, much appears in non-standardized news articles or blogs. Monitoring online sources for threats is time-consuming and source selection is uncertain. Current research focuses on extracting Indicators of Compromise from known sources, rarely addressing new source identification. This paper proposes a CTI-focused crawler using multi-armed bandit (MAB) and various crawling strategies. It employs SBERT to identify relevant documents while dynamically adapting its crawling path. Our system ThreatCrawl achieves a harvest rate exceeding 25% and expands its seed by over 300% while maintaining topical focus. Additionally, the crawler identifi"
+    },
+    {
+      "title": "Scale-Invariant Sampling in Multi-Arm Bandit Motion Planning for Object Extraction",
+      "authors": "Servet B. Bayraktar, Andreas Orthey, Marc Toussaint",
+      "arxiv_id": "2604.14026v1",
+      "published": "2026-04-15",
+      "categories": "cs.RO",
+      "summary": "Object extraction tasks often occur in disassembly problems, where bolts, screws, or pins have to be removed from tight, narrow spaces. In such problems, the distance to the environment is often on the millimeter scale. Sampling-based planners can solve such problems and provide completeness guarantees. However, sampling becomes a bottleneck, since almost all motions will result in collisions with the environment. To overcome this problem, we propose a novel scale-invariant sampling strategy which explores the configuration space using a grow-shrink search to find useful, high-entropy sampling scales. Once a useful sampling scale has been found, our framework exploits this scale by using a principal components analysis (PCA) to find useful directions for object extraction. We embed this sa"
+    },
+    {
+      "title": "MAB-DQA: Addressing Query Aspect Importance in Document Question Answering with Multi-Armed Bandits",
+      "authors": "Yixin Xiang, Yunshan Ma, Xiaoyu Du, Yibing Chen, Yanxin Zhang...",
+      "arxiv_id": "2604.08952v2",
+      "published": "2026-04-10",
+      "categories": "cs.CL, cs.IR",
+      "summary": "Document Question Answering (DQA) involves generating answers from a document based on a user's query, representing a key task in document understanding. This task requires interpreting visual layouts, which has prompted recent studies to adopt multimodal Retrieval-Augmented Generation (RAG) that processes page images for answer generation. However, in multimodal RAG, visual DQA struggles to utilize a large number of images effectively, as the retrieval stage often retains only a few candidate pages (e.g., Top-4), causing informative but less visually salient content to be overlooked in favor of common yet low-information pages. To address this issue, we propose a Multi-Armed Bandit-based DQA framework (MAB-DQA) to explicitly model the varying importance of multiple implicit aspects in a q"
+    },
+    {
+      "title": "Analysis of Search Heuristics in the Multi-Armed Bandit Setting",
+      "authors": "Jasmin Brandt, Barbara Hammer, Timo Kötzing, Jurek Sander",
+      "arxiv_id": "2604.08109v1",
+      "published": "2026-04-09",
+      "categories": "cs.NE",
+      "summary": "We consider the classic Multi-Armed Bandit setting to understand the exploration/exploitation tradeoffs made by different search heuristics. Since many search heuristics work by comparing different options (in evolutionary algorithms called \"individuals\"; in the Bandit literature called \"arms\"), we work with the \"Dueling Bandits\" setting. In each iteration, a comparison between different arms can be made; in the binary stochastic setting, each arm has a fixed winning probability against any other arm. A Condorcet winner is any arm that beats every other arm with a probability strictly higher than $1/2$. We show that evolutionary algorithms are rather bad at identifying the Condorcet winner: Even if the Condorcet winner beats every other arm with a probability $1-p$, the (1+1) EA, in its st"
+    },
+    {
+      "title": "An LP-based Sampling Policy for Multi-Armed Bandits with Side-Observations and Stochastic Availability",
+      "authors": "Ashutosh Soni, Peizhong Ju, Atilla Eryilmaz, Ness B. Shroff",
+      "arxiv_id": "2603.26647v1",
+      "published": "2026-03-27",
+      "categories": "cs.LG, eess.SY",
+      "summary": "We study the stochastic multi-armed bandit (MAB) problem where an underlying network structure enables side-observations across related actions. We use a bipartite graph to link actions to a set of unknowns, such that selecting an action reveals observations for all the unknowns it is connected to. While previous works rely on the assumption that all actions are permanently accessible, we investigate the more practical setting of stochastic availability, where the set of feasible actions (the \"activation set\") varies dynamically in each round. This framework models real-world systems with both structural dependencies and volatility, such as social networks where users provide side-information about their peers' preferences, yet are not always online to be queried. To address this challenge"
+    },
+    {
+      "title": "ALMAB-DC: Active Learning, Multi-Armed Bandits, and Distributed Computing for Sequential Experimental Design and Black-Box Optimization",
+      "authors": "Foo Hui-Mean, Yuan-chin I Chang",
+      "arxiv_id": "2603.21180v3",
+      "published": "2026-03-22",
+      "categories": "cs.LG, stat.CO, stat.ME",
+      "summary": "Sequential experimental design under expensive, gradient-free objectives is a central challenge in computational statistics: evaluation budgets are tightly constrained and information must be extracted efficiently from each observation. We propose \\textbf{ALMAB-DC}, a GP-based sequential design framework combining active learning, multi-armed bandits (MAB), and distributed asynchronous computing for expensive black-box experimentation. A Gaussian process surrogate with uncertainty-aware acquisition identifies informative query points; a UCB or Thompson-sampling bandit controller allocates evaluations across parallel workers; and an asynchronous scheduler handles heterogeneous runtimes. We present cumulative regret bounds for the bandit components and characterize parallel scalability via A"
+    },
+    {
+      "title": "Design Experiments to Compare Multi-armed Bandit Algorithms",
+      "authors": "Huiling Meng, Ningyuan Chen, Xuefeng Gao",
+      "arxiv_id": "2603.05919v2",
+      "published": "2026-03-06",
+      "categories": "cs.LG, math.ST, stat.ML",
+      "summary": "Online platforms routinely compare multi-armed bandit algorithms, such as UCB and Thompson Sampling, to select the best-performing policy. Unlike standard A/B tests for static treatments, each run of a bandit algorithm over $T$ users produces only one trajectory, because the algorithm's decisions depend on all past interactions. Reliable inference therefore demands many independent restarts of the algorithm, making experimentation costly and delaying deployment decisions. We propose Artificial Replay (AR) as a new experimental design for this problem. AR first runs one policy and records its trajectory. When the second policy is executed, it reuses a recorded reward whenever it selects an action the first policy already took, and queries the real environment only otherwise. We develop a ne"
+    },
+    {
+      "title": "Truthful Reverse Auctions for Adaptive Selection via Contextual Multi-Armed Bandits",
+      "authors": "Pronoy Patra, Sankarshan Damle, Manisha Padala, Sujit Gujar",
+      "arxiv_id": "2602.14476v1",
+      "published": "2026-02-16",
+      "categories": "cs.GT",
+      "summary": "We study the problem of selecting large language models (LLMs) for user queries in settings where multiple LLM providers submit the cost of solving a query. From the users' perspective, choosing an optimal model is a sequential, query-dependent decision problem: high-capacity models offer more reliable outputs but are costlier, while lightweight models are faster and cheaper. We formalize this interaction as a reverse auction design problem with contextual online learning, where the user adaptively discovers which model performs best while eliciting costs from competing LLM providers. Existing multi-armed bandit (MAB) mechanisms focus on forward auctions and social welfare, leaving open the challenges of reverse auctions, provider-optimal outcomes, and contextual adaptation. We address the"
+    },
+    {
+      "title": "A Component-Based Survey of Interactions between Large Language Models and Multi-Armed Bandits",
+      "authors": "Siguang Chen, Chunli Lv, Miao Xie",
+      "arxiv_id": "2601.12945v3",
+      "published": "2026-01-19",
+      "categories": "cs.CL, cs.LG",
+      "summary": "Large language models (LLMs) have become powerful and widely used systems for language understanding and generation, while multi-armed bandit (MAB) algorithms provide a principled framework for adaptive decision-making under uncertainty. This survey explores the potential at the intersection of these two fields. As we know, it is the first survey to systematically review the bidirectional interaction between large language models and multi-armed bandits at the component level. We highlight the bidirectional benefits: MAB algorithms address critical LLM challenges, spanning from pre-training to retrieval-augmented generation (RAG) and personalization. Conversely, LLMs enhance MAB systems by redefining core components such as arm definition and environment modeling, thereby improving decisio"
+    },
+    {
+      "title": "Meta-Learning Multi-armed Bandits for Beam Tracking in 5G and 6G Networks",
+      "authors": "Alexander Mattick, George Yammine, Georgios Kontes, Setareh Maghsudi, Christopher Mutschler",
+      "arxiv_id": "2512.05680v1",
+      "published": "2025-12-05",
+      "categories": "cs.LG",
+      "summary": "Beamforming-capable antenna arrays with many elements enable higher data rates in next generation 5G and 6G networks. In current practice, analog beamforming uses a codebook of pre-configured beams with each of them radiating towards a specific direction, and a beam management function continuously selects \\textit{optimal} beams for moving user equipments (UEs). However, large codebooks and effects caused by reflections or blockages of beams make an optimal beam selection challenging. In contrast to previous work and standardization efforts that opt for supervised learning to train classifiers to predict the next best beam based on previously selected beams we formulate the problem as a partially observable Markov decision process (POMDP) and model the environment as the codebook itself. A"
+    },
+    {
+      "title": "KernelBand: Steering LLM-based Kernel Optimization via Hardware-Aware Multi-Armed Bandits",
+      "authors": "Dezhi Ran, Shuxiao Xie, Mingfang Ji, Anmin Liu, Mengzhou Wu...",
+      "arxiv_id": "2511.18868v2",
+      "published": "2025-11-24",
+      "categories": "cs.LG, cs.AI",
+      "summary": "High-performance GPU kernels are critical for efficient LLM serving, yet their optimization remains a bottleneck requiring deep system expertise. While code LLMs show promise in generating functionally correct code, kernel optimization is intrinsically a search problem over a vast optimization space. The fundamental mismatch prevents existing LLM agents from efficiently exploring the optimization space for diverse hardware and compute patterns. To bridge the gap, we present KernelBand, a framework that formulates kernel optimization as a Multi-Armed Bandit (MAB) problem, explicitly balancing exploration and exploitation to unlock the potential of code LLMs. To navigate the infinite arm space of optimization strategies applied to candidate kernels, we design two key mechanisms: a hardware-a"
+    },
+    {
+      "title": "Constrained Feedback Learning for Non-Stationary Multi-Armed Bandits",
+      "authors": "Shaoang Li, Jian Li",
+      "arxiv_id": "2509.15073v1",
+      "published": "2025-09-18",
+      "categories": "cs.LG",
+      "summary": "Non-stationary multi-armed bandits enable agents to adapt to changing environments by incorporating mechanisms to detect and respond to shifts in reward distributions, making them well-suited for dynamic settings. However, existing approaches typically assume that reward feedback is available at every round - an assumption that overlooks many real-world scenarios where feedback is limited. In this paper, we take a significant step forward by introducing a new model of constrained feedback in non-stationary multi-armed bandits, where the availability of reward feedback is restricted. We propose the first prior-free algorithm - that is, one that does not require prior knowledge of the degree of non-stationarity - that achieves near-optimal dynamic regret in this setting. Specifically, our al"
+    },
+    {
+      "title": "ParBalans: Parallel Multi-Armed Bandits-based Adaptive Large Neighborhood Search",
+      "authors": "Alican Yilmaz, Junyang Cai, Serdar Kadioglu, Bistra Dilkina",
+      "arxiv_id": "2508.06736v1",
+      "published": "2025-08-08",
+      "categories": "cs.AI, cs.LG",
+      "summary": "Solving Mixed-Integer Programming (MIP) problems often requires substantial computational resources due to their combinatorial nature. Parallelization has emerged as a critical strategy to accelerate solution times and enhance scalability to tackle large, complex instances. This paper investigates the parallelization capabilities of Balans, a recently proposed multi-armed bandits-based adaptive large neighborhood search for MIPs. While Balans's modular architecture inherently supports parallel exploration of diverse parameter configurations, this potential has not been thoroughly examined. To address this gap, we introduce ParBalans, an extension that leverages both solver-level and algorithmic-level parallelism to improve performance on challenging MIP instances. Our experimental results "
+    },
+    {
+      "title": "Context Attribution with Multi-Armed Bandit Optimization",
+      "authors": "Deng Pan, Keerthiram Murugesan, Nuno Moniz, Nitesh Chawla",
+      "arxiv_id": "2506.19977v1",
+      "published": "2025-06-24",
+      "categories": "cs.AI",
+      "summary": "Understanding which parts of the retrieved context contribute to a large language model's generated answer is essential for building interpretable and trustworthy generative QA systems. We propose a novel framework that formulates context attribution as a combinatorial multi-armed bandit (CMAB) problem. Each context segment is treated as a bandit arm, and we employ Combinatorial Thompson Sampling (CTS) to efficiently explore the exponentially large space of context subsets under a limited query budget. Our method defines a reward function based on normalized token likelihoods, capturing how well a subset of segments supports the original model response. Unlike traditional perturbation-based attribution methods such as SHAP, which sample subsets uniformly and incur high computational costs,"
+    },
+    {
+      "title": "Quantile Multi-Armed Bandits with 1-bit Feedback",
+      "authors": "Ivan Lau, Jonathan Scarlett",
+      "arxiv_id": "2502.06678v1",
+      "published": "2025-02-10",
+      "categories": "stat.ML, cs.IT, cs.LG",
+      "summary": "In this paper, we study a variant of best-arm identification involving elements of risk sensitivity and communication constraints. Specifically, the goal of the learner is to identify the arm with the highest quantile reward, while the communication from an agent (who observes rewards) and the learner (who chooses actions) is restricted to only one bit of feedback per arm pull. We propose an algorithm that utilizes noisy binary search as a subroutine, allowing the learner to estimate quantile rewards through 1-bit feedback. We derive an instance-dependent upper bound on the sample complexity of our algorithm and provide an algorithm-independent lower bound for specific instances, with the two matching to within logarithmic factors under mild conditions, or even to within constant factors i"
+    },
+    {
+      "title": "Data-driven Spatial Classification using Multi-Arm Bandits for Monitoring with Energy-Constrained Mobile Robots",
+      "authors": "Xiaoshan Lin, Siddharth Nayak, Stefano Di Cairano, Abraham P. Vinod",
+      "arxiv_id": "2501.08222v1",
+      "published": "2025-01-14",
+      "categories": "cs.RO",
+      "summary": "We consider the spatial classification problem for monitoring using data collected by a coordinated team of mobile robots. Such classification problems arise in several applications including search-and-rescue and precision agriculture. Specifically, we want to classify the regions of a search environment into interesting and uninteresting as quickly as possible using a team of mobile sensors and mobile charging stations. We develop a data-driven strategy that accommodates the noise in sensed data and the limited energy capacity of the sensors, and generates collision-free motion plans for the team. We propose a bi-level approach, where a high-level planner leverages a multi-armed bandit framework to determine the potential regions of interest for the drones to visit next based on the data"
+    },
+    {
+      "title": "ConsRoute:Consistency-Aware Adaptive Query Routing for Cloud-Edge-Device Large Language Models",
+      "authors": "Haoyu Qiao, Hao Zhang, Shanwen Mao, Siyao Cheng, Jie Liu",
+      "arxiv_id": "2603.21237v1",
+      "published": "2026-03-22",
+      "categories": "cs.AI",
+      "summary": "Large language models (LLMs) deliver impressive capabilities but incur substantial inference latency and cost, which hinders their deployment in latency-sensitive and resource-constrained scenarios. Cloud-edge-device collaborative inference has emerged as a promising paradigm by dynamically routing queries to models of different capacities across tiers. In this paper, we propose ConsRoute, a lightweight, semantic-aware, and adaptive routing framework that significantly improves inference efficiency while minimizing impact on response quality. Unlike prior routing methods that rely on predicting coarse-grained output quality gaps, ConsRoute leverages a reranker to directly assess the semantic consistency between responses generated by models at different tiers, yielding fine-grained soft su"
+    },
+    {
+      "title": "Let Multimodal Embedders Learn When to Augment Query via Adaptive Query Augmentation",
+      "authors": "Wongyu Kim, Hochang Lee, Sanghak Lee, Yoonsung Kim, Jaehyun Park",
+      "arxiv_id": "2511.02358v1",
+      "published": "2025-11-04",
+      "categories": "cs.CL, cs.AI, cs.IR",
+      "summary": "Query augmentation makes queries more meaningful by appending further information to the queries to find relevant documents. Current studies have proposed Large Language Model (LLM)-based embedders, which learn representation for embedding and generation for query augmentation in a multi-task manner by leveraging the generative capabilities of LLM. During inference, these jointly trained embedders have conducted query augmentation followed by embedding, showing effective results. However, augmenting every query leads to substantial embedding latency and query augmentation can be detrimental to performance for some queries. Also, previous methods have not been explored in multimodal environments. To tackle these problems, we propose M-Solomon, a universal multimodal embedder that can adapti"
+    },
+    {
+      "title": "Adaptive Querying for Reward Learning from Human Feedback",
+      "authors": "Yashwanthi Anand, Nnamdi Nwagwu, Kevin Sabbe, Naomi T. Fitter, Sandhya Saisubramanian",
+      "arxiv_id": "2412.07990v2",
+      "published": "2024-12-11",
+      "categories": "cs.RO, cs.AI, cs.LG",
+      "summary": "Learning from human feedback is a popular approach to train robots to adapt to user preferences and improve safety. Existing approaches typically consider a single querying (interaction) format when seeking human feedback and do not leverage multiple modes of user interaction with a robot. We examine how to learn a penalty function associated with unsafe behaviors using multiple forms of human feedback, by optimizing both the query state and feedback format. Our proposed adaptive feedback selection is an iterative, two-phase approach which first selects critical states for querying, and then uses information gain to select a feedback format for querying across the sampled critical states. The feedback format selection also accounts for the cost and probability of receiving feedback in a ce"
+    },
+    {
+      "title": "Adaptive Query Prompting for Multi-Domain Landmark Detection",
+      "authors": "Yuhui Li, Qiusen Wei, Guoheng Huang, Xiaochen Yuan, Xuhang Chen...",
+      "arxiv_id": "2404.01194v2",
+      "published": "2024-04-01",
+      "categories": "cs.CV",
+      "summary": "Medical landmark detection is crucial in various medical imaging modalities and procedures. Although deep learning-based methods have achieve promising performance, they are mostly designed for specific anatomical regions or tasks. In this work, we propose a universal model for multi-domain landmark detection by leveraging transformer architecture and developing a prompting component, named as Adaptive Query Prompting (AQP). Instead of embedding additional modules in the backbone network, we design a separate module to generate prompts that can be effectively extended to any other transformer network. In our proposed AQP, prompts are learnable parameters maintained in a memory space called prompt pool. The central idea is to keep the backbone frozen and then optimize prompts to instruct th"
+    },
+    {
+      "title": "Hydro: Adaptive Query Processing of ML Queries",
+      "authors": "Gaurav Tarlok Kakkar, Jiashen Cao, Aubhro Sengupta, Joy Arulraj, Hyesoon Kim",
+      "arxiv_id": "2403.14902v1",
+      "published": "2024-03-22",
+      "categories": "cs.DB, cs.LG",
+      "summary": "Query optimization in relational database management systems (DBMSs) is critical for fast query processing. The query optimizer relies on precise selectivity and cost estimates to effectively optimize queries prior to execution. While this strategy is effective for relational DBMSs, it is not sufficient for DBMSs tailored for processing machine learning (ML) queries. In ML-centric DBMSs, query optimization is challenging for two reasons. First, the performance bottleneck of the queries shifts to user-defined functions (UDFs) that often wrap around deep learning models, making it difficult to accurately estimate UDF statistics without profiling the query. This leads to inaccurate statistics and sub-optimal query plans. Second, the optimal query plan for ML queries is data-dependent, necessi"
+    }
+  ],
+  "dedup": [
+    {
+      "title": "Corpora deduplication or duplication in Natural Language Processing of few resourced languages ? A case of study: The Mexico's Nahuatl",
+      "authors": "Juan-José Guzman-Landa, Juan-Manuel Torres-Moreno, Graham Ranger, Miguel Figueroa-Saavedra, Martha-Lorena Avendaño-Garrido...",
+      "arxiv_id": "2604.07015v1",
+      "published": "2026-04-08",
+      "categories": "cs.CL",
+      "summary": "In this article, we seek to answer the following question: could data duplication be useful in Natural Language Processing (NLP) for languages with limited computational resources? In this type of languages (or $π$-languages), corpora available for training Large Language Models are virtually non-existent. In particular, we will study the impact of corpora expansion in Nawatl, an agglutinative and polysynthetic $π$-language spoken by over 2 million people, with a large number of dialectal varieties. The aim is to expand the new $π$-yalli corpus, which contains a limited number of Nawatl texts, by duplicating it in a controlled way. In our experiments, we will use the incremental duplication technique. The aim is to learn embeddings that are well-suited to NLP tasks. Thus, static embeddings"
+    },
+    {
+      "title": "FED: Fast and Efficient Dataset Deduplication Framework with GPU Acceleration",
+      "authors": "Youngjun Son, Chaewon Kim, Jaejin Lee",
+      "arxiv_id": "2501.01046v3",
+      "published": "2025-01-02",
+      "categories": "cs.CL",
+      "summary": "Dataset deduplication plays a crucial role in enhancing data quality, ultimately improving the training performance and efficiency of large language models. A commonly used method for data deduplication is the MinHash LSH algorithm. Recently, NVIDIA introduced a GPU-based MinHash LSH deduplication method, but it remains suboptimal, leaving room for further improvement in processing efficiency. This paper proposes a GPU-accelerated deduplication framework, FED, that optimizes MinHash LSH for GPU clusters and leverages computationally efficient, partially reusable non-cryptographic hash functions. FED significantly outperforms the CPU-based deduplication tool in SlimPajama (using 64 logical CPU cores) by up to 107.2 times and the GPU-based tool in NVIDIA NeMo Curator by up to 6.3 times when "
+    },
+    {
+      "title": "BaichuanSEED: Sharing the Potential of ExtensivE Data Collection and Deduplication by Introducing a Competitive Large Language Model Baseline",
+      "authors": "Guosheng Dong, Da Pan, Yiding Sun, Shusen Zhang, Zheng Liang...",
+      "arxiv_id": "2408.15079v1",
+      "published": "2024-08-27",
+      "categories": "cs.CL, cs.AI",
+      "summary": "The general capabilities of Large Language Models (LLM) highly rely on the composition and selection on extensive pretraining datasets, treated as commercial secrets by several institutions. To mitigate this issue, we open-source the details of a universally applicable data processing pipeline and validate its effectiveness and potential by introducing a competitive LLM baseline. Specifically, the data processing pipeline consists of broad collection to scale up and reweighting to improve quality. We then pretrain a 7B model BaichuanSEED with 3T tokens processed by our pipeline without any deliberate downstream task-related optimization, followed by an easy but effective supervised fine-tuning stage. BaichuanSEED demonstrates consistency and predictability throughout training and achieves "
+    },
+    {
+      "title": "Privacy-Preserving Data Deduplication for Enhancing Federated Learning of Language Models (Extended Version)",
+      "authors": "Aydin Abadi, Vishnu Asutosh Dasu, Sumanta Sarkar",
+      "arxiv_id": "2407.08152v2",
+      "published": "2024-07-11",
+      "categories": "cs.CR, cs.AI, cs.CL",
+      "summary": "Deduplication is a vital preprocessing step that enhances machine learning model performance and saves training time and energy. However, enhancing federated learning through deduplication poses challenges, especially regarding scalability and potential privacy violations if deduplication involves sharing all clients' data. In this paper, we address the problem of deduplication in a federated setup by introducing a pioneering protocol, Efficient Privacy-Preserving Multi-Party Deduplication (EP-MPD). It efficiently removes duplicates from multiple clients' datasets without compromising data privacy. EP-MPD is constructed in a modular fashion, utilizing two novel variants of the Private Set Intersection protocol. Our extensive experiments demonstrate the significant benefits of deduplication"
+    },
+    {
+      "title": "Generative Deduplication For Socia Media Data Selection",
+      "authors": "Xianming Li, Jing Li",
+      "arxiv_id": "2401.05883v3",
+      "published": "2024-01-11",
+      "categories": "cs.CL",
+      "summary": "Social media data exhibits severe redundancy caused by its noisy nature. It leads to increased training time and model bias in its processing. To address this issue, we propose a novel Generative Deduplication framework for social media data selection by removing semantically duplicate data. While related work involves data selection in task-specific training, our model acts as an efficient pre-processing method to universally enhance social media NLP pipelines. Specifically, we train a generative model via self-supervised learning to predict a keyword to capture the semantics of noisy social media text for deduplication. Meanwhile, time-dimensional Gaussian noise is added to improve training complexity and avoid learning trivial features. Extensive experiments suggest that our model can b"
+    }
+  ],
+  "query_expansion": [
+    {
+      "title": "AdaQE-CG: Adaptive Query Expansion for Web-Scale Generative AI Model and Data Card Generation",
+      "authors": "Haoxuan Zhang, Ruochi Li, Zhenni Liang, Mehri Sattari, Phat Vo...",
+      "arxiv_id": "2604.09617v1",
+      "published": "2026-03-16",
+      "categories": "cs.AI, cs.IR",
+      "summary": "Transparent and standardized documentation is essential for building trustworthy generative AI (GAI) systems. However, existing automated methods for generating model and data cards still face three major challenges: (i) static templates, as most systems rely on fixed query templates that cannot adapt to diverse paper structures or evolving documentation requirements; (ii) information scarcity, since web-scale repositories such as Hugging Face often contain incomplete or inconsistent metadata, leading to missing or noisy information; and (iii) lack of benchmarks, as the absence of standardized datasets and evaluation protocols hinders fair and reproducible assessment of documentation quality. To address these limitations, we propose AdaQE-CG, an Adaptive Query Expansion for Card Generation"
+    },
+    {
+      "title": "Enhanced Multimodal Video Retrieval System: Integrating Query Expansion and Cross-modal Temporal Event Retrieval",
+      "authors": "Van-Thinh Vo, Minh-Khoi Nguyen, Minh-Huy Tran, Anh-Quan Nguyen-Tran, Duy-Tan Nguyen...",
+      "arxiv_id": "2512.06334v1",
+      "published": "2025-12-06",
+      "categories": "cs.IR",
+      "summary": "Multimedia information retrieval from videos remains a challenging problem. While recent systems have advanced multimodal search through semantic, object, and OCR queries - and can retrieve temporally consecutive scenes - they often rely on a single query modality for an entire sequence, limiting robustness in complex temporal contexts. To overcome this, we propose a cross-modal temporal event retrieval framework that enables different query modalities to describe distinct scenes within a sequence. To determine decision thresholds for scene transition and slide change adaptively, we build Kernel Density Gaussian Mixture Thresholding (KDE-GMM) algorithm, ensuring optimal keyframe selection. These extracted keyframes act as compact, high-quality visual exemplars that retain each segment's se"
+    },
+    {
+      "title": "Generative Query Expansion with Multilingual LLMs for Cross-Lingual Information Retrieval",
+      "authors": "Olivia Macmillan-Scott, Roksana Goworek, Eda B. Özyiğit",
+      "arxiv_id": "2511.19325v1",
+      "published": "2025-11-24",
+      "categories": "cs.IR, cs.AI, cs.CL",
+      "summary": "Query expansion is the reformulation of a user query by adding semantically related information, and is an essential component of monolingual and cross-lingual information retrieval used to ensure that relevant documents are not missed. Recently, multilingual large language models (mLLMs) have shifted query expansion from semantic augmentation with synonyms and related words to pseudo-document generation. Pseudo-documents both introduce additional relevant terms and bridge the gap between short queries and long documents, which is particularly beneficial in dense retrieval. This study evaluates recent mLLMs and fine-tuned variants across several generative expansion strategies to identify factors that drive cross-lingual retrieval performance. Results show that query length largely determi"
+    },
+    {
+      "title": "Personalize Before Retrieve: LLM-based Personalized Query Expansion for User-Centric Retrieval",
+      "authors": "Yingyi Zhang, Pengyue Jia, Derong Xu, Yi Wen, Xianneng Li...",
+      "arxiv_id": "2510.08935v2",
+      "published": "2025-10-10",
+      "categories": "cs.IR",
+      "summary": "Retrieval-Augmented Generation (RAG) critically depends on effective query expansion to retrieve relevant information. However, existing expansion methods adopt uniform strategies that overlook user-specific semantics, ignoring individual expression styles, preferences, and historical context. In practice, identical queries in text can express vastly different intentions across users. This representational rigidity limits the ability of current RAG systems to generalize effectively in personalized settings. Specifically, we identify two core challenges for personalization: 1) user expression styles are inherently diverse, making it difficult for standard expansions to preserve personalized intent. 2) user corpora induce heterogeneous semantic structures-varying in topical focus and lexical"
+    },
+    {
+      "title": "Ontology-Guided Query Expansion for Biomedical Document Retrieval using Large Language Models",
+      "authors": "Zabir Al Nazi, Vagelis Hristidis, Aaron Lawson McLean, Jannat Ara Meem, Md Taukir Azam Chowdhury",
+      "arxiv_id": "2508.11784v1",
+      "published": "2025-08-15",
+      "categories": "cs.IR, cs.LG",
+      "summary": "Effective Question Answering (QA) on large biomedical document collections requires effective document retrieval techniques. The latter remains a challenging task due to the domain-specific vocabulary and semantic ambiguity in user queries. We propose BMQExpander, a novel ontology-aware query expansion pipeline that combines medical knowledge - definitions and relationships - from the UMLS Metathesaurus with the generative capabilities of large language models (LLMs) to enhance retrieval effectiveness. We implemented several state-of-the-art baselines, including sparse and dense retrievers, query expansion methods, and biomedical-specific solutions. We show that BMQExpander has superior retrieval performance on three popular biomedical Information Retrieval (IR) benchmarks: NFCorpus, TREC-"
+    },
+    {
+      "title": "ThinkQE: Query Expansion via an Evolving Thinking Process",
+      "authors": "Yibin Lei, Tao Shen, Andrew Yates",
+      "arxiv_id": "2506.09260v2",
+      "published": "2025-06-10",
+      "categories": "cs.IR, cs.CL",
+      "summary": "Effective query expansion for web search benefits from promoting both exploration and result diversity to capture multiple interpretations and facets of a query. While recent LLM-based methods have improved retrieval performance and demonstrate strong domain generalization without additional training, they often generate narrowly focused expansions that overlook these desiderata. We propose ThinkQE, a test-time query expansion framework addressing this limitation through two key components: a thinking-based expansion process that encourages deeper and comprehensive semantic exploration, and a corpus-interaction strategy that iteratively refines expansions using retrieval feedback from the corpus. Experiments on diverse web search benchmarks (DL19, DL20, and BRIGHT) show ThinkQE consistentl"
+    },
+    {
+      "title": "Knowledge-Aware Query Expansion with Large Language Models for Textual and Relational Retrieval",
+      "authors": "Yu Xia, Junda Wu, Sungchul Kim, Tong Yu, Ryan A. Rossi...",
+      "arxiv_id": "2410.13765v2",
+      "published": "2024-10-17",
+      "categories": "cs.CL, cs.IR",
+      "summary": "Large language models (LLMs) have been used to generate query expansions augmenting original queries for improving information search. Recent studies also explore providing LLMs with initial retrieval results to generate query expansions more grounded to document corpus. However, these methods mostly focus on enhancing textual similarities between search queries and target documents, overlooking document relations. For queries like \"Find me a highly rated camera for wildlife photography compatible with my Nikon F-Mount lenses\", existing methods may generate expansions that are semantically similar but structurally unrelated to user intents. To handle such semi-structured queries with both textual and relational requirements, in this paper we propose a knowledge-aware query expansion framew"
+    },
+    {
+      "title": "ReFormeR: Learning and Applying Explicit Query Reformulation Patterns",
+      "authors": "Amin Bigdeli, Mert Incesu, Negar Arabzadeh, Charles L. A. Clarke, Ebrahim Bagheri",
+      "arxiv_id": "2604.01417v1",
+      "published": "2026-04-01",
+      "categories": "cs.IR, cs.CL",
+      "summary": "We present ReFormeR, a pattern-guided approach for query reformulation. Instead of prompting a language model to generate reformulations of a query directly, ReFormeR first elicits short reformulation patterns from pairs of initial queries and empirically stronger reformulations, consolidates them into a compact library of transferable reformulation patterns, and then selects an appropriate reformulation pattern for a new query given its retrieval context. The selected pattern constrains query reformulation to controlled operations such as sense disambiguation, vocabulary grounding, or discriminative facet addition, to name a few. As such, our proposed approach makes the reformulation policy explicit through these reformulation patterns, guiding the LLM towards targeted and effective query"
+    },
+    {
+      "title": "ReBOL: Retrieval via Bayesian Optimization with Batched LLM Relevance Observations and Query Reformulation",
+      "authors": "Anton Korikov, Scott Sanner",
+      "arxiv_id": "2603.20513v1",
+      "published": "2026-03-20",
+      "categories": "cs.IR, cs.AI",
+      "summary": "LLM-reranking is limited by the top-k documents retrieved by vector similarity, which neither enables contextual query-document token interactions nor captures multimodal relevance distributions. While LLM query reformulation attempts to improve recall by generating improved or additional queries, it is still followed by vector similarity retrieval. We thus propose to address these top-k retrieval stage failures by introducing ReBOL, which 1) uses LLM query reformulations to initialize a multimodal Bayesian Optimization (BO) posterior over document relevance, and 2) iteratively acquires document batches for LLM query-document relevance scoring followed by posterior updates to optimize relevance. After exploring query reformulation and document batch diversification techniques, we evaluate "
+    },
+    {
+      "title": "QueryGym: A Toolkit for Reproducible LLM-Based Query Reformulation",
+      "authors": "Amin Bigdeli, Radin Hamidi Rad, Mert Incesu, Negar Arabzadeh, Charles L. A. Clarke...",
+      "arxiv_id": "2511.15996v1",
+      "published": "2025-11-20",
+      "categories": "cs.IR, cs.CL",
+      "summary": "We present QueryGym, a lightweight, extensible Python toolkit that supports large language model (LLM)-based query reformulation. This is an important tool development since recent work on llm-based query reformulation has shown notable increase in retrieval effectiveness. However, while different authors have sporadically shared the implementation of their methods, there is no unified toolkit that provides a consistent implementation of such methods, which hinders fair comparison, rapid experimentation, consistent benchmarking and reliable deployment. QueryGym addresses this gap by providing a unified framework for implementing, executing, and comparing llm-based reformulation methods. The toolkit offers: (1) a Python API for applying diverse LLM-based methods, (2) a retrieval-agnostic in"
+    },
+    {
+      "title": "AdaRewriter: Unleashing the Power of Prompting-based Conversational Query Reformulation via Test-Time Adaptation",
+      "authors": "Yilong Lai, Jialong Wu, Zhenglin Wang, Deyu Zhou",
+      "arxiv_id": "2506.01381v2",
+      "published": "2025-06-02",
+      "categories": "cs.CL",
+      "summary": "Prompting-based conversational query reformulation has emerged as a powerful approach for conversational search, refining ambiguous user queries into standalone search queries. Best-of-N reformulation over the generated candidates via prompting shows impressive potential scaling capability. However, both the previous tuning methods (training time) and adaptation approaches (test time) can not fully unleash their benefits. In this paper, we propose AdaRewriter, a novel framework for query reformulation using an outcome-supervised reward model via test-time adaptation. By training a lightweight reward model with contrastive ranking loss, AdaRewriter selects the most promising reformulation during inference. Notably, it can operate effectively in black-box systems, including commercial LLM AP"
+    },
+    {
+      "title": "Generative Query Reformulation Using Ensemble Prompting, Document Fusion, and Relevance Feedback",
+      "authors": "Kaustubh D. Dhole, Ramraj Chandradevan, Eugene Agichtein",
+      "arxiv_id": "2405.17658v1",
+      "published": "2024-05-27",
+      "categories": "cs.IR, cs.CL",
+      "summary": "Query Reformulation (QR) is a set of techniques used to transform a user's original search query to a text that better aligns with the user's intent and improves their search experience. Recently, zero-shot QR has been a promising approach due to its ability to exploit knowledge inherent in large language models. Inspired by the success of ensemble prompting strategies which have benefited other tasks, we investigate if they can improve query reformulation. In this context, we propose two ensemble-based prompting techniques, GenQREnsemble and GenQRFusion which leverage paraphrases of a zero-shot instruction to generate multiple sets of keywords to improve retrieval performance ultimately. We further introduce their post-retrieval variants to incorporate relevance feedback from a variety of"
+    },
+    {
+      "title": "QP-OneModel: A Unified Generative LLM for Multi-Task Query Understanding in Xiaohongshu Search",
+      "authors": "Jianzhao Huang, Xiaorui Huang, Fei Zhao, Yunpeng Liu, Hui Zhang...",
+      "arxiv_id": "2602.09901v1",
+      "published": "2026-02-10",
+      "categories": "cs.IR, cs.CL",
+      "summary": "Query Processing (QP) bridges user intent and content supply in large-scale Social Network Service (SNS) search engines. Traditional QP systems rely on pipelines of isolated discriminative models (e.g., BERT), suffering from limited semantic understanding and high maintenance overhead. While Large Language Models (LLMs) offer a potential solution, existing approaches often optimize sub-tasks in isolation, neglecting intrinsic semantic synergy and necessitating independent iterations. Moreover, standard generative methods often lack grounding in SNS scenarios, failing to bridge the gap between open-domain corpora and informal SNS linguistic patterns, while struggling to adhere to rigorous business definitions. We present QP-OneModel, a Unified Generative LLM for Multi-Task Query Understandi"
+    },
+    {
+      "title": "Reason to Retrieve: Enhancing Query Understanding through Decomposition and Interpretation",
+      "authors": "Yunfei Zhong, Jun Yang, Yixing Fan, Lixin Su, Maarten de Rijke...",
+      "arxiv_id": "2509.06544v4",
+      "published": "2025-09-08",
+      "categories": "cs.IR",
+      "summary": "Query understanding (QU) aims to accurately infer user intent to improve document retrieval. It plays a vital role in modern search engines. While large language models (LLMs) have made notable progress in this area, their effectiveness has primarily been studied on short, keyword-based queries. With the rise of AI-driven search, long-form queries with complex intent become increasingly common, but they are underexplored in the context of LLM-based QU. To address this gap, we introduce ReDI, a reasoning-enhanced query understanding method through decomposition and interpretation. ReDI uses the reasoning and understanding capabilities of LLMs within a three-stage pipeline. (i) It decomposes a complex query into a set of targeted sub-queries to capture the user intent. (ii) It enriches each "
+    },
+    {
+      "title": "Leveraging LLM-Assisted Query Understanding for Live Retrieval-Augmented Generation",
+      "authors": "Guanting Dong, Xiaoxi Li, Yuyao Zhang, Mengjie Deng",
+      "arxiv_id": "2506.21384v1",
+      "published": "2025-06-26",
+      "categories": "cs.CL, cs.AI, cs.IR",
+      "summary": "Real-world live retrieval-augmented generation (RAG) systems face significant challenges when processing user queries that are often noisy, ambiguous, and contain multiple intents. While RAG enhances large language models (LLMs) with external knowledge, current systems typically struggle with such complex inputs, as they are often trained or evaluated on cleaner data. This paper introduces Omni-RAG, a novel framework designed to improve the robustness and effectiveness of RAG systems in live, open-domain settings. Omni-RAG employs LLM-assisted query understanding to preprocess user inputs through three key modules: (1) Deep Query Understanding and Decomposition, which utilizes LLMs with tailored prompts to denoise queries (e.g., correcting spelling errors) and decompose multi-intent querie"
+    },
+    {
+      "title": "Query Understanding in LLM-based Conversational Information Seeking",
+      "authors": "Yifei Yuan, Zahra Abbasiantaeb, Yang Deng, Mohammad Aliannejadi",
+      "arxiv_id": "2504.06356v1",
+      "published": "2025-04-08",
+      "categories": "cs.CL",
+      "summary": "Query understanding in Conversational Information Seeking (CIS) involves accurately interpreting user intent through context-aware interactions. This includes resolving ambiguities, refining queries, and adapting to evolving information needs. Large Language Models (LLMs) enhance this process by interpreting nuanced language and adapting dynamically, improving the relevance and precision of search results in real-time. In this tutorial, we explore advanced techniques to enhance query understanding in LLM-based CIS systems. We delve into LLM-driven methods for developing robust evaluation metrics to assess query understanding quality in multi-turn interactions, strategies for building more interactive systems, and applications like proactive query management and query reformulation. We also"
+    },
+    {
+      "title": "Multi-Faceted Self-Consistent Preference Alignment for Query Rewriting in Conversational Search",
+      "authors": "Zhiyu Cao, Peifeng Li, Qiaoming Zhu",
+      "arxiv_id": "2604.06771v1",
+      "published": "2026-04-08",
+      "categories": "cs.CL, cs.AI",
+      "summary": "Conversational Query Rewriting (CQR) aims to rewrite ambiguous queries to achieve more efficient conversational search. Early studies have predominantly focused on the rewriting in isolation, ignoring the feedback from query rewrite, passage retrieval and response generation in the rewriting process. To address this issue, we propose Multi-Faceted Self-Consistent Preference Aligned CQR (MSPA-CQR). Specifically, we first construct self-consistent preference alignment data from three dimensions (rewriting, retrieval, and response) to generate more diverse rewritten queries. Then we propose prefix guided multi-faceted direct preference optimization to learn preference information from three different dimensions. The experimental results show that our MSPA-CQR is effective in both in- and out-"
+    },
+    {
+      "title": "Masking or Mitigating? Deconstructing the Impact of Query Rewriting on Retriever Biases in RAG",
+      "authors": "Agam Goyal, Koyel Mukherjee, Apoorv Saxena, Anirudh Phukan, Eshwar Chandrasekharan...",
+      "arxiv_id": "2604.06097v1",
+      "published": "2026-04-07",
+      "categories": "cs.IR",
+      "summary": "Dense retrievers in retrieval-augmented generation (RAG) systems exhibit systematic biases -- including brevity, position, literal matching, and repetition biases -- that can compromise retrieval quality. Query rewriting techniques are now standard in RAG pipelines, yet their impact on these biases remains unexplored. We present the first systematic study of how query enhancement techniques affect dense retrieval biases, evaluating five methods across six retrievers. Our findings reveal that simple LLM-based rewriting achieves the strongest aggregate bias reduction (54\\%), yet fails under adversarial conditions where multiple biases combine. Mechanistic analysis uncovers two distinct mechanisms: simple rewriting reduces bias through increased score variance, while pseudo-document generatio"
+    },
+    {
+      "title": "Hypothesis-Conditioned Query Rewriting for Decision-Useful Retrieval",
+      "authors": "Hangeol Chang, Changsun Lee, Seungjoon Rho, Junho Yeo, Jong Chul Ye",
+      "arxiv_id": "2603.19008v1",
+      "published": "2026-03-19",
+      "categories": "cs.CL, cs.AI, cs.LG",
+      "summary": "Retrieval-Augmented Generation (RAG) improves Large Language Models (LLMs) by grounding generation in external, non-parametric knowledge. However, when a task requires choosing among competing options, simply grounding generation in broadly relevant context is often insufficient to drive the final decision. Existing RAG methods typically rely on a single initial query, which often favors topical relevance over decision-relevant evidence, and therefore retrieves background information that can fail to discriminate among answer options. To address this issue, here we propose Hypothesis-Conditioned Query Rewriting (HCQR), a training-free pre-retrieval framework that reorients RAG from topic-oriented retrieval to evidence-oriented retrieval. HCQR first derives a lightweight working hypothesis "
+    },
+    {
+      "title": "ReFeed: Retrieval Feedback-Guided Dataset Construction for Style-Aware Query Rewriting",
+      "authors": "Jiyoon Myung, Jungki Son, Kyungro Lee, Jihyeon Park, Joohyung Han",
+      "arxiv_id": "2603.01417v1",
+      "published": "2026-03-02",
+      "categories": "cs.IR",
+      "summary": "Retrieval systems often fail when user queries differ stylistically or semantically from the language used in domain documents. Query rewriting has been proposed to bridge this gap, improving retrieval by reformulating user queries into semantically equivalent forms. However, most existing approaches overlook the stylistic characteristics of target documents-their domain-specific phrasing, tone, and structure-which are crucial for matching real-world data distributions. We introduce a retrieval feedback-driven dataset generation framework that automatically identifies failed retrieval cases, leverages large language models to rewrite queries in the style of relevant documents, and verifies improvement through re-retrieval. The resulting corpus of (original, rewritten) query pairs enables t"
+    },
+    {
+      "title": "Improving Neural Retrieval with Attribution-Guided Query Rewriting",
+      "authors": "Moncef Garouani, Josiane Mothe",
+      "arxiv_id": "2602.11841v1",
+      "published": "2026-02-12",
+      "categories": "cs.IR, cs.AI, cs.LG",
+      "summary": "Neural retrievers are effective but brittle: underspecified or ambiguous queries can misdirect ranking even when relevant documents exist. Existing approaches address this brittleness only partially: LLMs rewrite queries without retriever feedback, and explainability methods identify misleading tokens but are used for post-hoc analysis. We close this loop and propose an attribution-guided query rewriting method that uses token-level explanations to guide query rewriting. For each query, we compute gradient-based token attributions from the retriever and then use these scores as soft guidance in a structured prompt to an LLM that clarifies weak or misleading query components while preserving intent. Evaluated on BEIR collections, the resulting rewrites consistently improve retrieval effecti"
+    },
+    {
+      "title": "ReCQR: Incorporating conversational query rewriting to improve Multimodal Image Retrieval",
+      "authors": "Yuan Hu, ZhiYu Cao, PeiFeng Li, QiaoMing Zhu",
+      "arxiv_id": "2603.26669v1",
+      "published": "2026-01-19",
+      "categories": "cs.IR, cs.AI, cs.LG",
+      "summary": "With the rise of multimodal learning, image retrieval plays a crucial role in connecting visual information with natural language queries. Existing image retrievers struggle with processing long texts and handling unclear user expressions. To address these issues, we introduce the conversational query rewriting (CQR) task into the image retrieval domain and construct a dedicated multi-turn dialogue query rewriting dataset. Built on full dialogue histories, CQR rewrites users' final queries into concise, semantically complete ones that are better suited for retrieval. Specifically, We first leverage Large Language Models (LLMs) to generate rewritten candidates at scale and employ an LLM-as-Judge mechanism combined with manual review to curate approximately 7,000 high-quality multimodal dial"
+    },
+    {
+      "title": "When & How to Write for Personalized Demand-aware Query Rewriting in Video Search",
+      "authors": "Cheng cheng, Chenxing Wang, Aolin Li, Haijun Wu, Huiyun Hu...",
+      "arxiv_id": "2602.17667v2",
+      "published": "2025-12-17",
+      "categories": "cs.IR, cs.CV, cs.LG",
+      "summary": "In video search systems, user historical behaviors provide rich context for identifying search intent and resolving ambiguity. However, traditional methods utilizing implicit history features often suffer from signal dilution and delayed feedback. To address these challenges, we propose WeWrite, a novel Personalized Demand-aware Query Rewriting framework. Specifically, WeWrite tackles three key challenges: (1) When to Write: An automated posterior-based mining strategy extracts high-quality samples from user logs, identifying scenarios where personalization is strictly necessary; (2) How to Write: A hybrid training paradigm combines Supervised Fine-Tuning (SFT) with Group Relative Policy Optimization (GRPO) to align the LLM's output style with the retrieval system; (3) Deployment: A parall"
+    },
+    {
+      "title": "PICOs-RAG: PICO-supported Query Rewriting for Retrieval-Augmented Generation in Evidence-Based Medicine",
+      "authors": "Mengzhou Sun, Sendong Zhao, Jianyu Chen, Bin Qin",
+      "arxiv_id": "2510.23998v1",
+      "published": "2025-10-28",
+      "categories": "cs.CL",
+      "summary": "Evidence-based medicine (EBM) research has always been of paramount importance. It is important to find appropriate medical theoretical support for the needs from physicians or patients to reduce the occurrence of medical accidents. This process is often carried out by human querying relevant literature databases, which lacks objectivity and efficiency. Therefore, researchers utilize retrieval-augmented generation (RAG) to search for evidence and generate responses automatically. However, current RAG methods struggle to handle complex queries in real-world clinical scenarios. For example, when queries lack certain information or use imprecise language, the model may retrieve irrelevant evidence and generate unhelpful answers. To address this issue, we present the PICOs-RAG to expand the us"
+    },
+    {
+      "title": "CardRewriter: Leveraging Knowledge Cards for Long-Tail Query Rewriting on Short-Video Platforms",
+      "authors": "Peiyuan Gong, Feiran Zhu, Yaqi Yin, Chenglei Dai, Chao Zhang...",
+      "arxiv_id": "2510.10095v1",
+      "published": "2025-10-11",
+      "categories": "cs.IR, cs.CL",
+      "summary": "Short-video platforms have rapidly become a new generation of information retrieval systems, where users formulate queries to access desired videos. However, user queries, especially long-tail ones, often suffer from spelling errors, incomplete phrasing, and ambiguous intent, resulting in mismatches between user expectations and retrieved results. While large language models (LLMs) have shown success in long-tail query rewriting within e-commerce, they struggle on short-video platforms, where proprietary content such as short videos, live streams, micro dramas, and user social networks falls outside their training distribution. To address this challenge, we introduce \\textbf{CardRewriter}, an LLM-based framework that incorporates domain-specific knowledge to enhance long-tail query rewriti"
+    },
+    {
+      "title": "GRAPE: Let GPRO Supervise Query Rewriting by Ranking for Retrieval",
+      "authors": "Zhaohua Zhang, Jianhuan Zhuo, Muxi Chen, Chenchen Zhao, Wenyu Jiang...",
+      "arxiv_id": "2509.23370v1",
+      "published": "2025-09-27",
+      "categories": "cs.CV",
+      "summary": "The CLIP model has become a cornerstone of large-scale retrieval systems by aligning text and image data in a unified embedding space. Despite its simplicity and efficiency, CLIP struggles when applied to tasks whose input distributions diverge from its training corpus, such as queries with multilingual, long-form, or multimodal differences. To avoid costly retraining, existing methods mainly adopt query-rewriting strategies with large language models (LLMs), aiming to mitigate distribution gaps at the query level. However, due to the lack of supervision signals, LLMs fail to generate the optimal one that fits the training distribution. We address this challenge with GRAPE (Grouped Ranking-Aware Policy Optimization Enhancement), a plug-and-play enhancement approach that incorporates rankin"
+    },
+    {
+      "title": "Can Synthetic Query Rewrites Capture User Intent Better than Humans in Retrieval-Augmented Generation?",
+      "authors": "JiaYing Zheng, HaiNan Zhang, Liang Pang, YongXin Tong, ZhiMing Zheng",
+      "arxiv_id": "2509.22325v1",
+      "published": "2025-09-26",
+      "categories": "cs.IR, cs.CL",
+      "summary": "Multi-turn RAG systems often face queries with colloquial omissions and ambiguous references, posing significant challenges for effective retrieval and generation. Traditional query rewriting relies on human annotators to clarify queries, but due to limitations in annotators' expressive ability and depth of understanding, manually rewritten queries often diverge from those needed in real-world RAG systems, resulting in a gap between user intent and system response. We observe that high-quality synthetic queries can better bridge this gap, achieving superior performance in both retrieval and generation compared to human rewrites. This raises an interesting question: Can rewriting models trained on synthetic queries better capture user intent than human annotators? In this paper, we propose "
+    },
+    {
+      "title": "Annotation-Free Reinforcement Learning Query Rewriting via Verifiable Search Reward",
+      "authors": "Sungguk Cha, DongWook Kim, Taeseung Hahn, Mintae Kim, Youngsub Han...",
+      "arxiv_id": "2507.23242v2",
+      "published": "2025-07-31",
+      "categories": "cs.CV, cs.CL, cs.LG",
+      "summary": "Optimizing queries for Retrieval-Augmented Generation (RAG) systems poses a significant challenge, particularly across diverse modal indices. We introduce RL-QR, a novel annotation-free reinforcement learning framework for query rewriting that eliminates the need for costly human-annotated data. By leveraging verifiable search rewards derived from index-aligned synthetic queries, RL-QR overcomes human-annotation dependencies, extending its applicability to various modalities and index domains. Experimental results demonstrate the framework's robustness, achieving substantial retrieval performance gains of up to 3.9$\\times$ on lexical retrievers and 3.5$\\times$ on semantic retrievers on the MTEB VIDORE V2 benchmark for unstructured visual documents, along with consistent 5\\% to 10\\% improve"
+    },
+    {
+      "title": "SAGE: Strategy-Adaptive Generation Engine for Query Rewriting",
+      "authors": "Teng Wang, Hailei Gong, Changwang Zhang, Jun Wang",
+      "arxiv_id": "2506.19783v2",
+      "published": "2025-06-24",
+      "categories": "cs.AI",
+      "summary": "Query rewriting is pivotal for enhancing dense retrieval, yet current methods demand large-scale supervised data or suffer from inefficient reinforcement learning (RL) exploration. In this work, we first establish that guiding Large Language Models (LLMs) with a concise set of expert-crafted strategies, such as semantic expansion and entity disambiguation, substantially improves retrieval effectiveness on challenging benchmarks, including HotpotQA, FEVER, NFCorpus, and SciFact. Building on this insight, we introduce the Strategy-Adaptive Generation Engine (SAGE), which operationalizes these strategies in an RL framework. SAGE introduces two novel reward shaping mechanisms-Strategic Credit Shaping (SCS) and Contrastive Reward Shaping (CRS)-to deliver more informative learning signals. This "
+    },
+    {
+      "title": "GuRE:Generative Query REwriter for Legal Passage Retrieval",
+      "authors": "Daehee Kim, Deokhyung Kang, Jonghwi Kim, Sangwon Ryu, Gary Geunbae Lee",
+      "arxiv_id": "2505.12950v2",
+      "published": "2025-05-19",
+      "categories": "cs.CL",
+      "summary": "Legal Passage Retrieval (LPR) systems are crucial as they help practitioners save time when drafting legal arguments. However, it remains an underexplored avenue. One primary reason is the significant vocabulary mismatch between the query and the target passage. To address this, we propose a simple yet effective method, the Generative query REwriter (GuRE). We leverage the generative capabilities of Large Language Models (LLMs) by training the LLM for query rewriting. \"Rewritten queries\" help retrievers to retrieve target passages by mitigating vocabulary mismatch. Experimental results show that GuRE significantly improves performance in a retriever-agnostic manner, outperforming all baseline methods. Further analysis reveals that different training objectives lead to distinct retrieval be"
+    },
+    {
+      "title": "VALUE: Value-Aware Large Language Model for Query Rewriting via Weighted Trie in Sponsored Search",
+      "authors": "Xiao Zhang, Guanyu Chen, Boyang Zuo, Feng Li, Pengjie Wang...",
+      "arxiv_id": "2504.05321v2",
+      "published": "2025-02-25",
+      "categories": "cs.IR, cs.AI, cs.LG",
+      "summary": "Query-to-bidword(i.e., bidding keyword) rewriting is fundamental to sponsored search, transforming noisy user queries into semantically relevant and commercially valuable keywords. Recent advances in large language models (LLMs) improve semantic relevance through generative retrieval frameworks, but they rarely encode the commercial value of keywords. As a result, rewrites are often semantically correct yet economically suboptimal, and a reinforcement learning from human feedback (RLHF) stage is usually added after supervised fine-tuning(SFT) to mitigate this deficiency. However, conventional preference alignment frequently overemphasize the ordering of bidword values and is susceptible to overfitting, which degrades rewrite quality. In addition, bidword value changes rapidly, while existi"
+    }
+  ]
+}

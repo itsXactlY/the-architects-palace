@@ -1,0 +1,105 @@
+RESEARCH SUMMARY: Modern Python 3.12+ Coding Conventions
+
+WHAT WAS DONE:
+1. Fetched official documentation from 15+ sources (docs.python.org, PEPs, pytest.org, structlog.org, hypothesis, pydantic, fastapi, packaging.python.org)
+2. Parsed HTML documentation to extract key concepts and code examples
+3. Curated 38 modern Python conventions covering 10 major categories
+4. Created structured documentation with code examples, source URLs, and rationale
+5. Generated companion files: code examples extracted, sources list
+
+FILES CREATED:
+1. python312_conventions.md - Main research document (38 conventions)
+2. python312_code_examples.py - Extracted code examples for reference
+3. sources.md - Complete list of sources used
+4. findings.json - Raw extracted findings from documentation parsing
+5. sources/ - Directory of downloaded HTML documentation
+
+CATEGORIES COVERED:
+1. Type Hints (4 conventions)
+   - PEP 695 type statement
+   - TypeGuard/TypeIs for narrowing
+   - ParamSpec for decorator typing
+   - TypeVarTuple for variadic generics
+
+2. Protocols (2 conventions)
+   - Structural subtyping vs ABC
+   - @runtime_checkable
+
+3. Dataclasses (4 conventions)
+   - frozen=True for immutability
+   - slots=True for memory efficiency
+   - __post_init__ for validation
+   - field(default_factory) for mutable defaults
+
+4. Async/Await (4 conventions)
+   - asyncio.TaskGroup for structured concurrency
+   - Async context managers
+   - Async generators
+   - asyncio.run() as entry point
+
+5. Error Handling (3 conventions)
+   - Custom exception hierarchies
+   - Exception chaining with from
+   - ExceptionGroup for concurrent errors
+
+6. Testing (5 conventions)
+   - Pytest fixtures with scope
+   - @pytest.mark.parametrize
+   - Hypothesis property-based testing
+   - @pytest.mark.skip/xfail
+   - AsyncMock for async testing
+
+7. Packaging (2 conventions)
+   - pyproject.toml as single config
+   - src layout
+
+8. Logging (4 conventions)
+   - Structlog for JSON logging
+   - dictConfig for flexible config
+   - extra parameter for context
+   - Avoid string formatting in logs
+
+9. Configuration (2 conventions)
+   - pydantic-settings for env-based config
+   - Secrets directory support
+
+10. API Design (6 conventions)
+    - FastAPI dependency injection
+    - Pydantic response models
+    - Cursor-based pagination
+    - APIRouter for modularity
+    - BackgroundTasks
+    - StreamingResponse
+
+KEY FINDINGS:
+1. Python 3.12+ introduces significant typing improvements (PEP 695, TypeIs, TypeVarTuple)
+2. Protocols enable true structural subtyping without inheritance
+3. Dataclasses with slots=True provide memory efficiency comparable to __slots__
+4. asyncio.TaskGroup replaces ad-hoc task management with structured concurrency
+5. ExceptionGroup enables proper handling of multiple concurrent exceptions
+6. Property-based testing with Hypothesis catches edge cases manual testing misses
+7. pyproject.toml consolidates all project configuration in one file
+8. Structured logging with structlog improves observability in production
+9. pydantic-settings provides type-safe configuration with validation
+10. FastAPI's dependency injection enables clean separation of concerns
+
+ISSUES ENCOUNTERED:
+1. HTML parsing of documentation was noisy; manual curation was necessary
+2. Some documentation URLs were outdated or returned 404
+3. Needed to install html2text package for better text extraction
+4. Some newer features (Python 3.13+) not yet fully documented
+
+RECOMMENDATIONS:
+1. Always use Python 3.12+ type parameter syntax for new code
+2. Prefer protocols over ABCs for interface definition
+3. Use dataclasses with frozen=True for value objects
+4. Adopt asyncio.TaskGroup for concurrent async operations
+5. Use pytest fixtures with appropriate scopes for test efficiency
+6. Standardize on pyproject.toml for all project configuration
+7. Implement structured logging early in project lifecycle
+8. Use pydantic-settings for configuration management
+9. Design APIs with proper dependency injection and response models
+10. Include property-based testing for critical business logic
+
+Total conventions documented: 38
+Sources referenced: 29 official documentation pages

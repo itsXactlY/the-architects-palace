@@ -1,0 +1,45 @@
+// Zellij configuration for Hermes Neural Dashboard
+// Amber #f5b731 on Dark #1a1a24
+// Place at ~/.config/kdl/config.kdl
+
+theme "hermes-amber"
+
+themes {
+    hermes-amber {
+        fg "#f5b731"
+        bg "#1a1a24"
+        black "#1a1a24"
+        red "#ff3333"
+        green "#33cc33"
+        yellow "#f5b731"
+        blue "#3366ff"
+        magenta "#cc33ff"
+        cyan "#33cccc"
+        white "#ffffff"
+        orange "#ff8800"
+    }
+}
+
+// UI styling
+ui {
+    pane_frames {
+        rounded_corners true
+        hide_session_name false
+    }
+}
+
+// Keybindings with amber theme hints
+keybinds {
+    normal {
+        bind "Ctrl g" { SwitchToMode "locked"; }
+        bind "Ctrl p" { SwitchToMode "pane"; }
+        bind "Ctrl n" { SwitchToMode "newpane"; }
+        bind "Ctrl t" { SwitchToMode "tab"; }
+    }
+}
+
+// Default layout for dashboard
+default_layout "compact"
+
+// Session options
+session_name "hermes-dashboard"

@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+.venv/
+
+# Node
+node_modules/
+npm-debug.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Large binary/cache files
+*.npy
+*.pkl
+*.bin
+*.onnx
+*.pt
+*.pth
+
+# Data
+nltk_data/
+recovered_markdown/f14214144.reg.md

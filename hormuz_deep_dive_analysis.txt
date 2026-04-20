@@ -1,0 +1,138 @@
+================================================================================
+STRAIT OF HORMUZ DEEP DIVE ANALYSIS - April 15, 2026
+Shipping/Insurance Chokepoint, China Strategic Position, Supply Chain Exposure
+================================================================================
+
+DATA SOURCES: Reddit (r/oil, r/energy, r/inflation, r/suppressed_news, r/Destiny,
+r/ValueInvesting, r/TrendoraX, r/Conservative, r/sp500, r/Gold, r/TFE, r/auckland,
+r/justincaseyoumissedit, r/InCaseYouMissedIt, r/FutureWhatIf)
++ WSJ, IEA reports referenced in threads
+
+================================================================================
+1. ACTUAL STATE OF SHIPPING THROUGH HORMUZ
+================================================================================
+
+CURRENT STATUS: EFFECTIVE BLOCKADE BY US NAVY
+
+- US Navy physically blocking the Strait of Hormuz
+- Only 28 ships transited in 2 days before blockade vs normal 60-70/day (~60% drop)
+- 6 merchant vessels turned back toward Iranian ports after US confrontation
+- Chinese tanker "Rich Starry" attempted passage twice, reversed both times
+- 20,000 sailors stranded
+
+CONTRADICTION: Some reports say Chinese tankers HAVE passed:
+- r/suppressed_news (1676 upvotes): "China sailed through US blockade"
+- r/inflation (1050 upvotes): "Trump Blockades Hormuz, China Sails Through Anyway"
+Interpretation: Mixed signals. US appears selectively enforcing.
+
+IRAN'S POSITION:
+- Ultimatum: "Either Iran's rights are recognised, including our control over the
+  Hormuz Strait, or there will be a return to war"
+- No ceasefire extension
+
+================================================================================
+2. INSURANCE MARKET ANALYSIS - THE REAL CHOKEPOINT
+================================================================================
+
+CRITICAL DATA from r/ValueInvesting (Dow 8-K / Targa 10-K):
+
+Hull & Machinery insurance premiums for Gulf transit:
+- BEFORE: 0.1% of vessel value per voyage
+- NOW: 10%+ of vessel value per voyage (100x increase)
+- On $100M supertanker = $10M per trip just in insurance
+- A single trip can cost more in insurance than the cargo profit
+
+This is the REAL chokepoint - economics make transit prohibitive for most operators.
+Insurance companies effectively refusing to underwrite Hormuz transits.
+
+================================================================================
+3. CHINA'S STRATEGIC POSITION
+================================================================================
+
+NARRATIVE WIN either way:
+- US backs down: "Paper tiger, China sails through"
+- US blocks: "US destabilizing global economy, China is reliable partner"
+
+ADVANTAGES:
+- Russian oil access (no longer sanctioned per ceasefire)
+- Pipeline alternatives via CPEC/Central Asia
+- Petrodollar erosion accelerating (EUR/USD at 1.1770, dollar 7-day losing streak)
+- BRICS accelerating Local Currency Transactions
+
+EXPOSURE:
+- World's largest oil importer, heavy Gulf dependence
+- Chinese shipping costs up 600% per importer report
+- If blockade holds, serious energy constraints
+
+r/Destiny: "Never interrupt your enemy when they're making a mistake. China does
+nothing and wins."
+
+================================================================================
+4. PAPER vs PHYSICAL OIL DIVERGENCE
+================================================================================
+
+- Physical spot crude: $148-150/barrel (record)
+- Brent futures: ~$100/barrel
+- $50 divergence is extremely unusual
+
+r/oil: "Market still believes near-term resolution. That seems more unlikely each
+day. Eventually there will be dramatic repricing of futures."
+
+r/sp500: VIX at 18 (avg 21) - "markets acting as if there is no war going on"
+
+Futures must converge up if blockade drags on.
+
+================================================================================
+5. OIL PRICE TRAJECTORY
+================================================================================
+
+BULL: "I doubt we see under $100/bbl again until 2035"
+- Thousands of tankers rerouted, 2-month round trips
+- Physical damage takes years to fix
+- Qatar warns $150 oil, Kuwait shut production
+
+BEAR: PPI missed expectations (0.5% vs 1.1%), Trump hinting talks restart
+
+================================================================================
+6. COUNTRY EXPOSURE
+================================================================================
+
+MOST EXPOSED:
+- JAPAN: ~90% oil imports from Gulf, no pipeline alternatives
+- SOUTH KOREA: Heavy Gulf dependence, export economy doubly hit
+- INDIA: Refinery sector dependent on Middle East crude grades
+- EUROPE: Jet fuel shortage threatens summer tourism, helium shortage could
+  halt semiconductors, fertilizer shortage threatens food
+- NEW ZEALAND: Petrol $3.50+/liter
+
+================================================================================
+7. 6-MONTH SUPPLY CHAIN SCENARIO
+================================================================================
+
+IEA: "Greatest global energy security threat in history"
+Could dwarf 1970s oil shocks:
+
+- Naphtha shortage: NO workaround for Asian/European chemical plants
+- Helium shortage (Qatar) could halt semiconductor production
+- Fertilizer shortage threatens food production
+- Shipping costs up 600%, port congestion creating backlogs
+- Petrodollar under real stress, dollar losing safe-haven status
+
+US CHEMICAL INDUSTRY WINS: Dow (DOW), Targa (TRGP), LyondellBasell (LYB)
+benefit from cheap ethane while competitors on expensive naphtha shut down.
+
+================================================================================
+KEY REDDIT THREADS ANALYZED
+================================================================================
+
+r/justincaseyoumissedit (2912 upvotes, 980 comments)
+r/suppressed_news (1676 upvotes, 151 comments) - China sailed through
+r/inflation (1050 upvotes, 81 comments)
+r/energy (650 upvotes, 322 comments) - Tanker turns back
+r/TFE (256 comments) - Iran warns to "completely close" Strait
+r/ValueInvesting - CRITICAL insurance data (0.1% -> 10%)
+r/Destiny (12 comments) - China's strategic preparation
+r/oil (16 upvotes) - Paper/physical divergence discussion
+r/InCaseYouMissedIt - "Why Time Is on Iran's Side"
+r/sp500 (11 comments) - VIX anomaly
+r/Gold (18 comments)

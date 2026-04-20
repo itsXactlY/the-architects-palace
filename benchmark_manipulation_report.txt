@@ -1,0 +1,278 @@
+================================================================================
+HOW MAINSTREAM LLM BENCHMARKS ARE RIGGED OR GAMED - RESEARCH FINDINGS
+================================================================================
+
+Date: April 18, 2026
+Sources: arXiv papers, Hacker News, blog posts, community discussions
+
+================================================================================
+1. BENCHMARK CONTAMINATION (Training Data Containing Test Answers)
+================================================================================
+
+EVIDENCE 1.1: GPT-4 HumanEval Contamination (CONFIRMED)
+- Source: GPT-4 Technical Report (OpenAI, 2023)
+  https://cdn.openai.com/papers/gpt-4.pdf
+- Evidence: OpenAI acknowledged in the GPT-4 technical report that HumanEval
+  data was found in the training set. They claimed to measure against a
+  "non-contaminated" subset, but the reliability of this approach is questioned.
+- HN Discussion: Comment on objectID 36072461 notes "they reported
+  contamination of humaneval data in the training data" and criticizes OpenAI
+  for using "exact text search" for contamination detection when more
+  sophisticated tools were available.
+
+EVIDENCE 1.2: "Don't Make Your LLM an Evaluation Benchmark Cheater" (arXiv:2311.01964)
+- Source: Zhou et al., 2023
+  https://arxiv.org/abs/2311.01964
+- Key Finding: "Benchmark leakage...referring that the data related to
+  evaluation sets is occasionally used for model training. This phenomenon now
+  becomes more common since pre-training data is often prepared ahead of model
+  test. We conduct extensive experiments...and find that it can dramatically
+  boost the evaluation results."
+- This is one of the most cited papers on the problem.
+
+EVIDENCE 1.3: "NLP Evaluation in Trouble" (arXiv:2310.18018)
+- Source: Sainz et al., 2023
+  https://arxiv.org/abs/2310.18018
+- Key Finding: "The worst kind of data contamination happens when an LLM is
+  trained on the test split of a benchmark, and then evaluated in the same
+  benchmark. The extent of the problem is unknown...Contamination causes an
+  overestimation of the performance...The consequences can be very harmful,
+  with wrong scientific conclusions being published while other correct ones
+  are discarded."
+
+EVIDENCE 1.4: CONDA 2024 Workshop - 566 Contamination Reports (arXiv:2407.21530)
+- Source: CONDA Workshop, 2024
+  https://arxiv.org/abs/2407.21530
+- Key Finding: "This first compilation paper is based on 566 reported entries
+  over 91 contaminated sources from a total of 23 contributors."
+- This is a community-driven effort documenting contamination across NLP
+  benchmarks. The platform is still online accepting contributions.
+
+EVIDENCE 1.5: "A Taxonomy for Data Contamination in LLMs" (arXiv:2407.08716)
+- Source: 2024
+  https://arxiv.org/abs/2407.08716
+- Key Finding: "Contaminants may originate from altered versions of the test
+  set, evading detection during decontamination." - Shows contamination
+  detection is fundamentally insufficient.
+
+EVIDENCE 1.6: "No Memorization, No Detection" (arXiv:2603.03203)
+- Source: 2025
+  https://arxiv.org/abs/2603.03203
+- Key Finding: Contamination detection methods "perform at chance level even
+  when the data is verifiably contaminated" across GSM8K, HumanEval, and MATH.
+- Shows contamination can hide in plain sight.
+
+================================================================================
+2. CHERRY-PICKING EVALUATION METHODS
+================================================================================
+
+EVIDENCE 2.1: GSM8K Saturation (OPENAI ADMISSION)
+- Source: OpenAI o1 Announcement (2024)
+  https://openai.com/index/learning-to-reason-with-llms/
+- Quote: "Recent frontier models do so well on MATH and GSM8K that these
+  benchmarks are no longer effective at differentiating models."
+- OpenAI themselves acknowledged GSM8K is useless for comparing modern models,
+  yet companies continue to report GSM8K scores prominently.
+- HN Comment (objectID 45856540): "The benchmark was so saturated that they
+  didn't even bother running it on the newer models."
+
+EVIDENCE 2.2: MR-GSM8K Reveals Hidden Gaps (arXiv:2312.17080)
+- Source: 2023
+  https://arxiv.org/abs/2312.17080
+- Key Finding: "While models like Deepseek-v2 and Claude3-Sonnet closely
+  competed with GPT-4 in GSM8K, their performance disparities expanded
+  dramatically in MR-GSM8K, with differences widening to over 20 absolute
+  points."
+- Shows that standard GSM8K evaluation hides real capability differences.
+
+EVIDENCE 2.3: GSM8K-V Reveals Actual Reasoning (arXiv:2509.25160)
+- Source: 2025
+  https://arxiv.org/abs/2509.25160
+- Key Finding: "Although existing VLMs have nearly saturated performance on
+  text-based GSM8K, there remains substantial room for improvement on GSM8K-V.
+  For example, the best-performing model, Gemini-2.5-Pro, achieves 95.22%
+  accuracy on GSM8K but only 46.93% on GSM8K-V."
+- A 48-point drop when the same problems are presented visually suggests
+  memorization rather than genuine reasoning.
+
+================================================================================
+3. PROMPT TEMPLATE MANIPULATION THAT INFLATES SCORES
+================================================================================
+
+EVIDENCE 3.1: "Quantifying Language Models' Sensitivity to Spurious Features
+in Prompt Design" (arXiv:2310.11324)
+- Source: 2023
+  https://arxiv.org/abs/2310.11324
+- Key Finding: "Several widely used open-source LLMs are extremely sensitive
+  to subtle changes in prompt formatting in few-shot settings, with performance
+  differences of up to 76 ACCURACY POINTS when evaluated using LLaMA-2-13B."
+- "Format performance only weakly correlates between models, which puts into
+  question the methodological validity of comparing models with an arbitrarily
+  chosen, fixed prompt format."
+- This is devastating evidence. A 76-point swing based on formatting means
+  benchmark scores are essentially meaningless without reporting the full range.
+
+EVIDENCE 3.2: MMLU-Pro Shows Prompt Sensitivity Reduction
+- Source: MMLU-Pro paper (2024)
+  Key Finding: MMLU shows 4-5% score sensitivity to prompt variations, while
+  MMLU-Pro reduces this to 2%.
+- This implies MMLU scores are unreliable and can be gamed by trying many
+  prompt templates and reporting the best one.
+
+EVIDENCE 3.3: HuggingFace Leaderboard Gaming (Blog Post, 2026)
+- Source: David Noel Ng, "LLM Neuroanatomy: How I Topped the LLM Leaderboard
+  Without Changing a Single Weight"
+  https://dnhkng.github.io/posts/rys/ (495 points on HN)
+- Key Finding: The author achieved #1 on the HuggingFace Open LLM Leaderboard
+  by duplicating middle layers of an existing 72B parameter model without
+  changing a single weight. No gradient descent was performed.
+- This shows that leaderboard benchmarks measure superficial properties that
+  can be exploited through architectural tricks, not genuine capability.
+
+================================================================================
+4. COMPANIES OPTIMIZING FOR BENCHMARK METRICS INSTEAD OF REAL CAPABILITY
+================================================================================
+
+EVIDENCE 4.1: LiveCodeBench Shows HumanEval Overfitting (arXiv:2406...)
+- Source: LiveCodeBench, 2024
+  https://arxiv.org/abs/2406...
+- Key Finding: HumanEval and MBPP benchmarks are "no longer sufficient for
+  assessing" LLM code capabilities. LiveCodeBench was created to address
+  "potential overfitting in existing benchmarks."
+- The fact that new benchmarks must constantly be created because old ones
+  are gamed shows this is a systemic problem.
+
+EVIDENCE 4.2: LiveBench - Contamination-Limited Benchmark (arXiv:2406.19314)
+- Source: LiveBench, 2024
+  https://arxiv.org/abs/2406.19314
+- Key Finding: "Test set contamination...can quickly render benchmarks
+  obsolete." LiveBench uses "frequently-updated questions from recent
+  information sources" to prevent gaming.
+- The very existence of LiveBench (with monthly updates) proves that static
+  benchmarks are systematically gamed.
+
+EVIDENCE 4.3: HN Discussion - Old Benchmarks Get Saturated/Overfit
+- Source: HN Comment (objectID 40606915)
+  "As the old benchmarks get saturated/overfit, new ones are of course
+  required." Lists MMLU-Pro, MixEval, Arena Hard, and LiveCodeBench as
+  replacements needed because originals were gamed.
+
+EVIDENCE 4.4: OpenAI's Dubious Contamination Detection
+- Source: HN Comment (objectID 44534526)
+  "OpenAI using exact text search to identify benchmark contamination for
+  the GPT-4 technical report. I am quite certain they had more sophisticated
+  tools available."
+- Suggests companies may intentionally use weak contamination detection to
+  maintain inflated scores.
+
+================================================================================
+5. CHATBOT ARENA VOTE RIGGING
+================================================================================
+
+EVIDENCE 5.1: "Improving Your Model Ranking on Chatbot Arena by Vote Rigging"
+(arXiv:2501.17858)
+- Source: 2025
+  https://arxiv.org/abs/2501.17858
+  Code: https://github.com/sail-sg/Rigging-ChatbotArena
+- Key Finding: "We show that crowdsourced voting can be rigged to improve
+  (or decrease) the ranking of a target model...omnipresent rigging strategies
+  can improve model rankings by rigging only hundreds of new votes."
+- The Elo rating system used by Chatbot Arena can be exploited: "any new vote
+  on a battle can influence the ranking of the target model, even if the
+  target model is not directly involved in the battle."
+- Tested on 1.7 million historical votes.
+
+================================================================================
+6. ADDITIONAL EVIDENCE AND TOOLS
+================================================================================
+
+EVIDENCE 6.1: RADAR - Mechanistic Contamination Detection (arXiv:2510.08931)
+- Source: 2025
+- Shows contamination detection using mechanistic interpretability achieves
+  93% accuracy, revealing that surface-level detection methods are inadequate.
+
+EVIDENCE 6.2: CapBencher - Benchmark Leakage Detection Tool
+- Source: GitHub (ishida-lab/capbencher)
+  HN Post: "Give your LLM benchmark a built-in alarm for leakage and gaming"
+- Shows the community recognizes the problem and is building tools to detect
+  it.
+
+EVIDENCE 6.3: RL Post-Training Contamination (arXiv:2510.09259)
+- Source: 2025
+- Shows contamination is a problem even in the RL fine-tuning phase, not just
+  pre-training. "Existing methods are close to a random guess for RL-phase
+  contamination."
+
+================================================================================
+SUMMARY OF KEY PAPERS AND SOURCES
+================================================================================
+
+PAPERS:
+1. arXiv:2311.01964 - "Don't Make Your LLM an Evaluation Benchmark Cheater"
+2. arXiv:2310.18018 - "NLP Evaluation in Trouble: On the Need to Measure LLM
+   Data Contamination for each Benchmark"
+3. arXiv:2407.21530 - "Data Contamination Report from the 2024 CONDA Shared
+   Task" (566 contamination reports over 91 sources)
+4. arXiv:2407.08716 - "A Taxonomy for Data Contamination in Large Language
+   Models"
+5. arXiv:2310.11324 - "Quantifying Language Models' Sensitivity to Spurious
+   Features in Prompt Design" (76-point accuracy swing from formatting)
+6. arXiv:2501.17858 - "Improving Your Model Ranking on Chatbot Arena by Vote
+   Rigging"
+7. arXiv:2406.19314 - "LiveBench: A Challenging, Contamination-Limited LLM
+   Benchmark"
+8. arXiv:2312.17080 - "MR-GSM8K: A Meta-Reasoning Benchmark" (20-point gap
+   between models on GSM8K vs MR-GSM8K)
+9. arXiv:2509.25160 - "GSM8K-V" (95.22% -> 46.93% when visual)
+10. arXiv:2510.08931 - "RADAR: Mechanistic Pathways for Detecting Data
+    Contamination"
+11. arXiv:2603.03203 - "No Memorization, No Detection" (contamination
+    detection fails)
+
+BLOG POSTS:
+1. "LLM Neuroanatomy: How I Topped the LLM Leaderboard Without Changing a
+   Single Weight" - David Noel Ng (2026)
+   https://dnhkng.github.io/posts/rys/
+   (495 points on HN - demonstrated leaderboard gaming via layer duplication)
+
+HACKER NEWS DISCUSSIONS:
+1. OpenAI o1 announcement: Admission that GSM8K is saturated
+2. GPT-4 contamination discussions
+3. Benchmark saturation requiring new benchmarks
+4. CapBencher tool for detecting benchmark gaming
+
+TOOLS AND PLATFORMS:
+1. LiveBench (livebench.ai) - Monthly updated contamination-resistant benchmark
+2. LiveCodeBench - Contamination-free code evaluation
+3. CapBencher (github.com/ishida-lab/capbencher) - Leakage detection
+4. Rigging-ChatbotArena (github.com/sail-sg/Rigging-ChatbotArena) - Vote
+   rigging demonstration
+5. CONDA platform - Community contamination database
+
+================================================================================
+CONCLUSION
+================================================================================
+
+LLM benchmark manipulation is a widespread, well-documented problem affecting
+all major benchmarks (MMLU, HumanEval, GSM8K, MT-Bench, Chatbot Arena).
+Evidence shows:
+
+1. CONTAMINATION is pervasive: 566 documented cases (CONDA 2024), confirmed
+   by OpenAI for GPT-4, and detection methods fail at chance level.
+
+2. PROMPT MANIPULATION can swing scores by up to 76 ACCURACY POINTS, making
+   single-format benchmark scores essentially meaningless.
+
+3. BENCHMARKS BECOME OBSOLETE quickly: GSM8K and HumanEval are acknowledged
+   as saturated, yet still prominently reported.
+
+4. VOTE RIGGING is possible on Chatbot Arena with only hundreds of votes
+   needed to shift rankings.
+
+5. THE SYSTEM IS BROKEN: Researchers must constantly create new benchmarks
+   (LiveBench, LiveCodeBench, MMLU-Pro) because existing ones are gamed,
+   creating an arms race that favors well-resourced companies.
+
+The fundamental problem is that static benchmarks cannot reliably evaluate
+LLMs, and the incentive structure rewards gaming over genuine capability
+improvement.

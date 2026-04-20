@@ -1,0 +1,114 @@
+[
+  {
+    "label": "SOLID-SRP",
+    "content": "OOP SOLID SRP: A class should have only one reason to change. BAD: class with get_version() and render(). GOOD: Separate function for version, class only renders. If you can describe class with 'and' it violates SRP. Blood Group Law: Group 0 generic, Group 1 tech, Group 2 business. Source: clean-code-python 4779 stars."
+  },
+  {
+    "label": "SOLID-OCP",
+    "content": "OOP SOLID OCP: Open for extension, closed for modification. Use Template Method pattern. View has render_body() as extension point. TemplateView only overrides render_body(). Use Mixins for combining features. Source: clean-code-python."
+  },
+  {
+    "label": "SOLID-LSP",
+    "content": "OOP SOLID LSP: Subtypes must preserve supertype method signatures. BAD: changing get(request) to get(request, template_file). GOOD: Override extension points only. Use mypy to catch violations. Source: clean-code-python."
+  },
+  {
+    "label": "SOLID-ISP",
+    "content": "OOP SOLID ISP: Keep interfaces small. Clients shouldn't depend on unused methods. BAD: Persistable with load+save+data. GOOD: DataCarrier, Loadable, Saveable as separate ABCs. PDFDocument only implements Loadable. Use ABCMeta and @abstractmethod in Python. Source: clean-code-python."
+  },
+  {
+    "label": "SOLID-DIP",
+    "content": "OOP SOLID DIP: Depend on abstractions, not concrete details. Example: csv.writer needs .write() method - pass Echo object that just returns value. Less code, more performant. Leverage duck typing. Source: clean-code-python, Django ticket 21179."
+  },
+  {
+    "label": "Patterns-Creational",
+    "content": "OOP Design Patterns Creational: abstract_factory, borg (shared-state singleton), builder (step-by-step), factory (delegate creation), lazy_evaluation, pool (reuse instances), prototype (clone). Source: faif/python-patterns 42k stars."
+  },
+  {
+    "label": "Patterns-Structural",
+    "content": "OOP Design Patterns Structural: 3-tier, adapter (interface adaptation), bridge, composite (uniform treatment), decorator (wrap functionality), facade (single API), flyweight (reuse instances), front_controller, mvc, proxy. Source: faif/python-patterns 42k stars."
+  },
+  {
+    "label": "Patterns-Behavioral",
+    "content": "OOP Design Patterns Behavioral: chain_of_responsibility, command (defer execution), iterator, mediator, memento (state token), observer (event callbacks), publish_subscribe, state, strategy (selectable ops), template (pluggable structure), visitor. Source: faif/python-patterns 42k stars."
+  },
+  {
+    "label": "AntiPatterns",
+    "content": "OOP ANTI-PATTERNS: 1) Singleton - Python modules are already singletons. 2) God Object - too much logic in one class. 3) Inheritance overuse - prefer composition. 'Favor composition over inheritance.' Source: faif/python-patterns."
+  },
+  {
+    "label": "Error-Handling-Types",
+    "content": "OOP Error Handling: Distinguish operational (known, handle thoughtfully) vs catastrophic (unknown, requires restart). Operational: ValidationError, NotFoundError. Catastrophic: uncaughtException handler. Source: nodebestpractices."
+  },
+  {
+    "label": "Error-Handling-Central",
+    "content": "OOP Error Handling: Centralize error handling in ErrorHandler class. Log with context, check isCatastrophic flag, increment metrics. Prevents code duplication. Validate early with schema libraries (Zod, Pydantic). Source: nodebestpractices."
+  },
+  {
+    "label": "Error-Handling-Classes",
+    "content": "OOP Error Handling: Extend built-in Error class. AppError with name, message, cause, isCatastrophic fields. ValidationError extends AppError with isCatastrophic=False. Preserves stack traces. Source: nodebestpractices."
+  },
+  {
+    "label": "Naming-Python-Google",
+    "content": "OOP Naming Python Google: Packages/Modules=lower_with_under, Classes=CapWords, Exceptions=CapWords+Error, Functions=lower_with_under(), Constants=CAPS_WITH_UNDER. Avoid: single-char names, dashes in modules, type in names (id_to_name_dict). Source: google/styleguide."
+  },
+  {
+    "label": "Naming-Imports",
+    "content": "OOP Naming Imports: GOOD: import absl.flags, from doctor.who import jodie. BAD: import jodie (unclear module). Always import module, not individual names. Source: google/styleguide."
+  },
+  {
+    "label": "DI-Container",
+    "content": "OOP Dependency Injection: Declarative container with providers.Configuration, providers.Singleton, providers.Factory. Use @inject decorator with Provide[]. Easy testing via container.override(mock). Source: python-dependency-injector 4845 stars."
+  },
+  {
+    "label": "DI-Providers",
+    "content": "OOP DI Providers: Factory=new instance each call, Singleton=same instance, Callable=calls function, Object=existing object, Configuration=config sources, Resource=lifecycle management (pools, logging). Source: python-dependency-injector."
+  },
+  {
+    "label": "DDD-Structure",
+    "content": "OOP DDD Structure: domain/entities, domain/value_objects, domain/aggregates, domain/services, domain/repositories, domain/events, domain/factories. application/services for use cases. infrastructure for adapters. Entities=Mutable+identifiable. ValueObjects=Immutable. Aggregates=transaction boundary. Source: python-ddd 1033 stars."
+  },
+  {
+    "label": "DDD-CommandBus",
+    "content": "OOP DDD Command Bus: command_bus.execute(AddItemCommand({...})). Separates command from handler. Events = significant state transitions domain experts care about. Repositories abstract persistence. Source: python-ddd."
+  },
+  {
+    "label": "Rust-APITraits",
+    "content": "OOP Rust API: Eagerly implement common traits: Debug, Clone, Eq, PartialEq, Ord, Hash, Display, Default. Use From, AsRef, AsMut for conversions. Collections implement FromIterator+Extend. Types should be Send+Sync. Source: rust-lang/api-guidelines."
+  },
+  {
+    "label": "Rust-APITypeSafety",
+    "content": "OOP Rust API Type Safety: Newtypes for static distinctions. Arguments convey meaning through types not bool. Use bitflags for flag sets. Builders for complex construction. Sealed traits for future-proofing. Source: rust-lang/api-guidelines."
+  },
+  {
+    "label": "JS-Airbnb-Const",
+    "content": "OOP JS Airbnb: Use const for all references, let if reassignment needed, never var. Use object literal syntax not new Object(). Method shorthand: addValue(value) {}. Computed properties: [getKey('enabled')]: true. Destructuring: const {name, age} = user. Source: airbnb/javascript."
+  },
+  {
+    "label": "Python-Exceptions",
+    "content": "OOP Python Exceptions Google: Use built-in exception classes. Do NOT use assert for conditionals. Exception names end in Error. Never use bare except:. Minimize code in try/except. Example: raise ValueError(f'Min port must be >= 1024, not {minimum}.') Source: google/styleguide."
+  },
+  {
+    "label": "Testing-Naming",
+    "content": "OOP Testing Naming: File=test_module.py, Method=test_method_state. Example: test_get_user_not_found(). Test both positive scenarios and error handling. Source: google/styleguide."
+  },
+  {
+    "label": "CleanCode-Functions",
+    "content": "OOP Clean Code Functions: Do one thing. Separate concerns: get_active_clients() filters, email_clients() sends. Use generators for lazy evaluation. Arguments 2 or fewer, bundle into @dataclass if needed. Source: clean-code-python."
+  },
+  {
+    "label": "CleanCode-Naming",
+    "content": "OOP Clean Code Naming: Use meaningful pronounceable names. current_date not ymdstr. SECONDS_IN_A_DAY not 86400. Same vocabulary for same type: get_user_info/get_user_data/get_user_record. No redundant context: Car.make not Car.car_make. Source: clean-code-python."
+  },
+  {
+    "label": "CleanCode-DRY",
+    "content": "OOP Clean Code DRY: Single Employee class with experience+github_link instead of Developer+Manager classes. Use get_employee_list() to extract common fields. Source: clean-code-python."
+  },
+  {
+    "label": "SystemDesign-Scalability",
+    "content": "OOP System Design: Performance vs Scalability (add resources vs handle growth). Latency vs Throughput (response time vs req/s). Availability vs Consistency (CAP theorem). Fail-over patterns: active-passive, active-active. Source: system-design-primer 343k stars."
+  },
+  {
+    "label": "SystemDesign-Caching",
+    "content": "OOP System Design Caching: Cache-aside (lazy), Write-through (sync), Write-behind (async), Refresh-ahead (predictive). Replication: master-slave, master-master. Measured in 9s (99.9%, 99.99%). Source: system-design-primer."
+  }
+]

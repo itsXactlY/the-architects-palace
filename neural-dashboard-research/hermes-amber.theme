@@ -1,0 +1,98 @@
+# Theme: hermes-amber
+# Amber #f5b731 on Dark #1a1a24
+# For btop (copy to ~/.config/btop/themes/)
+
+# Main background, empty for terminal default, need to be hex with leading #
+main_bg="#1a1a24"
+
+# Main text color
+main_fg="#f5b731"
+
+# Title color for boxes
+title="#f5b731"
+
+# Highlight color for keyboard shortcuts
+hi_fg="#ffcc00"
+
+# Background color of selected item in processes box
+selected_bg="#2a2a34"
+
+# Foreground color of selected item in processes box
+selected_fg="#f5b731"
+
+# Color of inactive/disabled text
+inactive_fg="#666677"
+
+# Color of text appearing on top of graphs, i.e uptime and current network graph scaling
+graph_text="#f5b731"
+
+# Background color of the percentage meters
+meter_bg="#1a1a24"
+
+# cpu graph, process box: cpu box outline
+proc_misc="#f5b731"
+
+# Cpu box outline color
+cpu_box="#f5b731"
+
+# Memory/disks box outline color
+mem_box="#f5b731"
+
+# Net up/down box outline color
+net_box="#f5b731"
+
+# Processes box outline color
+proc_box="#f5b731"
+
+# Box divider line and small boxes line color
+div_line="#333344"
+
+# Temperature graph colors
+temp_start="#f5b731"
+temp_mid="#ff8800"
+temp_end="#ff3333"
+
+# CPU graph colors
+cpu_start="#f5b731"
+cpu_mid="#ff8800"
+cpu_end="#ff3333"
+
+# Mem graph colors
+free_start="#f5b731"
+free_mid="#ff8800"
+free_end="#ff3333"
+
+# Cached graph colors
+cached_start="#f5b731"
+cached_mid="#ff8800"
+cached_end="#ff3333"
+
+# Available graph colors
+available_start="#f5b731"
+available_mid="#ff8800"
+available_end="#ff3333"
+
+# Used graph colors
+used_start="#f5b731"
+used_mid="#ff8800"
+used_end="#ff3333"
+
+# Download graph colors
+download_start="#f5b731"
+download_mid="#ff8800"
+download_end="#ff3333"
+
+# Upload graph colors
+upload_start="#f5b731"
+upload_mid="#ff8800"
+upload_end="#ff3333"
+
+# Process box colors
+# Main text color
+proc_start="#f5b731"
+
+# Middle color
+proc_mid="#ff8800"
+
+# End color
+proc_end="#ff3333"

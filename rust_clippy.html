@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<!--
+Welcome to a Clippy's lint list, at least the source code of it. If you are
+interested in contributing to this website checkout `util/gh-pages/index_template.html`
+inside the rust-clippy repository.
+
+Otherwise, have a great day =^.^=
+-->
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content="A collection of lints to catch common mistakes and improve your Rust code."><title>Clippy Lints</title><link id="githubLightHighlight" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/styles/github.min.css" disabled="true" /><link id="githubDarkHighlight" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/styles/github-dark.min.css" disabled="true" /><!-- The files are not copied over into the Clippy project since they use the MPL-2.0 License -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rust-lang/mdBook@0.4.46/src/theme/css/variables.css"/><link id="styleHighlight" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rust-lang/mdBook@0.4.46/src/theme/highlight.css"><link id="styleNight" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rust-lang/mdBook@0.4.46/src/theme/tomorrow-night.css" disabled="true"><link id="styleAyu" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rust-lang/mdBook@0.4.46/src/theme/ayu-highlight.css" disabled="true"><link rel="stylesheet" href="style.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/highlight.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/languages/rust.min.js" defer></script><script src="script.js" defer></script></head><body><div id="settings-dropdown" class="dropdown"><button class="settings-icon" tabindex="-1"></button><div class="settings-menu" tabindex="-1"><div class="setting-radio-name">Theme</div><select id="theme-choice"><option value="ayu">Ayu</option><option value="coal">Coal</option><option value="light">Light</option><option value="navy">Navy</option><option value="rust">Rust</option></select><label><input type="checkbox" id="disable-shortcuts"> <span>Disable keyboard shortcuts</span></label></div></div><script src="theme.js"></script><div class="container"><h1 class="page-header">Clippy Lints <span class="badge">Total number: 809</span></h1><noscript><div class="alert alert-danger" role="alert">Lints search and filtering only works with JS enabled. :(</div></noscript><div id="menu-filters"><div id="upper-filters"><div class="dropdown" data-filter="levels" tabindex="-1"><button type="button" class="btn-default dropdown-toggle">Lint levels <span id="levels-count" class="badge">4</span> <span class="caret"></span></button><ul class="dropdown-menu"><li class="checkbox"><button class="reset-all">All</button></li><li class="checkbox"><button class="reset-none">None</button></li><li role="separator" class="divider"></li><li class="checkbox"><label><input type="checkbox" name="allow" checked />Allow</label></li><li class="checkbox"><label><input type="checkbox" name="warn" checked />Warn</label></li><li class="checkbox"><label><input type="checkbox" name="deny" checked />Deny</label></li><li class="checkbox"><label><input type="checkbox" name="none" checked />None</label></li></ul></div><div class="dropdown" data-filter="groups" tabindex="-1"><button type="button" class="btn-default dropdown-toggle">Lint groups <span id="groups-count" class="badge">9</span> <span class="caret"></span></button><ul class="dropdown-menu"><li class="checkbox"><button class="reset-all">All</button></li><li class="checkbox"><button class="reset-default">Default</button></li><li class="checkbox"><button class="reset-none">None</button></li><li role="separator" class="divider"></li><li class="checkbox"><label><input type="checkbox" name="cargo" checked/>Cargo</label></li><li class="checkbox"><label><input type="checkbox" name="complexity" checked/>Complexity</label></li><li class="checkbox"><label><input type="checkbox" name="correctness" checked/>Correctness</label></li><li class="checkbox"><label><input type="checkbox" name="nursery" checked/>Nursery</label></li><li class="checkbox"><label><input type="checkbox" name="pedantic" checked/>Pedantic</label></li><li class="checkbox"><label><input type="checkbox" name="perf" checked/>Perf</label></li><li class="checkbox"><label><input type="checkbox" name="restriction" checked/>Restriction</label></li><li class="checkbox"><label><input type="checkbox" name="style" checked/>Style</label></li><li class="checkbox"><label><input type="checkbox" name="suspicious" checked/>Suspicious</label></li><li class="checkbox"><label><input type="checkbox" name="deprecated"/>Deprecated</label></li></ul></div><div id="version-filter" class="dropdown" tabindex="-1"><button type="button" class="btn-default dropdown-toggle">Version <span id="versions-count" class="badge">0</span> <span class="caret"></span></button><ul class="dropdown-menu"><li class="checkbox"><button id="reset-versions">Clear filters</button></li><li role="separator" class="divider"></li><li class="checkbox"><label>≥</label> <span>1.</span><input type="number" name="gte" min="29" maxlength="2" class="version-filter-input form-control filter-input" /><span>.0</span></li><li class="checkbox"><label>≤</label> <span>1.</span><input type="number" name="lte" min="29" maxlength="2" class="version-filter-input form-control filter-input" /><span>.0</span></li><li class="checkbox"><label>=</label> <span>1.</span><input type="number" name="eq" min="29" maxlength="2" class="version-filter-input form-control filter-input" /><span>.0</span></li></ul></div><div class="dropdown" data-filter="applicabilities" tabindex="-1"><button type="button" class="btn-default dropdown-toggle">Applicability <span id="applicabilities-count" class="badge">4</span> <span class="caret"></span></button><ul class="dropdown-menu"><li class="checkbox"><button class="reset-all">All</button></li><li class="checkbox"><button class="reset-none">None</button></li><li role="separator" class="divider"></li><li class="checkbox"><label><input type="checkbox" name="Unspecified" checked />Unspecified</label></li><li class="checkbox"><label><input type="checkbox" name="MachineApplicable" checked />MachineApplicable</label></li><li class="checkbox"><label><input type="checkbox" name="MaybeIncorrect" checked />MaybeIncorrect</label></li><li class="checkbox"><label><input type="checkbox" name="HasPlaceholders" checked />HasPlaceholders</label></li></ul></div></div><div class="search-control"><label class="input-group-addon" id="filter-label" for="search-input">Filter:</label><input type="text" class="form-control filter-input" placeholder="Keywords or search string (`S` or `/` to focus)" id="search-input" /><button id="filter-clear" type="button">Clear</button></div><div class="btn-group expansion-group"><button title="Collapse All" class="btn-default expansion-control" type="button" id="collapse-all"><span class="glyphicon glyphicon-collapse-up"></span></button><button title="Expand All" class="btn-default expansion-control" type="button" id="expand-all"><span class="glyphicon glyphicon-collapse-down"></span></button></div></div><article id="absolute_paths"><input id="label-absolute_paths" type="checkbox"><label for="label-absolute_paths"><h2 class="lint-title"><div class="panel-title-name" id="lint-absolute_paths">absolute_paths
+<a href="#absolute_paths" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-restriction">restriction</span> <span class="label lint-level level-allow">allow</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks for usage of items through absolute paths, like <code>std::env::current_dir</code>.</p>
+<h3>Why restrict this?</h3>
+<p>Many codebases have their own style when it comes to importing, but one that is seldom used
+is using absolute paths <em>everywhere</em>. This is generally considered unidiomatic, and you
+should add a <code>use</code> statement.</p>
+<p>The default maximum segments (2) is pretty strict, you may want to increase this in
+<code>clippy.toml</code>.</p>
+<p>Note: One exception to this is code from macro expansion - this does not lint such cases, as
+using absolute paths is the proper way of referencing items in one.</p>
+<h3>Known issues</h3>
+<p>There are currently a few cases which are not caught by this lint:</p>
+<ul>
+<li>Macro calls. e.g. <code>path::to::macro!()</code></li>
+<li>Derive macros. e.g. <code>#[derive(path::to::macro)]</code></li>
+<li>Attribute macros. e.g. <code>#[path::to::macro]</code></li>
+</ul>
+<h3>Example</h3>
+<pre><code class="language-rust">let x = std::f64::consts::PI;
+</code></pre>
+<p>Use any of the below instead, or anything else:</p>
+<pre><code class="language-rust">use std::f64;
+use std::f64::consts;
+use std::f64::consts::PI;
+let x = f64::consts::PI;
+let x = consts::PI;
+let x = PI;
+use std::f64::consts as f64_consts;
+let x = f64_consts::PI;
+</code></pre>
+<h3>Configuration</h3>
+<ul>
+<li>
+<p><code>absolute-paths-allowed-crates</code>:  Which crates to allow absolute paths from</p>
+<p>(default: <code>[]</code>)</p>
+</li>
+<li>
+<p><code>absolute-paths-max-segments</code>:  The maximum number of segments a path can have before being linted, anything above this will
+be linted.</p>
+<p>(default: <code>2</code>)</p>
+</li>
+</ul>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">Unspecified</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.73.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+absolute_paths">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/absolute_paths.rs#L13">View Source</a></div></div></article><article id="absurd_extreme_comparisons"><input id="label-absurd_extreme_comparisons" type="checkbox"><label for="label-absurd_extreme_comparisons"><h2 class="lint-title"><div class="panel-title-name" id="lint-absurd_extreme_comparisons">absurd_extreme_comparisons
+<a href="#absurd_extreme_comparisons" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-correctness">correctness</span> <span class="label lint-level level-deny">deny</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks for comparisons where one side of the relation is
+either the minimum or maximum value for its type and warns if it involves a
+case that is always true or always false. Only integer and boolean types are
+checked.</p>
+<h3>Why is this bad?</h3>
+<p>An expression like <code>min &lt;= x</code> may misleadingly imply
+that it is possible for <code>x</code> to be less than the minimum. Expressions like
+<code>max &lt; x</code> are probably mistakes.</p>
+<h3>Known problems</h3>
+<p>For <code>usize</code> the size of the current compile target will
+be assumed (e.g., 64 bits on 64 bit systems). This means code that uses such
+a comparison to detect target pointer width will trigger this lint. One can
+use <code>mem::sizeof</code> and compare its value or conditional compilation
+attributes
+like <code>#[cfg(target_pointer_width = "64")] ..</code> instead.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">let vec: Vec&lt;isize&gt; = Vec::new();
+if vec.len() &lt;= 0 {}
+if 100 &gt; i32::MAX {}
+</code></pre>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">Unspecified</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">pre 1.29.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+absurd_extreme_comparisons">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/operators/mod.rs#L37">View Source</a></div></div></article><article id="alloc_instead_of_core"><input id="label-alloc_instead_of_core" type="checkbox"><label for="label-alloc_instead_of_core"><h2 class="lint-title"><div class="panel-title-name" id="lint-alloc_instead_of_core">alloc_instead_of_core
+<a href="#alloc_instead_of_core" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-restriction">restriction</span> <span class="label lint-level level-allow">allow</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Finds items imported through <code>alloc</code> when available through <code>core</code>.</p>
+<h3>Why restrict this?</h3>
+<p>Crates which have <code>no_std</code> compatibility and may optionally require alloc may wish to ensure types are
+imported from core to ensure disabling <code>alloc</code> does not cause the crate to fail to compile. This lint
+is also useful for crates migrating to become <code>no_std</code> compatible.</p>
+<h3>Known problems</h3>
+<p>The lint is only partially aware of the required MSRV for items that were originally in <code>std</code> but moved
+to <code>core</code>.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">use alloc::slice::from_ref;
+</code></pre>
+<p>Use instead:</p>
+<pre><code class="language-rust">use core::slice::from_ref;
+</code></pre>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">MachineApplicable</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.64.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+alloc_instead_of_core">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/std_instead_of_core.rs#L14">View Source</a></div></div></article><article id="allow_attributes"><input id="label-allow_attributes" type="checkbox"><label for="label-allow_attributes"><h2 class="lint-title"><div class="panel-title-name" id="lint-allow_attributes">allow_attributes
+<a href="#allow_attributes" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-restriction">restriction</span> <span class="label lint-level level-allow">allow</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks for usage of the <code>#[allow]</code> attribute and suggests replacing it with
+the <code>#[expect]</code> attribute (See <a href="https://rust-lang.github.io/rfcs/2383-lint-reasons.html">RFC 2383</a>)</p>
+<p>This lint only warns outer attributes (<code>#[allow]</code>), as inner attributes
+(<code>#![allow]</code>) are usually used to enable or disable lints on a global scale.</p>
+<h3>Why is this bad?</h3>
+<p><code>#[expect]</code> attributes suppress the lint emission, but emit a warning, if
+the expectation is unfulfilled. This can be useful to be notified when the
+lint is no longer triggered.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">#[allow(unused_mut)]
+fn foo() -&gt; usize {
+    let mut a = Vec::new();
+    a.len()
+}
+</code></pre>
+<p>Use instead:</p>
+<pre><code class="language-rust">#[expect(unused_mut)]
+fn foo() -&gt; usize {
+    let mut a = Vec::new();
+    a.len()
+}
+</code></pre>
+<h3>Configuration</h3>
+<ul>
+<li>
+<p><code>msrv</code>:  The minimum rust version that the project supports. Defaults to the <code>rust-version</code> field in <code>Cargo.toml</code></p>
+<p>(default: <code>current version</code>)</p>
+</li>
+</ul>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">MachineApplicable</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.70.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+allow_attributes">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/attrs/mod.rs#L26">View Source</a></div></div></article><article id="allow_attributes_without_reason"><input id="label-allow_attributes_without_reason" type="checkbox"><label for="label-allow_attributes_without_reason"><h2 class="lint-title"><div class="panel-title-name" id="lint-allow_attributes_without_reason">allow_attributes_without_reason
+<a href="#allow_attributes_without_reason" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-restriction">restriction</span> <span class="label lint-level level-allow">allow</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks for attributes that allow lints without a reason.</p>
+<h3>Why restrict this?</h3>
+<p>Justifying each <code>allow</code> helps readers understand the reasoning,
+and may allow removing <code>allow</code> attributes if their purpose is obsolete.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">#![allow(clippy::some_lint)]
+</code></pre>
+<p>Use instead:</p>
+<pre><code class="language-rust">#![allow(clippy::some_lint, reason = "False positive rust-lang/rust-clippy#1002020")]
+</code></pre>
+<h3>Configuration</h3>
+<ul>
+<li>
+<p><code>msrv</code>:  The minimum rust version that the project supports. Defaults to the <code>rust-version</code> field in <code>Cargo.toml</code></p>
+<p>(default: <code>current version</code>)</p>
+</li>
+</ul>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">Unspecified</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.61.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+allow_attributes_without_reason">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/attrs/mod.rs#L61">View Source</a></div></div></article><article id="almost_complete_range"><input id="label-almost_complete_range" type="checkbox"><label for="label-almost_complete_range"><h2 class="lint-title"><div class="panel-title-name" id="lint-almost_complete_range">almost_complete_range
+<a href="#almost_complete_range" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-suspicious">suspicious</span> <span class="label lint-level level-warn">warn</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks for ranges which almost include the entire range of letters from ‘a’ to ‘z’
+or digits from ‘0’ to ‘9’, but don’t because they’re a half open range.</p>
+<h3>Why is this bad?</h3>
+<p>This (<code>'a'..'z'</code>) is almost certainly a typo meant to include all letters.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">let _ = 'a'..'z';
+</code></pre>
+<p>Use instead:</p>
+<pre><code class="language-rust">let _ = 'a'..='z';
+</code></pre>
+<h3>Past names</h3>
+<ul>
+<li>almost_complete_letter_range</li>
+</ul>
+<h3>Configuration</h3>
+<ul>
+<li>
+<p><code>msrv</code>:  The minimum rust version that the project supports. Defaults to the <code>rust-version</code> field in <code>Cargo.toml</code></p>
+<p>(default: <code>current version</code>)</p>
+</li>
+</ul>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">MaybeIncorrect</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.68.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+almost_complete_range">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/almost_complete_range.rs#L10">View Source</a></div></div></article><article id="almost_swapped"><input id="label-almost_swapped" type="checkbox"><label for="label-almost_swapped"><h2 class="lint-title"><div class="panel-title-name" id="lint-almost_swapped">almost_swapped
+<a href="#almost_swapped" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-correctness">correctness</span> <span class="label lint-level level-deny">deny</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks for <code>foo = bar; bar = foo</code> sequences.</p>
+<h3>Why is this bad?</h3>
+<p>This looks like a failed attempt to swap.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">a = b;
+b = a;
+</code></pre>
+<p>If swapping is intended, use <code>swap()</code> instead:</p>
+<pre><code class="language-rust">std::mem::swap(&amp;mut a, &amp;mut b);
+</code></pre>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">MaybeIncorrect</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">pre 1.29.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+almost_swapped">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/swap.rs#L20">View Source</a></div></div></article><article id="approx_constant"><input id="label-approx_constant" type="checkbox"><label for="label-approx_constant"><h2 class="lint-title"><div class="panel-title-name" id="lint-approx_constant">approx_constant
+<a href="#approx_constant" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-correctness">correctness</span> <span class="label lint-level level-deny">deny</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks for floating point literals that approximate
+constants which are defined in
+<a href="https://doc.rust-lang.org/stable/std/f32/consts/#constants"><code>std::f32::consts</code></a>
+or
+<a href="https://doc.rust-lang.org/stable/std/f64/consts/#constants"><code>std::f64::consts</code></a>,
+respectively, suggesting to use the predefined constant.</p>
+<h3>Why is this bad?</h3>
+<p>Usually, the definition in the standard library is more
+precise than what people come up with. If you find that your definition is
+actually more precise, please <a href="https://github.com/rust-lang/rust/issues">file a Rust
+issue</a>.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">let x = 3.14;
+let y = 1_f64 / x;
+</code></pre>
+<p>Use instead:</p>
+<pre><code class="language-rust">let x = std::f32::consts::PI;
+let y = std::f64::consts::FRAC_1_PI;
+</code></pre>
+<h3>Configuration</h3>
+<ul>
+<li>
+<p><code>msrv</code>:  The minimum rust version that the project supports. Defaults to the <code>rust-version</code> field in <code>Cargo.toml</code></p>
+<p>(default: <code>current version</code>)</p>
+</li>
+</ul>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">Unspecified</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">pre 1.29.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+approx_constant">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/approx_const.rs#L11">View Source</a></div></div></article><article id="arbitrary_source_item_ordering"><input id="label-arbitrary_source_item_ordering" type="checkbox"><label for="label-arbitrary_source_item_ordering"><h2 class="lint-title"><div class="panel-title-name" id="lint-arbitrary_source_item_ordering">arbitrary_source_item_ordering
+<a href="#arbitrary_source_item_ordering" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-restriction">restriction</span> <span class="label lint-level level-allow">allow</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Confirms that items are sorted in source files as per configuration.</p>
+<h3>Why restrict this?</h3>
+<p>Keeping a consistent ordering throughout the codebase helps with working
+as a team, and possibly improves maintainability of the codebase. The
+idea is that by defining a consistent and enforceable rule for how
+source files are structured, less time will be wasted during reviews on
+a topic that is (under most circumstances) not relevant to the logic
+implemented in the code. Sometimes this will be referred to as
+“bikeshedding”.</p>
+<p>The content of items with a representation clause attribute, such as
+<code>#[repr(C)]</code> will not be checked, as the order of their fields or
+variants might be dictated by an external API (application binary
+interface).</p>
+<h3>Default Ordering and Configuration</h3>
+<p>As there is no generally applicable rule, and each project may have
+different requirements, the lint can be configured with high
+granularity. The configuration is split into two stages:</p>
+<ol>
+<li>Which item kinds that should have an internal order enforced.</li>
+<li>Individual ordering rules per item kind.</li>
+</ol>
+<p>The item kinds that can be linted are:</p>
+<ul>
+<li>Module (with customized groupings, alphabetical within - configurable)</li>
+<li>Trait (with customized order of associated items, alphabetical within)</li>
+<li>Enum, Impl, Struct (purely alphabetical)</li>
+</ul>
+<h4>Module Item Order</h4>
+<p>Due to the large variation of items within modules, the ordering can be
+configured on a very granular level. Item kinds can be grouped together
+arbitrarily, items within groups will be ordered alphabetically. The
+following table shows the default groupings:</p>
+<table class="table"><thead><tr><th>Group</th><th>Item Kinds</th></tr></thead><tbody>
+<tr><td><code>modules</code></td><td>“mod”, “foreign_mod”</td></tr>
+<tr><td><code>use</code></td><td>“use”</td></tr>
+<tr><td><code>macros</code></td><td>“macro”</td></tr>
+<tr><td><code>global_asm</code></td><td>“global_asm”</td></tr>
+<tr><td><code>UPPER_SNAKE_CASE</code></td><td>“static”, “const”</td></tr>
+<tr><td><code>PascalCase</code></td><td>“ty_alias”, “opaque_ty”, “enum”, “struct”, “union”, “trait”, “trait_alias”, “impl”</td></tr>
+<tr><td><code>lower_snake_case</code></td><td>“fn”</td></tr>
+</tbody></table>
+<p>The groups’ names are arbitrary and can be changed to suit the
+conventions that should be enforced for a specific project.</p>
+<p>All item kinds must be accounted for to create an enforceable linting
+rule set. Following are some example configurations that may be useful.</p>
+<p>Example: <em>module inclusions and use statements to be at the top</em></p>
+<pre><code class="language-toml">module-item-order-groupings = [
+    [ "modules", [ "extern_crate", "mod", "foreign_mod" ], ],
+    [ "use", [ "use", ], ],
+    [ "everything_else", [ "macro", "global_asm", "static", "const", "ty_alias", "enum", "struct", "union", "trait", "trait_alias", "impl", "fn", ], ],
+]
+</code></pre>
+<p>Example: <em>only consts and statics should be alphabetically ordered</em></p>
+<p>It is also possible to configure a selection of module item groups that
+should be ordered alphabetically. This may be useful if for example
+statics and consts should be ordered, but the rest should be left open.</p>
+<pre><code class="language-toml">module-items-ordered-within-groupings = ["UPPER_SNAKE_CASE"]
+</code></pre>
+<h3>Known Problems</h3>
+<h4>Performance Impact</h4>
+<p>Keep in mind, that ordering source code alphabetically can lead to
+reduced performance in cases where the most commonly used enum variant
+isn’t the first entry anymore, and similar optimizations that can reduce
+branch misses, cache locality and such. Either don’t use this lint if
+that’s relevant, or disable the lint in modules or items specifically
+where it matters. Other solutions can be to use profile guided
+optimization (PGO), post-link optimization (e.g. using BOLT for LLVM),
+or other advanced optimization methods. A good starting point to dig
+into optimization is <a href="https://github.com/Kobzol/cargo-pgo/blob/main/README.md">cargo-pgo</a>.</p>
+<h4>Lints on a Contains basis</h4>
+<p>The lint can be disabled only on a “contains” basis, but not per element
+within a “container”, e.g. the lint works per-module, per-struct,
+per-enum, etc. but not for “don’t order this particular enum variant”.</p>
+<h4>Module documentation</h4>
+<p>Module level rustdoc comments are not part of the resulting syntax tree
+and as such cannot be linted from within <code>check_mod</code>. Instead, the
+<code>rustdoc::missing_documentation</code> lint may be used.</p>
+<h4>Module Tests</h4>
+<p>This lint does not implement detection of module tests (or other feature
+dependent elements for that matter). To lint the location of mod tests,
+the lint <code>items_after_test_module</code> can be used instead.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">trait TraitUnordered {
+    const A: bool;
+    const C: bool;
+    const B: bool;
+
+    type SomeType;
+
+    fn a();
+    fn c();
+    fn b();
+}
+</code></pre>
+<p>Use instead:</p>
+<pre><code class="language-rust">trait TraitOrdered {
+    const A: bool;
+    const B: bool;
+    const C: bool;
+
+    type SomeType;
+
+    fn a();
+    fn b();
+    fn c();
+}
+</code></pre>
+<h3>Configuration</h3>
+<ul>
+<li>
+<p><code>module-item-order-groupings</code>:  The named groupings of different source item kinds within modules.</p>
+<p>(default: <code>[["modules", ["extern_crate", "mod", "foreign_mod"]], ["use", ["use"]], ["macros", ["macro"]], ["global_asm", ["global_asm"]], ["UPPER_SNAKE_CASE", ["static", "const"]], ["PascalCase", ["ty_alias", "enum", "struct", "union", "trait", "trait_alias", "impl"]], ["lower_snake_case", ["fn"]]]</code>)</p>
+</li>
+<li>
+<p><code>module-items-ordered-within-groupings</code>:  Whether the items within module groups should be ordered alphabetically or not.</p>
+</li>
+</ul>
+<p>This option can be configured to “all”, “none”, or a list of specific grouping names that should be checked
+(e.g. only “enums”).</p>
+<p>(default: <code>"none"</code>)</p>
+<ul>
+<li>
+<p><code>source-item-ordering</code>:  Which kind of elements should be ordered internally, possible values being <code>enum</code>, <code>impl</code>, <code>module</code>, <code>struct</code>, <code>trait</code>.</p>
+<p>(default: <code>["enum", "impl", "module", "struct", "trait"]</code>)</p>
+</li>
+<li>
+<p><code>trait-assoc-item-kinds-order</code>:  The order of associated items in traits.</p>
+<p>(default: <code>["const", "type", "fn"]</code>)</p>
+</li>
+</ul>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">Unspecified</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.84.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+arbitrary_source_item_ordering">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/arbitrary_source_item_ordering.rs#L19">View Source</a></div></div></article><article id="arc_with_non_send_sync"><input id="label-arc_with_non_send_sync" type="checkbox"><label for="label-arc_with_non_send_sync"><h2 class="lint-title"><div class="panel-title-name" id="lint-arc_with_non_send_sync">arc_with_non_send_sync
+<a href="#arc_with_non_send_sync" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-suspicious">suspicious</span> <span class="label lint-level level-warn">warn</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does.</h3>
+<p>This lint warns when you use <code>Arc</code> with a type that does not implement <code>Send</code> or <code>Sync</code>.</p>
+<h3>Why is this bad?</h3>
+<p><code>Arc&lt;T&gt;</code> is a thread-safe <code>Rc&lt;T&gt;</code> and guarantees that updates to the reference counter
+use atomic operations. To send an <code>Arc&lt;T&gt;</code> across thread boundaries and
+share ownership between multiple threads, <code>T</code> must be <a href="https://doc.rust-lang.org/std/sync/struct.Arc.html#thread-safety">both <code>Send</code> and <code>Sync</code></a>,
+so either <code>T</code> should be made <code>Send + Sync</code> or an <code>Rc</code> should be used instead of an <code>Arc</code>.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">
+fn main() {
+    // This is fine, as `i32` implements `Send` and `Sync`.
+    let a = Arc::new(42);
+
+    // `RefCell` is `!Sync`, so either the `Arc` should be replaced with an `Rc`
+    // or the `RefCell` replaced with something like a `RwLock`
+    let b = Arc::new(RefCell::new(42));
+}
+</code></pre>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">Unspecified</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.72.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+arc_with_non_send_sync">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/arc_with_non_send_sync.rs#L13">View Source</a></div></div></article><article id="arithmetic_side_effects"><input id="label-arithmetic_side_effects" type="checkbox"><label for="label-arithmetic_side_effects"><h2 class="lint-title"><div class="panel-title-name" id="lint-arithmetic_side_effects">arithmetic_side_effects
+<a href="#arithmetic_side_effects" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-restriction">restriction</span> <span class="label lint-level level-allow">allow</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks any kind of arithmetic operation of any type.</p>
+<p>Operators like <code>+</code>, <code>-</code>, <code>*</code> or <code>&lt;&lt;</code> are usually capable of overflowing according to the <a href="https://doc.rust-lang.org/reference/expressions/operator-expr.html#overflow">Rust
+Reference</a>,
+or can panic (<code>/</code>, <code>%</code>).</p>
+<p>Known safe built-in types like <code>Wrapping</code> or <code>Saturating</code>, floats, operations in constant
+environments, allowed types and non-constant operations that won’t overflow are ignored.</p>
+<h3>Why restrict this?</h3>
+<p>For integers, overflow will trigger a panic in debug builds or wrap the result in
+release mode; division by zero will cause a panic in either mode. As a result, it is
+desirable to explicitly call checked, wrapping or saturating arithmetic methods.</p>
+<h4>Example</h4>
+<pre><code class="language-rust">// `n` can be any number, including `i32::MAX`.
+fn foo(n: i32) -&gt; i32 {
+    n + 1
+}
+</code></pre>
+<p>Third-party types can also overflow or present unwanted side-effects.</p>
+<h4>Example</h4>
+<pre><code class="language-rust">use rust_decimal::Decimal;
+let _n = Decimal::MAX + Decimal::MAX;
+</code></pre>
+<h3>Past names</h3>
+<ul>
+<li>integer_arithmetic</li>
+</ul>
+<h3>Configuration</h3>
+<ul>
+<li><code>arithmetic-side-effects-allowed</code>:  Suppress checking of the passed type names in all types of operations.</li>
+</ul>
+<p>If a specific operation is desired, consider using <code>arithmetic_side_effects_allowed_binary</code> or <code>arithmetic_side_effects_allowed_unary</code> instead.</p>
+<h4>Example</h4>
+<pre><code class="language-toml">arithmetic-side-effects-allowed = ["SomeType", "AnotherType"]
+</code></pre>
+<h4>Noteworthy</h4>
+<p>A type, say <code>SomeType</code>, listed in this configuration has the same behavior of
+<code>["SomeType" , "*"], ["*", "SomeType"]</code> in <code>arithmetic_side_effects_allowed_binary</code>.</p>
+<p>(default: <code>[]</code>)</p>
+<ul>
+<li><code>arithmetic-side-effects-allowed-binary</code>:  Suppress checking of the passed type pair names in binary operations like addition or
+multiplication.</li>
+</ul>
+<p>Supports the “*” wildcard to indicate that a certain type won’t trigger the lint regardless
+of the involved counterpart. For example, <code>["SomeType", "*"]</code> or <code>["*", "AnotherType"]</code>.</p>
+<p>Pairs are asymmetric, which means that <code>["SomeType", "AnotherType"]</code> is not the same as
+<code>["AnotherType", "SomeType"]</code>.</p>
+<h4>Example</h4>
+<pre><code class="language-toml">arithmetic-side-effects-allowed-binary = [["SomeType" , "f32"], ["AnotherType", "*"]]
+</code></pre>
+<p>(default: <code>[]</code>)</p>
+<ul>
+<li><code>arithmetic-side-effects-allowed-unary</code>:  Suppress checking of the passed type names in unary operations like “negation” (<code>-</code>).</li>
+</ul>
+<h4>Example</h4>
+<pre><code class="language-toml">arithmetic-side-effects-allowed-unary = ["SomeType", "AnotherType"]
+</code></pre>
+<p>(default: <code>[]</code>)</p>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">Unspecified</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.64.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+arithmetic_side_effects">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/operators/mod.rs#L69">View Source</a></div></div></article><article id="as_conversions"><input id="label-as_conversions" type="checkbox"><label for="label-as_conversions"><h2 class="lint-title"><div class="panel-title-name" id="lint-as_conversions">as_conversions
+<a href="#as_conversions" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-restriction">restriction</span> <span class="label lint-level level-allow">allow</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks for usage of <code>as</code> conversions.</p>
+<p>Note that this lint is specialized in linting <em>every single</em> use of <code>as</code>
+regardless of whether good alternatives exist or not. If you want more
+precise lints for <code>as</code>, please consider using these separate lints:</p>
+<ul>
+<li><code>clippy::cast_lossless</code></li>
+<li><code>clippy::cast_possible_truncation</code></li>
+<li><code>clippy::cast_possible_wrap</code></li>
+<li><code>clippy::cast_precision_loss</code></li>
+<li><code>clippy::cast_sign_loss</code></li>
+<li><code>clippy::char_lit_as_u8</code></li>
+<li><code>clippy::fn_to_numeric_cast</code></li>
+<li><code>clippy::fn_to_numeric_cast_with_truncation</code></li>
+<li><code>clippy::ptr_as_ptr</code></li>
+<li><code>clippy::unnecessary_cast</code></li>
+<li><code>invalid_reference_casting</code></li>
+</ul>
+<p>There is a good explanation the reason why this lint should work in this
+way and how it is useful <a href="https://github.com/rust-lang/rust-clippy/issues/5122">in this
+issue</a>.</p>
+<h3>Why restrict this?</h3>
+<p><code>as</code> conversions will perform many kinds of
+conversions, including silently lossy conversions and dangerous coercions.
+There are cases when it makes sense to use <code>as</code>, so the lint is
+Allow by default.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">let a: u32;
+...
+f(a as u16);
+</code></pre>
+<p>Use instead:</p>
+<pre><code class="language-rust">f(a.try_into()?);
+
+// or
+
+f(a.try_into().expect("Unexpected u16 overflow in f"));
+</code></pre>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">Unspecified</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.41.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+as_conversions">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/as_conversions.rs#L7">View Source</a></div></div></article><article id="as_pointer_underscore"><input id="label-as_pointer_underscore" type="checkbox"><label for="label-as_pointer_underscore"><h2 class="lint-title"><div class="panel-title-name" id="lint-as_pointer_underscore">as_pointer_underscore
+<a href="#as_pointer_underscore" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-restriction">restriction</span> <span class="label lint-level level-allow">allow</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks for the usage of <code>as *const _</code> or <code>as *mut _</code> conversion using inferred type.</p>
+<h3>Why restrict this?</h3>
+<p>The conversion might include a dangerous cast that might go undetected due to the type being inferred.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">fn as_usize&lt;T&gt;(t: &amp;T) -&gt; usize {
+    // BUG: `t` is already a reference, so we will here
+    // return a dangling pointer to a temporary value instead
+    &amp;t as *const _ as usize
+}
+</code></pre>
+<p>Use instead:</p>
+<pre><code class="language-rust">fn as_usize&lt;T&gt;(t: &amp;T) -&gt; usize {
+    t as *const T as usize
+}
+</code></pre>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">MachineApplicable</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.85.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+as_pointer_underscore">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/casts/mod.rs#L37">View Source</a></div></div></article><article id="as_ptr_cast_mut"><input id="label-as_ptr_cast_mut" type="checkbox"><label for="label-as_ptr_cast_mut"><h2 class="lint-title"><div class="panel-title-name" id="lint-as_ptr_cast_mut">as_ptr_cast_mut
+<a href="#as_ptr_cast_mut" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-nursery">nursery</span> <span class="label lint-level level-allow">allow</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks for the result of a <code>&amp;self</code>-taking <code>as_ptr</code> being cast to a mutable pointer.</p>
+<h3>Why is this bad?</h3>
+<p>Since <code>as_ptr</code> takes a <code>&amp;self</code>, the pointer won’t have write permissions unless interior
+mutability is used, making it unlikely that having it as a mutable pointer is correct.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">let mut vec = Vec::&lt;u8&gt;::with_capacity(1);
+let ptr = vec.as_ptr() as *mut u8;
+unsafe { ptr.write(4) }; // UNDEFINED BEHAVIOUR
+</code></pre>
+<p>Use instead:</p>
+<pre><code class="language-rust">let mut vec = Vec::&lt;u8&gt;::with_capacity(1);
+let ptr = vec.as_mut_ptr();
+unsafe { ptr.write(4) };
+</code></pre>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">MaybeIncorrect</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.66.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+as_ptr_cast_mut">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/casts/mod.rs#L64">View Source</a></div></div></article><article id="as_underscore"><input id="label-as_underscore" type="checkbox"><label for="label-as_underscore"><h2 class="lint-title"><div class="panel-title-name" id="lint-as_underscore">as_underscore
+<a href="#as_underscore" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-restriction">restriction</span> <span class="label lint-level level-allow">allow</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks for the usage of <code>as _</code> conversion using inferred type.</p>
+<h3>Why restrict this?</h3>
+<p>The conversion might include lossy conversion or a dangerous cast that might go
+undetected due to the type being inferred.</p>
+<p>The lint is allowed by default as using <code>_</code> is less wordy than always specifying the type.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">fn foo(n: usize) {}
+let n: u16 = 256;
+foo(n as _);
+</code></pre>
+<p>Use instead:</p>
+<pre><code class="language-rust">fn foo(n: usize) {}
+let n: u16 = 256;
+foo(n as usize);
+</code></pre>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">MachineApplicable</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.63.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+as_underscore">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/casts/mod.rs#L90">View Source</a></div></div></article><article id="assertions_on_constants"><input id="label-assertions_on_constants" type="checkbox"><label for="label-assertions_on_constants"><h2 class="lint-title"><div class="panel-title-name" id="lint-assertions_on_constants">assertions_on_constants
+<a href="#assertions_on_constants" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-style">style</span> <span class="label lint-level level-warn">warn</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks for <code>assert!(true)</code> and <code>assert!(false)</code> calls.</p>
+<h3>Why is this bad?</h3>
+<p>Will be optimized out by the compiler or should probably be replaced by a
+<code>panic!()</code> or <code>unreachable!()</code></p>
+<h3>Example</h3>
+<pre><code class="language-rust">assert!(false)
+assert!(true)
+const B: bool = false;
+assert!(B)
+</code></pre>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">Unspecified</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.34.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+assertions_on_constants">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/assertions_on_constants.rs#L14">View Source</a></div></div></article><article id="assertions_on_result_states"><input id="label-assertions_on_result_states" type="checkbox"><label for="label-assertions_on_result_states"><h2 class="lint-title"><div class="panel-title-name" id="lint-assertions_on_result_states">assertions_on_result_states
+<a href="#assertions_on_result_states" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-restriction">restriction</span> <span class="label lint-level level-allow">allow</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks for <code>assert!(r.is_ok())</code> or <code>assert!(r.is_err())</code> calls.</p>
+<h3>Why restrict this?</h3>
+<p>This form of assertion does not show any of the information present in the <code>Result</code>
+other than which variant it isn’t.</p>
+<h3>Known problems</h3>
+<p>The suggested replacement decreases the readability of code and log output.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">assert!(r.is_ok());
+assert!(r.is_err());
+</code></pre>
+<p>Use instead:</p>
+<pre><code class="language-rust">r.unwrap();
+r.unwrap_err();
+</code></pre>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">MachineApplicable</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.64.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+assertions_on_result_states">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/assertions_on_result_states.rs#L15">View Source</a></div></div></article><article id="assign_op_pattern"><input id="label-assign_op_pattern" type="checkbox"><label for="label-assign_op_pattern"><h2 class="lint-title"><div class="panel-title-name" id="lint-assign_op_pattern">assign_op_pattern
+<a href="#assign_op_pattern" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-style">style</span> <span class="label lint-level level-warn">warn</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks for <code>a = a op b</code> or <code>a = b commutative_op a</code>
+patterns.</p>
+<h3>Why is this bad?</h3>
+<p>These can be written as the shorter <code>a op= b</code>.</p>
+<h3>Known problems</h3>
+<p>While forbidden by the spec, <code>OpAssign</code> traits may have
+implementations that differ from the regular <code>Op</code> impl.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">let mut a = 5;
+let b = 0;
+// ...
+
+a = a + b;
+</code></pre>
+<p>Use instead:</p>
+<pre><code class="language-rust">let mut a = 5;
+let b = 0;
+// ...
+
+a += b;
+</code></pre>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">MachineApplicable</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">pre 1.29.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+assign_op_pattern">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/operators/mod.rs#L106">View Source</a></div></div></article><article id="assign_ops"><input id="label-assign_ops" type="checkbox"><label for="label-assign_ops"><h2 class="lint-title"><div class="panel-title-name" id="lint-assign_ops">assign_ops
+<a href="#assign_ops" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-deprecated">deprecated</span> <span class="label lint-level level-none">none</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Nothing. This lint has been deprecated</p>
+<h3>Deprecation reason</h3>
+<p>Compound operators are harmless and linting on them is not in scope for clippy.</p>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">Unspecified</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Deprecated in: <span class="label label-version">1.30.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+assign_ops">Related Issues</a></div></div></article><article id="assigning_clones"><input id="label-assigning_clones" type="checkbox"><label for="label-assigning_clones"><h2 class="lint-title"><div class="panel-title-name" id="lint-assigning_clones">assigning_clones
+<a href="#assigning_clones" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-pedantic">pedantic</span> <span class="label lint-level level-allow">allow</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks for code like <code>foo = bar.clone();</code></p>
+<h3>Why is this bad?</h3>
+<p>Custom <code>Clone::clone_from()</code> or <code>ToOwned::clone_into</code> implementations allow the objects
+to share resources and therefore avoid allocations.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">struct Thing;
+
+impl Clone for Thing {
+    fn clone(&amp;self) -&gt; Self { todo!() }
+    fn clone_from(&amp;mut self, other: &amp;Self) { todo!() }
+}
+
+pub fn assign_to_ref(a: &amp;mut Thing, b: Thing) {
+    *a = b.clone();
+}
+</code></pre>
+<p>Use instead:</p>
+<pre><code class="language-rust">struct Thing;
+
+impl Clone for Thing {
+    fn clone(&amp;self) -&gt; Self { todo!() }
+    fn clone_from(&amp;mut self, other: &amp;Self) { todo!() }
+}
+
+pub fn assign_to_ref(a: &amp;mut Thing, b: Thing) {
+    a.clone_from(&amp;b);
+}
+</code></pre>
+<h3>Configuration</h3>
+<ul>
+<li>
+<p><code>msrv</code>:  The minimum rust version that the project supports. Defaults to the <code>rust-version</code> field in <code>Cargo.toml</code></p>
+<p>(default: <code>current version</code>)</p>
+</li>
+</ul>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">Unspecified</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.78.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+assigning_clones">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/assigning_clones.rs#L16">View Source</a></div></div></article><article id="async_yields_async"><input id="label-async_yields_async" type="checkbox"><label for="label-async_yields_async"><h2 class="lint-title"><div class="panel-title-name" id="lint-async_yields_async">async_yields_async
+<a href="#async_yields_async" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-correctness">correctness</span> <span class="label lint-level level-deny">deny</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks for async blocks that yield values of types
+that can themselves be awaited.</p>
+<h3>Why is this bad?</h3>
+<p>An await is likely missing.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">async fn foo() {}
+
+fn bar() {
+  let x = async {
+    foo()
+  };
+}
+</code></pre>
+<p>Use instead:</p>
+<pre><code class="language-rust">async fn foo() {}
+
+fn bar() {
+  let x = async {
+    foo().await
+  };
+}
+</code></pre>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">MaybeIncorrect</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.48.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+async_yields_async">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/async_yields_async.rs#L13">View Source</a></div></div></article><article id="await_holding_invalid_type"><input id="label-await_holding_invalid_type" type="checkbox"><label for="label-await_holding_invalid_type"><h2 class="lint-title"><div class="panel-title-name" id="lint-await_holding_invalid_type">await_holding_invalid_type
+<a href="#await_holding_invalid_type" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-suspicious">suspicious</span> <span class="label lint-level level-warn">warn</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Allows users to configure types which should not be held across await
+suspension points.</p>
+<h3>Why is this bad?</h3>
+<p>There are some types which are perfectly safe to use concurrently from
+a memory access perspective, but that will cause bugs at runtime if
+they are held in such a way.</p>
+<h3>Example</h3>
+<pre><code class="language-toml">await-holding-invalid-types = [
+  # You can specify a type name
+  "CustomLockType",
+  # You can (optionally) specify a reason
+  { path = "OtherCustomLockType", reason = "Relies on a thread local" }
+]
+</code></pre>
+<pre><code class="language-rust">struct CustomLockType;
+struct OtherCustomLockType;
+async fn foo() {
+  let _x = CustomLockType;
+  let _y = OtherCustomLockType;
+  baz().await; // Lint violation
+}
+</code></pre>
+<h3>Configuration</h3>
+<ul>
+<li>
+<p><code>await-holding-invalid-types</code>:  The list of types which may not be held across an await point.</p>
+<p>(default: <code>[]</code>)</p>
+</li>
+</ul>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">Unspecified</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.62.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+await_holding_invalid_type">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/await_holding_invalid.rs#L14">View Source</a></div></div></article><article id="await_holding_lock"><input id="label-await_holding_lock" type="checkbox"><label for="label-await_holding_lock"><h2 class="lint-title"><div class="panel-title-name" id="lint-await_holding_lock">await_holding_lock
+<a href="#await_holding_lock" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-suspicious">suspicious</span> <span class="label lint-level level-warn">warn</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks for calls to <code>await</code> while holding a non-async-aware
+<code>MutexGuard</code>.</p>
+<h3>Why is this bad?</h3>
+<p>The Mutex types found in <a href="https://doc.rust-lang.org/stable/std/sync/"><code>std::sync</code></a> and
+<a href="https://docs.rs/parking_lot/latest/parking_lot/"><code>parking_lot</code></a> are
+not designed to operate in an async context across await points.</p>
+<p>There are two potential solutions. One is to use an async-aware <code>Mutex</code>
+type. Many asynchronous foundation crates provide such a <code>Mutex</code> type.
+The other solution is to ensure the mutex is unlocked before calling
+<code>await</code>, either by introducing a scope or an explicit call to
+<a href="https://doc.rust-lang.org/std/ops/trait.Drop.html"><code>Drop::drop</code></a>.</p>
+<h3>Known problems</h3>
+<p>Will report false positive for explicitly dropped guards
+(<a href="https://github.com/rust-lang/rust-clippy/issues/6446">#6446</a>). A
+workaround for this is to wrap the <code>.lock()</code> call in a block instead of
+explicitly dropping the guard.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">async fn foo(x: &amp;Mutex&lt;u32&gt;) {
+  let mut guard = x.lock().unwrap();
+  *guard += 1;
+  baz().await;
+}
+
+async fn bar(x: &amp;Mutex&lt;u32&gt;) {
+  let mut guard = x.lock().unwrap();
+  *guard += 1;
+  drop(guard); // explicit drop
+  baz().await;
+}
+</code></pre>
+<p>Use instead:</p>
+<pre><code class="language-rust">async fn foo(x: &amp;Mutex&lt;u32&gt;) {
+  {
+    let mut guard = x.lock().unwrap();
+    *guard += 1;
+  }
+  baz().await;
+}
+
+async fn bar(x: &amp;Mutex&lt;u32&gt;) {
+  {
+    let mut guard = x.lock().unwrap();
+    *guard += 1;
+  } // guard dropped here at end of scope
+  baz().await;
+}
+</code></pre>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">Unspecified</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.45.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+await_holding_lock">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/await_holding_invalid.rs#L51">View Source</a></div></div></article><article id="await_holding_refcell_ref"><input id="label-await_holding_refcell_ref" type="checkbox"><label for="label-await_holding_refcell_ref"><h2 class="lint-title"><div class="panel-title-name" id="lint-await_holding_refcell_ref">await_holding_refcell_ref
+<a href="#await_holding_refcell_ref" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-suspicious">suspicious</span> <span class="label lint-level level-warn">warn</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks for calls to <code>await</code> while holding a <code>RefCell</code>, <code>Ref</code>, or <code>RefMut</code>.</p>
+<h3>Why is this bad?</h3>
+<p><code>RefCell</code> refs only check for exclusive mutable access
+at runtime. Holding a <code>RefCell</code> ref across an await suspension point
+risks panics from a mutable ref shared while other refs are outstanding.</p>
+<h3>Known problems</h3>
+<p>Will report false positive for explicitly dropped refs
+(<a href="https://github.com/rust-lang/rust-clippy/issues/6353">#6353</a>). A workaround for this is
+to wrap the <code>.borrow[_mut]()</code> call in a block instead of explicitly dropping the ref.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">async fn foo(x: &amp;RefCell&lt;u32&gt;) {
+  let mut y = x.borrow_mut();
+  *y += 1;
+  baz().await;
+}
+
+async fn bar(x: &amp;RefCell&lt;u32&gt;) {
+  let mut y = x.borrow_mut();
+  *y += 1;
+  drop(y); // explicit drop
+  baz().await;
+}
+</code></pre>
+<p>Use instead:</p>
+<pre><code class="language-rust">async fn foo(x: &amp;RefCell&lt;u32&gt;) {
+  {
+     let mut y = x.borrow_mut();
+     *y += 1;
+  }
+  baz().await;
+}
+
+async fn bar(x: &amp;RefCell&lt;u32&gt;) {
+  {
+    let mut y = x.borrow_mut();
+    *y += 1;
+  } // y dropped here at end of scope
+  baz().await;
+}
+</code></pre>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">Unspecified</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.49.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+await_holding_refcell_ref">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/await_holding_invalid.rs#L117">View Source</a></div></div></article><article id="bad_bit_mask"><input id="label-bad_bit_mask" type="checkbox"><label for="label-bad_bit_mask"><h2 class="lint-title"><div class="panel-title-name" id="lint-bad_bit_mask">bad_bit_mask
+<a href="#bad_bit_mask" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-correctness">correctness</span> <span class="label lint-level level-deny">deny</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks for incompatible bit masks in comparisons.</p>
+<p>The formula for detecting if an expression of the type <code>_ &lt;bit_op&gt; m &lt;cmp_op&gt; c</code> (where <code>&lt;bit_op&gt;</code> is one of {<code>&amp;</code>, <code>|</code>} and <code>&lt;cmp_op&gt;</code> is one of
+{<code>!=</code>, <code>&gt;=</code>, <code>&gt;</code>, <code>!=</code>, <code>&gt;=</code>, <code>&gt;</code>}) can be determined from the following
+table:</p>
+<table class="table"><thead><tr><th>Comparison</th><th>Bit Op</th><th>Example</th><th>is always</th><th>Formula</th></tr></thead><tbody>
+<tr><td><code>==</code> or <code>!=</code></td><td><code>&amp;</code></td><td><code>x &amp; 2 == 3</code></td><td><code>false</code></td><td><code>c &amp; m != c</code></td></tr>
+<tr><td><code>&lt;</code>  or <code>&gt;=</code></td><td><code>&amp;</code></td><td><code>x &amp; 2 &lt; 3</code></td><td><code>true</code></td><td><code>m &lt; c</code></td></tr>
+<tr><td><code>&gt;</code>  or <code>&lt;=</code></td><td><code>&amp;</code></td><td><code>x &amp; 1 &gt; 1</code></td><td><code>false</code></td><td><code>m &lt;= c</code></td></tr>
+<tr><td><code>==</code> or <code>!=</code></td><td><code>|</code></td><td><code>x | 1 == 0</code></td><td><code>false</code></td><td><code>c | m != c</code></td></tr>
+<tr><td><code>&lt;</code>  or <code>&gt;=</code></td><td><code>|</code></td><td><code>x | 1 &lt; 1</code></td><td><code>false</code></td><td><code>m &gt;= c</code></td></tr>
+<tr><td><code>&lt;=</code> or <code>&gt;</code></td><td><code>|</code></td><td><code>x | 1 &gt; 0</code></td><td><code>true</code></td><td><code>m &gt; c</code></td></tr>
+</tbody></table>
+<h3>Why is this bad?</h3>
+<p>If the bits that the comparison cares about are always
+set to zero or one by the bit mask, the comparison is constant <code>true</code> or
+<code>false</code> (depending on mask, compared value, and operators).</p>
+<p>So the code is actively misleading, and the only reason someone would write
+this intentionally is to win an underhanded Rust contest or create a
+test-case for this lint.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">if (x &amp; 1 == 2) { }
+</code></pre>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">Unspecified</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">pre 1.29.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+bad_bit_mask">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/operators/mod.rs#L141">View Source</a></div></div></article><article id="big_endian_bytes"><input id="label-big_endian_bytes" type="checkbox"><label for="label-big_endian_bytes"><h2 class="lint-title"><div class="panel-title-name" id="lint-big_endian_bytes">big_endian_bytes
+<a href="#big_endian_bytes" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-restriction">restriction</span> <span class="label lint-level level-allow">allow</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks for the usage of the <code>to_be_bytes</code> method and/or the function <code>from_be_bytes</code>.</p>
+<h3>Why restrict this?</h3>
+<p>To ensure use of little-endian or the target’s endianness rather than big-endian.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">let _x = 2i32.to_be_bytes();
+let _y = 2i64.to_be_bytes();
+</code></pre>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">Unspecified</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.72.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+big_endian_bytes">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/endian_bytes.rs#L11">View Source</a></div></div></article><article id="bind_instead_of_map"><input id="label-bind_instead_of_map" type="checkbox"><label for="label-bind_instead_of_map"><h2 class="lint-title"><div class="panel-title-name" id="lint-bind_instead_of_map">bind_instead_of_map
+<a href="#bind_instead_of_map" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-complexity">complexity</span> <span class="label lint-level level-warn">warn</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks for usage of <code>_.and_then(|x| Some(y))</code>, <code>_.and_then(|x| Ok(y))</code>
+or <code>_.or_else(|x| Err(y))</code>.</p>
+<h3>Why is this bad?</h3>
+<p>This can be written more concisely as <code>_.map(|x| y)</code> or <code>_.map_err(|x| y)</code>.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">let _ = opt().and_then(|s| Some(s.len()));
+let _ = res().and_then(|s| if s.len() == 42 { Ok(10) } else { Ok(20) });
+let _ = res().or_else(|s| if s.len() == 42 { Err(10) } else { Err(20) });
+</code></pre>
+<p>The correct use would be:</p>
+<pre><code class="language-rust">let _ = opt().map(|s| s.len());
+let _ = res().map(|s| if s.len() == 42 { 10 } else { 20 });
+let _ = res().map_err(|s| if s.len() == 42 { 10 } else { 20 });
+</code></pre>
+<h3>Past names</h3>
+<ul>
+<li>option_and_then_some</li>
+</ul>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">MachineApplicable</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.45.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+bind_instead_of_map">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/methods/mod.rs#L168">View Source</a></div></div></article><article id="blanket_clippy_restriction_lints"><input id="label-blanket_clippy_restriction_lints" type="checkbox"><label for="label-blanket_clippy_restriction_lints"><h2 class="lint-title"><div class="panel-title-name" id="lint-blanket_clippy_restriction_lints">blanket_clippy_restriction_lints
+<a href="#blanket_clippy_restriction_lints" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-suspicious">suspicious</span> <span class="label lint-level level-warn">warn</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks for <code>warn</code>/<code>deny</code>/<code>forbid</code> attributes targeting the whole clippy::restriction category.</p>
+<h3>Why is this bad?</h3>
+<p>Restriction lints sometimes are in contrast with other lints or even go against idiomatic rust.
+These lints should only be enabled on a lint-by-lint basis and with careful consideration.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">#![deny(clippy::restriction)]
+</code></pre>
+<p>Use instead:</p>
+<pre><code class="language-rust">#![deny(clippy::as_conversions)]
+</code></pre>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">Unspecified</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.47.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+blanket_clippy_restriction_lints">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/attrs/mod.rs#L84">View Source</a></div></div></article><article id="blocks_in_conditions"><input id="label-blocks_in_conditions" type="checkbox"><label for="label-blocks_in_conditions"><h2 class="lint-title"><div class="panel-title-name" id="lint-blocks_in_conditions">blocks_in_conditions
+<a href="#blocks_in_conditions" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-style">style</span> <span class="label lint-level level-warn">warn</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks for <code>if</code> and <code>match</code> conditions that use blocks containing an
+expression, statements or conditions that use closures with blocks.</p>
+<h3>Why is this bad?</h3>
+<p>Style, using blocks in the condition makes it hard to read.</p>
+<h3>Examples</h3>
+<pre><code class="language-rust">if { true } { /* ... */ }
+
+if { let x = somefunc(); x } { /* ... */ }
+
+match { let e = somefunc(); e } {
+    // ...
+}
+</code></pre>
+<p>Use instead:</p>
+<pre><code class="language-rust">if true { /* ... */ }
+
+let res = { let x = somefunc(); x };
+if res { /* ... */ }
+
+let res = { let e = somefunc(); e };
+match res {
+    // ...
+}
+</code></pre>
+<h3>Past names</h3>
+<ul>
+<li>block_in_if_condition_expr</li>
+<li>block_in_if_condition_stmt</li>
+<li>blocks_in_if_conditions</li>
+</ul>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">MachineApplicable</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.45.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+blocks_in_conditions">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/blocks_in_conditions.rs#L9">View Source</a></div></div></article><article id="bool_assert_comparison"><input id="label-bool_assert_comparison" type="checkbox"><label for="label-bool_assert_comparison"><h2 class="lint-title"><div class="panel-title-name" id="lint-bool_assert_comparison">bool_assert_comparison
+<a href="#bool_assert_comparison" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-style">style</span> <span class="label lint-level level-warn">warn</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>This lint warns about boolean comparisons in assert-like macros.</p>
+<h3>Why is this bad?</h3>
+<p>It is shorter to use the equivalent.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">assert_eq!("a".is_empty(), false);
+assert_ne!("a".is_empty(), true);
+</code></pre>
+<p>Use instead:</p>
+<pre><code class="language-rust">assert!(!"a".is_empty());
+</code></pre>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">MachineApplicable</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.53.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+bool_assert_comparison">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/bool_assert_comparison.rs#L15">View Source</a></div></div></article><article id="bool_comparison"><input id="label-bool_comparison" type="checkbox"><label for="label-bool_comparison"><h2 class="lint-title"><div class="panel-title-name" id="lint-bool_comparison">bool_comparison
+<a href="#bool_comparison" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-complexity">complexity</span> <span class="label lint-level level-warn">warn</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Checks for expressions of the form <code>x == true</code>,
+<code>x != true</code> and order comparisons such as <code>x &lt; true</code> (or vice versa) and
+suggest using the variable directly.</p>
+<h3>Why is this bad?</h3>
+<p>Unnecessary code.</p>
+<h3>Example</h3>
+<pre><code class="language-rust">if x == true {}
+if y == false {}
+</code></pre>
+<p>use <code>x</code> directly:</p>
+<pre><code class="language-rust">if x {}
+if !y {}
+</code></pre>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">MachineApplicable</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">pre 1.29.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+bool_comparison">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/bool_comparison.rs#L11">View Source</a></div></div></article><article id="bool_to_int_with_if"><input id="label-bool_to_int_with_if" type="checkbox"><label for="label-bool_to_int_with_if"><h2 class="lint-title"><div class="panel-title-name" id="lint-bool_to_int_with_if">bool_to_int_with_if
+<a href="#bool_to_int_with_if" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-pedantic">pedantic</span> <span class="label lint-level level-allow">allow</span> <span class="label doc-folding"></span></h2></label><div class="lint-docs"><div class="lint-doc-md"><h3>What it does</h3>
+<p>Instead of using an if statement to convert a bool to an int,
+this lint suggests using a <code>from()</code> function or an <code>as</code> coercion.</p>
+<h3>Why is this bad?</h3>
+<p>Coercion or <code>from()</code> is another way to convert bool to a number.
+Both methods are guaranteed to return 1 for true, and 0 for false.</p>
+<p>See https://doc.rust-lang.org/std/primitive.bool.html#impl-From%3Cbool%3E</p>
+<h3>Example</h3>
+<pre><code class="language-rust">if condition {
+    1_i64
+} else {
+    0
+};
+</code></pre>
+<p>Use instead:</p>
+<pre><code class="language-rust">i64::from(condition);
+</code></pre>
+<p>or</p>
+<pre><code class="language-rust">condition as i64;
+</code></pre>
+</div><div class="lint-additional-info"><div>Applicability: <span class="label applicability">MachineApplicable</span><a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lint_defs/enum.Applicability.html#variants">(?)</a></div><div>Added in: <span class="label label-version">1.65.0</span></div><a href="https://github.com/rust-lang/rust-clippy/issues?q=is%3Aissue+bool_to_int_with_if">Related Issues</a><a href="https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/bool_to_int_with_if.rs#L10">View Source</a></div></div></article><article id="borrow_as_ptr"><input id="label-borrow_as_ptr" type="checkbox"><label for="label-borrow_as_ptr"><h2 class="lint-title"><div class="panel-title-name" id="lint-borrow_as_ptr">borrow_as_ptr
+<a href="#borrow_as_ptr" class="anchor label">&para;</a> <a href="" class="copy-to-clipboard anchor label">&#128203;</a></div><span class="label lint-group group-pedantic">pedantic</span> <span class="label lint-level level-allow">allow</span> <span class="label doc-folding"></span></h2></label><div class="lint-doc
